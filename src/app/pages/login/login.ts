@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 
 type SubmitState = 'idle' | 'loading' | 'success';
 
-const DOMAIN = '@tajamar.es';
+const DOMAIN = '@tajamar365.com';
 
 /** Pantalla de inicio de sesión. Solo diseño: aún no hay autenticación real. */
 @Component({
