@@ -1,0 +1,452 @@
+@if (isMobile()) {
+  <!-- ======================================================================
+       MÓVIL
+       ====================================================================== -->
+  <div class="m-page">
+    <section class="m-title anim" style="--d: 0ms">
+      <span class="label-sm m-title__eyebrow">Comunidad Tajamar</span>
+      <h1 class="headline-md m-title__h1">Viajes compartidos</h1>
+    </section>
+
+    <!-- Resumen: mi próximo viaje -->
+    <section class="anim" style="--d: 60ms">
+      <div class="m-next">
+        <div class="m-next__main">
+          <div class="m-next__icon"><span class="material-symbols-outlined">event_available</span></div>
+          <div class="m-next__text">
+            <div class="m-next__row">
+              <span class="label-sm m-next__badge">Confirmado</span>
+              <span class="label-sm m-next__when">Mañana 08:15</span>
+            </div>
+            <p class="label-lg m-next__route">Moncloa → Tajamar</p>
+          </div>
+        </div>
+        <button class="m-next__btn" type="button" aria-label="Ver detalles de mi viaje">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Buscador compacto -->
+    <section class="m-search anim" style="--d: 120ms">
+      <div class="m-search__fields">
+        <div class="m-field">
+          <span class="material-symbols-outlined m-field__icon">trip_origin</span>
+          <div class="m-field__body">
+            <label class="label-sm m-field__label" for="input-origen">Punto de salida</label>
+            <input
+              id="input-origen"
+              class="body-sm m-field__input"
+              type="text"
+              placeholder="¿Dónde subes?"
+              [value]="origin()"
+              (input)="setOrigin($event)"
+            />
+          </div>
+        </div>
+
+        <div class="m-swap">
+          <button class="m-swap__btn" type="button" aria-label="Invertir origen y destino" (click)="swapRoute()">
+            <span class="material-symbols-outlined">swap_vert</span>
+          </button>
+        </div>
+
+        <div class="m-field">
+          <span class="material-symbols-outlined m-field__icon m-field__icon--pin">location_on</span>
+          <div class="m-field__body">
+            <label class="label-sm m-field__label" for="input-destino">Destino</label>
+            <input
+              id="input-destino"
+              class="body-sm m-field__input m-field__input--strong"
+              type="text"
+              [value]="destination()"
+              (input)="setDestination($event)"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="m-search__actions">
+        <div class="m-date">
+          <span class="material-symbols-outlined m-date__icon">calendar_today</span>
+          <span class="label-md">Hoy, 24 Octubre</span>
+          <span class="material-symbols-outlined m-date__chev">expand_more</span>
+        </div>
+        <button class="label-lg m-search__btn" type="button">
+          <span class="material-symbols-outlined">search</span>
+          <span>Buscar viajes</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="m-filters anim" style="--d: 180ms" aria-label="Filtros">
+      @for (f of filters; track f.id) {
+        <button
+          class="label-sm m-chip"
+          [class.m-chip--active]="filter() === f.id"
+          [attr.aria-pressed]="filter() === f.id"
+          type="button"
+          (click)="setFilter(f.id)"
+        >
+          {{ f.label }}
+        </button>
+      }
+    </section>
+
+    <!-- Listado -->
+    <section class="m-list" aria-label="Viajes disponibles">
+      @for (t of trips(); track t.id; let i = $index) {
+        <article class="m-card" [class.m-card--full]="isFull(t)" [style.--d]="i * 70 + 'ms'">
+          <div class="m-card__head">
+            <div class="m-card__who">
+              <div class="m-card__avatar"><img alt="" [src]="avatar(t)" /></div>
+              <div class="m-card__name">
+                <div class="m-card__name-row">
+                  <span class="label-lg m-card__driver">{{ t.driver }}</span>
+                  <span
+                    class="material-symbols-outlined m-card__verified"
+                    [class.fill]="!isFull(t)"
+                    [class.m-card__verified--off]="isFull(t)"
+                    >verified</span
+                  >
+                </div>
+                <p class="label-sm m-card__course">{{ t.course }}</p>
+              </div>
+            </div>
+            @if (isFull(t)) {
+              <span class="label-sm m-card__full">Completo</span>
+            }
+          </div>
+
+          <div class="m-route">
+            <div class="m-route__track">
+              <span
+                class="m-route__dot"
+                [class.m-route__dot--amber]="!isFull(t) && t.direction === 'Vuelta'"
+              ></span>
+              <span class="m-route__line"></span>
+              <span class="m-route__dot m-route__dot--end" [class.m-route__dot--muted]="isFull(t)"></span>
+            </div>
+            <div class="m-route__stops">
+              <div class="m-route__stop">
+                <span class="body-sm m-route__place" [class.m-route__place--bold]="t.from === 'Campus Tajamar'">{{ t.from }}</span>
+                <span class="label-sm m-route__time">{{ t.fromTime }}</span>
+              </div>
+              <div class="m-route__stop">
+                <span class="body-sm m-route__place" [class.m-route__place--bold]="t.to === 'Campus Tajamar'">{{ t.to }}</span>
+                <span class="label-sm m-route__time m-route__time--end" [class.m-route__time--muted]="isFull(t)">{{ t.toTime }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-card__meta">
+            <div class="m-seats">
+              <div class="m-seats__icons" [class.m-seats__icons--full]="isFull(t)">
+                @for (taken of seats(t); track $index) {
+                  <span
+                    class="material-symbols-outlined m-seat"
+                    [class.fill]="taken"
+                    [class.m-seat--off]="!taken && !isFull(t)"
+                    [style.--s]="$index * 60 + 'ms'"
+                    >airline_seat_recline_normal</span
+                  >
+                }
+              </div>
+              <span
+                class="label-sm m-seats__text"
+                [class.m-seats__text--full]="isFull(t)"
+                [class.m-seats__text--last]="t.seatsFree === 1"
+                >{{ mobileSeatText(t) }}</span
+              >
+            </div>
+            @if (t.price === 0) {
+              <span class="label-lg m-free">Gratis (Sin coste)</span>
+            } @else {
+              <span class="headline-sm m-price" [class.m-price--muted]="isFull(t)">{{ price(t) }}</span>
+            }
+          </div>
+
+          @if (isFull(t)) {
+            <button class="label-lg m-reserve m-reserve--disabled" type="button" disabled>
+              <span class="material-symbols-outlined">event_busy</span>
+              <span>Sin plazas disponibles</span>
+            </button>
+          } @else {
+            <button class="label-lg m-reserve" type="button" (click)="reserve($event)">
+              <span>Reservar plaza</span>
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          }
+        </article>
+      }
+    </section>
+  </div>
+} @else {
+  <!-- ======================================================================
+       ESCRITORIO
+       ====================================================================== -->
+  <!-- Cabecera con filtros -->
+  <section class="hero">
+    <div class="hero__blob"></div>
+    <div class="container hero__inner">
+      <div class="hero__title anim" style="--d: 0ms">
+        <span class="label-md hero__eyebrow">Comunidad Tajamar</span>
+        <h1 class="headline-lg hero__h1">Viajes compartidos</h1>
+      </div>
+
+      <div class="hero__chips anim" style="--d: 80ms" role="group" aria-label="Filtros rápidos">
+        @for (f of filters; track f.id) {
+          <button
+            class="label-lg d-chip"
+            [class.d-chip--active]="filter() === f.id"
+            [attr.aria-pressed]="filter() === f.id"
+            type="button"
+            (click)="setFilter(f.id)"
+          >
+            {{ f.label }}
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido en dos columnas -->
+  <section class="container content">
+    <div class="content__grid">
+      <!-- Listado -->
+      <div class="trips">
+        <div class="trips__head anim" style="--d: 120ms">
+          <h2 class="headline-sm trips__title">
+            Viajes disponibles
+            <span class="body-md trips__count">({{ trips().length }})</span>
+          </h2>
+          <span class="body-sm trips__hint">Haz clic en un viaje para ver detalles</span>
+        </div>
+
+        @for (t of trips(); track t.id; let i = $index) {
+          <article
+            class="trip"
+            [class.trip--full]="isFull(t)"
+            [style.--d]="160 + i * 80 + 'ms'"
+            tabindex="0"
+            (click)="openModal(t)"
+            (keydown.enter)="openModal(t)"
+          >
+            <div class="trip__top">
+              <div class="trip__who">
+                <img class="trip__avatar" alt="" [src]="avatar(t)" />
+                <div class="trip__id">
+                  <div class="trip__name-row">
+                    <h3 class="title-md trip__name">{{ t.driver }}</h3>
+                    <span class="label-md pill pill--primary">{{ t.direction }}</span>
+                    @switch (t.badge) {
+                      @case ('Últimas plazas') {
+                        <span class="label-md pill pill--amber">Últimas plazas</span>
+                      }
+                      @case ('Nuevo') {
+                        <span class="label-md pill pill--green">Nuevo</span>
+                      }
+                      @case ('Completo') {
+                        <span class="label-md pill pill--red">Completo</span>
+                      }
+                    }
+                  </div>
+                  <p class="body-sm trip__course">{{ t.course }}</p>
+                </div>
+              </div>
+              <div class="trip__price">
+                @if (t.price === 0) {
+                  <span class="headline-sm trip__price-free">Gratis</span>
+                  <p class="label-sm">Sin coste</p>
+                } @else {
+                  <span class="headline-sm">{{ price(t) }}</span>
+                  <p class="label-sm">Aportación sugerida</p>
+                }
+              </div>
+            </div>
+
+            <div class="route">
+              <div class="route__end">
+                <span class="title-md">{{ t.fromTime }}</span>
+                <span class="body-sm">{{ t.from }}</span>
+              </div>
+              <div class="route__mid">
+                <span class="route__dot route__dot--start"></span>
+                <div class="route__line">
+                  <span class="material-symbols-outlined route__car" [class.route__car--muted]="isFull(t)"
+                    >directions_car</span
+                  >
+                </div>
+                <span class="route__dot route__dot--finish"></span>
+              </div>
+              <div class="route__end route__end--right">
+                <span class="title-md">{{ t.toTime }}</span>
+                <span class="body-sm">{{ t.to }}</span>
+              </div>
+            </div>
+
+            <div class="trip__foot">
+              <div class="trip__info">
+                <div class="body-sm trip__date">
+                  <span class="material-symbols-outlined">calendar_today</span>
+                  <span>{{ t.dateLabel }}</span>
+                </div>
+                <div
+                  class="label-lg trip__seats"
+                  [class.trip__seats--full]="isFull(t)"
+                  [title]="t.seatsFree + ' de ' + t.seatsTotal + ' plazas disponibles'"
+                >
+                  @for (taken of seats(t); track $index) {
+                    <span
+                      class="material-symbols-outlined seat"
+                      [class.fill]="taken"
+                      [class.seat--off]="!taken"
+                      [style.--s]="$index * 60 + 'ms'"
+                      >event_seat</span
+                    >
+                  }
+                  <span class="trip__seats-text">{{ t.seatsFree }}/{{ t.seatsTotal }} plazas</span>
+                </div>
+              </div>
+              @if (isFull(t)) {
+                <button class="label-lg reserve reserve--full" type="button" disabled>Completo</button>
+              } @else {
+                <button class="label-lg reserve" type="button" (click)="reserve($event)">Reservar plaza</button>
+              }
+            </div>
+          </article>
+        }
+      </div>
+
+      <!-- Panel lateral: Mis viajes -->
+      <aside class="side anim" style="--d: 240ms">
+        <div class="panel">
+          <div class="panel__head">
+            <h2 class="headline-sm">Mis viajes</h2>
+            <span class="label-md panel__count">2 activos</span>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button
+              class="label-md tabs__btn"
+              [class.tabs__btn--active]="tab() === 'pasajero'"
+              role="tab"
+              [attr.aria-selected]="tab() === 'pasajero'"
+              type="button"
+              (click)="tab.set('pasajero')"
+            >
+              Como pasajero
+            </button>
+            <button
+              class="label-md tabs__btn"
+              [class.tabs__btn--active]="tab() === 'conductor'"
+              role="tab"
+              [attr.aria-selected]="tab() === 'conductor'"
+              type="button"
+              (click)="tab.set('conductor')"
+            >
+              Como conductor
+            </button>
+          </div>
+
+          @let mine = myTrips[tab()];
+          <div class="mine" role="tabpanel">
+            <div class="mine__card" [class.mine__card--alt]="tab() === 'conductor'">
+              <div class="mine__row">
+                <span
+                  class="label-sm pill pill--sm"
+                  [class.pill--green]="mine.badgeTone === 'success'"
+                  [class.pill--primary]="mine.badgeTone === 'primary'"
+                  >{{ mine.badge }}</span
+                >
+                <span class="label-sm mine__when">{{ mine.when }}</span>
+              </div>
+              <p class="title-md mine__route">{{ mine.route }}</p>
+              <p class="body-sm mine__detail">{{ mine.detail }}</p>
+            </div>
+          </div>
+
+          <a class="label-lg panel__cta" routerLink="/publicar-viaje">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span>Publicar un viaje</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Detalle del viaje -->
+  @if (modalTrip(); as m) {
+    <div class="modal" (click)="closeModal()">
+      <div
+        class="modal__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        (click)="$event.stopPropagation()"
+      >
+        <button class="modal__close" type="button" aria-label="Cerrar modal" (click)="closeModal()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+
+        <div class="modal__head">
+          <img class="modal__avatar" alt="" [src]="avatar(m)" />
+          <div>
+            <div class="modal__name-row">
+              <h3 class="headline-sm" id="modal-title">{{ m.driver }}</h3>
+              <span class="label-md pill pill--primary">{{ m.direction }}</span>
+            </div>
+            <p class="body-sm modal__course">{{ m.course }}</p>
+          </div>
+        </div>
+
+        <div class="modal__map" [style.background-image]="'url(' + img.routeMap + '), linear-gradient(135deg, #eaedff, #e2e7ff)'"></div>
+
+        <div class="modal__grid">
+          <div class="modal__box">
+            <span class="label-sm modal__box-label">Punto de encuentro</span>
+            <p class="title-md modal__box-value">{{ m.meeting }}</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="label-lg modal__h4">Normas del conductor</h4>
+          <div class="modal__chips">
+            @for (r of m.rules; track r.label) {
+              <span class="body-sm modal__chip">
+                <span class="material-symbols-outlined">{{ r.icon }}</span> {{ r.label }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <div>
+          <h4 class="label-lg modal__h4">Pasajeros confirmados</h4>
+          <div class="modal__chips">
+            @for (p of m.passengers; track p) {
+              <span class="body-sm modal__person">
+                <span class="material-symbols-outlined">person</span>
+                <span>{{ p }}</span>
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="modal__actions">
+          <button class="label-lg reserve modal__reserve" type="button" [class.reserve--full]="isFull(m)" [disabled]="isFull(m)" (click)="reserve()">
+            {{ isFull(m) ? 'Completo' : 'Reservar plaza' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+}
+
+<!-- Aviso de confirmación -->
+@if (toastVisible()) {
+  <div class="toast" role="status">
+    <span class="material-symbols-outlined">check_circle</span>
+    <span class="label-lg">¡Plaza reservada!</span>
+  </div>
+}

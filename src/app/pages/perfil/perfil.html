@@ -1,0 +1,623 @@
+@if (isMobile()) {
+  <!-- ======================= MÓVIL ======================= -->
+  <div class="m-page">
+    <!-- Cabecera del perfil -->
+    <section class="m-profile anim" style="--d: 0ms">
+      <div class="m-profile__banner"><div class="m-profile__dots"></div></div>
+      <div class="m-profile__body">
+        <div class="m-avatar">
+          <div class="m-avatar__ring"><img [src]="img.lauraMobile" alt="Foto de perfil de Laura García" width="80" height="80" /></div>
+          <button class="m-avatar__btn" type="button" aria-label="Cambiar foto de perfil" (click)="changeAvatar()">
+            <span class="material-symbols-outlined">photo_camera</span>
+          </button>
+        </div>
+        <div class="label-sm m-verified">
+          <span class="material-symbols-outlined fill">verified</span>
+          <span>Verificado (&#64;tajamar)</span>
+        </div>
+        <h1 class="headline-sm m-name">{{ name() }}</h1>
+        <p class="label-md m-master">Máster Ciberseguridad &amp; Cloud · Tajamar</p>
+        <p class="body-sm m-bio">Viajo a diario desde Moncloa a Campus Tajamar. Me encanta la música indie y charlar de tech en el camino!</p>
+        <div class="m-profile__actions">
+          <button class="label-lg m-edit" type="button" (click)="editProfile()">
+            <span class="material-symbols-outlined">edit</span>
+            <span>Editar perfil</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pestañas -->
+    <div class="m-tabs anim" style="--d: 70ms" role="tablist">
+      <button
+        class="label-md m-tab"
+        type="button"
+        role="tab"
+        [class.m-tab--on]="activeTab() !== 'eventos'"
+        [attr.aria-selected]="activeTab() !== 'eventos'"
+        (click)="selectTab('viajes')"
+      >
+        <span class="material-symbols-outlined">commute</span>
+        <span>Mis viajes</span>
+      </button>
+      <button
+        class="label-md m-tab"
+        type="button"
+        role="tab"
+        [class.m-tab--on]="activeTab() === 'eventos'"
+        [attr.aria-selected]="activeTab() === 'eventos'"
+        (click)="selectTab('eventos')"
+      >
+        <span>Mis eventos</span>
+      </button>
+    </div>
+
+    @if (activeTab() !== 'eventos') {
+      <!-- Mis viajes -->
+      <section class="m-section">
+        <div class="m-filter anim" style="--d: 120ms">
+          <div class="m-seg">
+            <button class="label-md m-seg__btn" type="button">Próximos ({{ upcomingCount() }})</button>
+          </div>
+          <span class="label-sm m-muted">Semana actual</span>
+        </div>
+
+        <!-- Como conductora -->
+        <article class="m-trip anim" style="--d: 170ms">
+          <div class="m-trip__top">
+            <span class="label-sm m-chip m-chip--role">
+              <span class="material-symbols-outlined">airline_seat_recline_normal</span>
+              <span>Conductora</span>
+            </span>
+            <span class="label-sm m-when">
+              <span class="material-symbols-outlined">schedule</span>
+              <span>Hoy · 18:15</span>
+            </span>
+          </div>
+          <div class="m-trip__route">
+            <div class="m-route">
+              <div class="m-route__stop"><span class="m-dot m-dot--from"></span><span class="title-md m-route__name">Campus Tajamar</span></div>
+              <span class="m-route__link"></span>
+              <div class="m-route__stop"><span class="m-dot m-dot--to"></span><span class="title-md m-route__name">Moncloa</span></div>
+            </div>
+            <div class="m-price">
+              <span class="headline-sm m-price__value">2,00 €</span>
+              <span class="label-sm m-muted">por plaza</span>
+            </div>
+          </div>
+          <div class="m-seats">
+            <div class="m-seats__l">
+              <span class="material-symbols-outlined">group</span>
+              <span class="body-sm">2/4 plazas ocupadas</span>
+            </div>
+            <span class="label-sm m-seats__left">Quedan 2</span>
+          </div>
+          <div class="m-trip__actions">
+            <a class="label-md m-btn m-btn--soft" routerLink="/publicar-viaje">
+              <span class="material-symbols-outlined">edit_note</span>
+              <span>Editar viaje</span>
+            </a>
+            <a class="label-md m-btn m-btn--solid" routerLink="/viajes">
+              <span>Ver detalles</span>
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Como pasajera -->
+        @if (!reservationCancelled()) {
+          <article class="m-trip anim" style="--d: 220ms">
+            <div class="m-trip__top">
+              <span class="label-sm m-chip m-chip--pass">
+                <span class="material-symbols-outlined">directions_car</span>
+                <span>Pasajera reservada</span>
+              </span>
+              <span class="label-sm m-when">
+                <span class="material-symbols-outlined">schedule</span>
+                <span>Mañana · 08:15</span>
+              </span>
+            </div>
+            <div class="m-trip__route">
+              <div class="m-route">
+                <div class="m-route__stop"><span class="m-dot m-dot--to"></span><span class="title-md m-route__name">Moncloa</span></div>
+                <span class="m-route__link"></span>
+                <div class="m-route__stop"><span class="m-dot m-dot--from"></span><span class="title-md m-route__name">Campus Tajamar</span></div>
+              </div>
+              <div class="m-price">
+                <span class="headline-sm m-price__value m-price__value--dark">1,50 €</span>
+                <span class="label-sm m-price__paid">Pagado</span>
+              </div>
+            </div>
+            <div class="m-seats">
+              <div class="m-seats__l m-seats__l--driver">
+                <span class="m-initials label-md">DS</span>
+                <div class="m-driver">
+                  <span class="label-md m-driver__name">Diego S.</span>
+                  <span class="label-sm m-muted-v">Seat León · 4.8 ★</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined m-ok">check_circle</span>
+            </div>
+            <div class="m-trip__actions">
+              <button class="label-md m-btn m-btn--danger" type="button" (click)="cancelReservation()">
+                <span class="material-symbols-outlined">close</span>
+                <span>Cancelar</span>
+              </button>
+            </div>
+          </article>
+        }
+      </section>
+    } @else {
+      <!-- Mis eventos -->
+      <section class="m-section">
+        <div class="m-filter anim" style="--d: 0ms">
+          <span class="label-md m-filter__title">Eventos de la comunidad</span>
+          <a class="label-md m-link" routerLink="/publicar-evento">
+            <span class="material-symbols-outlined">add</span>
+            <span>Crear evento</span>
+          </a>
+        </div>
+        <article class="m-event anim" style="--d: 60ms">
+          <img class="m-event__img" [src]="img.padel" alt="" />
+          <div class="m-event__body">
+            <div class="m-event__top">
+              <span class="label-sm m-chip m-chip--org">Organizador</span>
+              <span class="label-sm m-muted-v">Sáb 29 Mar · 11:00h</span>
+            </div>
+            <h3 class="title-md m-event__title">Torneo Pádel Inter-Másteres Tajamar</h3>
+            <span class="label-sm m-event__meta">
+              <span class="material-symbols-outlined">group</span>16 / 16 plazas llenas
+              <span class="material-symbols-outlined">location_on</span>Pistas Tajamar
+            </span>
+          </div>
+        </article>
+        <article class="m-event m-event--plain anim" style="--d: 110ms">
+          <div class="m-event__body">
+            <div class="m-event__top">
+              <span class="label-sm m-chip m-chip--att">Asistiendo</span>
+              <span class="label-sm m-muted-v">Jue 3 Abr · 17:00h</span>
+            </div>
+            <h3 class="title-md m-event__title">Hackathon IA &amp; Cloud Tajamar 2025</h3>
+            <span class="label-sm m-event__meta"><span class="material-symbols-outlined">person</span>Org. Club Ciber</span>
+          </div>
+        </article>
+        <article class="m-event m-event--plain anim" style="--d: 160ms">
+          <div class="m-event__body">
+            <div class="m-event__top">
+              <span class="label-sm m-chip m-chip--att">Asistiendo</span>
+              <span class="label-sm m-muted-v">Vie 11 Abr · 19:30h</span>
+            </div>
+            <h3 class="title-md m-event__title">Afterwork Fin de Módulo Másteres</h3>
+            <span class="label-sm m-event__meta"><span class="material-symbols-outlined">location_on</span>Terraza C. de Casal</span>
+          </div>
+        </article>
+      </section>
+    }
+  </div>
+} @else {
+  <!-- ======================= ESCRITORIO ======================= -->
+  <div class="d-page">
+    <!-- 1. Cabecera con banner -->
+    <section class="d-head anim" style="--d: 0ms">
+      <div class="d-banner">
+        <svg class="d-banner__waves" preserveAspectRatio="none" viewBox="0 0 800 200" aria-hidden="true">
+          <path d="M-100,100 C150,220 300,20 500,140 C700,260 850,40 1000,120 L1000,200 L-100,200 Z" fill="currentColor"></path>
+          <path d="M-50,60 C200,180 400,-20 650,90 C850,180 950,50 1100,110" fill="none" stroke="currentColor" stroke-width="2"></path>
+        </svg>
+      </div>
+      <div class="d-head__row">
+        <div class="d-head__id">
+          <div class="d-avatar">
+            <div class="d-avatar__img"><img [src]="img.laura" alt="Foto de perfil de Laura García" width="128" height="128" /></div>
+            <button class="d-avatar__btn" type="button" title="Actualizar foto de perfil" aria-label="Actualizar foto de perfil" (click)="changeAvatar()">
+              <span class="material-symbols-outlined">photo_camera</span>
+            </button>
+          </div>
+          <div class="d-who">
+            <div class="d-who__name">
+              <h1 class="headline-lg d-who__h1">{{ name() }}</h1>
+              <span class="label-sm d-verified">
+                <span class="material-symbols-outlined fill">verified</span>
+                <span>Verificado &#64;tajamar</span>
+              </span>
+            </div>
+            <p class="label-lg d-who__master">Máster en Ciberseguridad &amp; Cloud · Tajamar</p>
+          </div>
+        </div>
+        <div class="d-head__actions">
+          <button class="label-lg d-btn d-btn--accent" type="button" (click)="editProfile()">
+            <span class="material-symbols-outlined">manage_accounts</span>
+            <span>Editar perfil</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="d-grid">
+      <!-- Lateral -->
+      <aside class="d-side anim" style="--d: 80ms">
+        <nav class="d-tabs" aria-label="Navegación del perfil">
+          <button class="label-lg d-tab" type="button" [class.d-tab--on]="activeTab() === 'viajes'" [attr.aria-current]="activeTab() === 'viajes' ? 'page' : null" (click)="selectTab('viajes')">
+            <span class="d-tab__l"><span class="material-symbols-outlined">commute</span><span>Mis viajes</span></span>
+            <span class="label-sm d-tab__badge">{{ upcomingCount() }} {{ upcomingCount() === 1 ? 'activo' : 'activos' }}</span>
+          </button>
+          <button class="label-lg d-tab" type="button" [class.d-tab--on]="activeTab() === 'eventos'" [attr.aria-current]="activeTab() === 'eventos' ? 'page' : null" (click)="selectTab('eventos')">
+            <span class="d-tab__l"><span class="material-symbols-outlined">calendar_today</span><span>Mis eventos</span></span>
+            <span class="label-sm d-tab__badge">3</span>
+          </button>
+        </nav>
+
+        <div class="d-community">
+          <div class="d-community__icon"><span class="material-symbols-outlined">diversity_3</span></div>
+          <h3 class="title-md d-community__title">Comunidad Tajamar</h3>
+          <p class="body-sm d-community__text">
+            Los viajes compartidos entre alumnos reducen el tráfico en Moratalaz y Vallecas. Recuerda ser puntual en el punto de encuentro fijado.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Contenido -->
+      <div class="d-main">
+        @switch (activeTab()) {
+          @case ('viajes') {
+            <div class="d-pane">
+              <div class="d-panel d-panel--head anim" style="--d: 120ms">
+                <div>
+                  <h2 class="headline-md d-h">Mis Viajes en BlaBlaMar</h2>
+                  <p class="body-sm d-muted">Gestiona tus trayectos activos y consulta los completados</p>
+                </div>
+                <div class="d-seg">
+                  <button class="label-md d-seg__btn" type="button" [class.d-seg__btn--on]="detailed()" [attr.aria-pressed]="detailed()" (click)="toggleDetailed()">
+                    Próximos ({{ upcomingCount() }})
+                  </button>
+                </div>
+              </div>
+
+              @if (detailed()) {
+                <div class="d-list">
+                  <!-- Como conductora -->
+                  <article class="d-trip anim" style="--d: 0ms">
+                    <div class="d-trip__top">
+                      <div class="d-trip__tags">
+                        <span class="label-sm d-tag d-tag--primary"><span class="material-symbols-outlined">directions_car</span><span>Tú conduces</span></span>
+                        <span class="label-sm d-tag d-tag--ok"><span class="material-symbols-outlined">check_circle</span><span>Confirmado</span></span>
+                      </div>
+                      <div class="headline-sm d-trip__price d-trip__price--primary">
+                        <span>2,00 €</span><span class="body-sm d-trip__per">/ plaza</span>
+                      </div>
+                    </div>
+                    <div class="d-trip__grid">
+                      <div class="d-timeline">
+                        <div class="d-timeline__rail">
+                          <span class="d-timeline__dot d-timeline__dot--from"></span><span class="d-timeline__line"></span><span class="d-timeline__dot d-timeline__dot--to"></span>
+                        </div>
+                        <div class="d-timeline__stops">
+                          <div>
+                            <div class="d-timeline__time"><span class="label-lg d-strong">18:15</span><span class="label-sm d-pill">Hoy</span></div>
+                            <span class="body-md">Campus Tajamar (Aparcamiento Central)</span>
+                            <span class="body-sm d-muted d-block">Calle Pío Felipe, 12, Madrid</span>
+                          </div>
+                          <div>
+                            <div class="d-timeline__time"><span class="label-lg d-strong">18:45</span><span class="label-sm d-muted">(aprox. 30 min)</span></div>
+                            <span class="body-md">Intercambiador de Moncloa</span>
+                            <span class="body-sm d-muted d-block">Dársenas exteriores de superficie</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="d-occupancy">
+                        <span class="label-sm d-muted">Pasajeros confirmados (2/4)</span>
+                        <div class="d-occupancy__avatars">
+                          <span class="label-md d-seat d-seat--a" title="Marcos D. (Master Big Data)">MD</span>
+                          <span class="label-md d-seat d-seat--b" title="Sara P. (2º DAW)">SP</span>
+                          <span class="label-sm d-seat d-seat--free" title="Plaza Libre">+1</span>
+                          <span class="label-sm d-seat d-seat--free" title="Plaza Libre">+1</span>
+                        </div>
+                        <span class="label-sm d-occupancy__free">
+                          <span class="material-symbols-outlined">airline_seat_recline_extra</span><span>2 plazas aún libres</span>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="d-trip__foot">
+                      <span class="body-sm d-muted d-trip__note"><span class="material-symbols-outlined">luggage</span><span>Equipaje mediano permitido</span></span>
+                      <div class="d-trip__btns">
+                        <a class="label-md d-btn d-btn--soft" routerLink="/viajes">Ver detalles</a>
+                        <a class="label-md d-btn d-btn--dark" routerLink="/publicar-viaje"><span class="material-symbols-outlined">edit</span><span>Editar viaje</span></a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Como pasajera -->
+                  @if (!reservationCancelled()) {
+                    <article class="d-trip anim" style="--d: 60ms">
+                      <div class="d-trip__top">
+                        <div class="d-trip__tags">
+                          <span class="label-sm d-tag d-tag--neutral"><span class="material-symbols-outlined">airline_seat_recline_normal</span><span>Eres pasajera</span></span>
+                          <span class="label-sm d-tag d-tag--ok"><span class="material-symbols-outlined">verified_user</span><span>Reserva confirmada</span></span>
+                        </div>
+                        <div class="headline-sm d-trip__price"><span>1,50 €</span><span class="body-sm d-trip__per">pagado</span></div>
+                      </div>
+                      <div class="d-trip__grid">
+                        <div class="d-timeline">
+                          <div class="d-timeline__rail">
+                            <span class="d-timeline__dot d-timeline__dot--from"></span><span class="d-timeline__line"></span><span class="d-timeline__dot d-timeline__dot--to"></span>
+                          </div>
+                          <div class="d-timeline__stops">
+                            <div>
+                              <div class="d-timeline__time"><span class="label-lg d-strong">08:15</span><span class="label-sm d-pill d-pill--sec">Mañana</span></div>
+                              <span class="body-md">Moncloa (C/ Princesa 89)</span>
+                              <span class="body-sm d-muted d-block">Junto a la boca de Metro</span>
+                            </div>
+                            <div>
+                              <div class="d-timeline__time"><span class="label-lg d-strong">08:50</span><span class="label-sm d-muted">Llegada puntual a clase</span></div>
+                              <span class="body-md">Campus Tajamar · Puerta Principal</span>
+                              <span class="body-sm d-muted d-block">Aparcamiento alumnado</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="d-driver">
+                          <img class="d-driver__img" [src]="img.diego" alt="Foto de Diego Serrano" width="48" height="48" />
+                          <div class="d-driver__text">
+                            <span class="label-md d-driver__name">Diego Serrano</span>
+                            <span class="body-sm d-muted d-driver__car">Seat León Gris</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="d-trip__foot">
+                        <button class="label-md d-btn d-btn--danger" type="button" (click)="cancelReservation()">Cancelar mi reserva</button>
+                      </div>
+                    </article>
+                  }
+                </div>
+              } @else {
+                <!-- Viajes pendientes -->
+                <div class="d-list d-list--lg anim" style="--d: 170ms">
+                  <div class="d-list__head">
+                    <h3 class="title-md d-h">Viajes pendientes</h3>
+                    <span class="label-sm d-count">{{ upcomingCount() }} {{ upcomingCount() === 1 ? 'próximo' : 'próximos' }}</span>
+                  </div>
+                  <div class="d-group">
+                    <span class="label-md d-eyebrow">Creados por mí (Conductor)</span>
+                    <div class="d-row">
+                      <div class="d-row__l">
+                        <span class="d-row__icon d-row__icon--primary d-row__icon--round"><span class="material-symbols-outlined">directions_car</span></span>
+                        <div>
+                          <div class="d-row__title"><span class="label-lg">Campus Tajamar → Moncloa</span><span class="label-sm d-badge d-badge--primary">Tú conduces</span></div>
+                          <div class="body-sm d-muted">Hoy · 18:15h · 2/4 plazas ocupadas</div>
+                        </div>
+                      </div>
+                      <span class="label-lg d-row__price">2,00 € / plaza</span>
+                    </div>
+                  </div>
+                  @if (!reservationCancelled()) {
+                    <div class="d-group">
+                      <span class="label-md d-eyebrow">Apuntado (Pasajero)</span>
+                      <div class="d-row">
+                        <div class="d-row__l">
+                          <span class="d-row__icon d-row__icon--ok d-row__icon--round"><span class="material-symbols-outlined">airline_seat_recline_normal</span></span>
+                          <div>
+                            <div class="label-lg">Nuevos Ministerios → Campus Tajamar</div>
+                            <div class="body-sm d-muted">Mañana · 08:30h · con Carlos M.</div>
+                          </div>
+                        </div>
+                        <span class="label-sm d-badge d-badge--ok d-badge--lg">Confirmado</span>
+                      </div>
+                    </div>
+                  }
+                </div>
+
+                <!-- Historial -->
+                <div class="d-list anim" style="--d: 220ms">
+                  <div class="d-row d-row--center">
+                    <div class="d-row__l">
+                      <span class="d-row__icon d-row__icon--neutral d-row__icon--round"><span class="material-symbols-outlined">check</span></span>
+                      <div>
+                        <div class="label-lg">Campus Tajamar → Moncloa</div>
+                        <div class="body-sm d-muted">Viernes pasado · 14:30h · Conductora (3 pasajeros)</div>
+                      </div>
+                    </div>
+                    <span class="label-sm d-badge d-badge--done">Completado</span>
+                  </div>
+                  <div class="d-row d-row--center">
+                    <div class="d-row__l">
+                      <span class="d-row__icon d-row__icon--neutral d-row__icon--round"><span class="material-symbols-outlined">check</span></span>
+                      <div>
+                        <div class="label-lg">Atocha Renfe → Campus Tajamar</div>
+                        <div class="body-sm d-muted">Miércoles 12 Feb · 08:30h · Pasajera con Carlos M.</div>
+                      </div>
+                    </div>
+                    <span class="label-sm d-badge d-badge--done">Completado</span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          @case ('eventos') {
+            <div class="d-pane">
+              <div class="d-panel d-panel--head anim" style="--d: 0ms">
+                <div>
+                  <h2 class="headline-md d-h">Eventos de la Comunidad Tajamar</h2>
+                  <p class="body-sm d-muted">Actividades académicas, deportivas y quedadas entre alumnos</p>
+                </div>
+                <a class="label-lg d-btn d-btn--accent d-btn--sm" routerLink="/publicar-evento">
+                  <span class="material-symbols-outlined">add</span><span>Crear evento</span>
+                </a>
+              </div>
+
+              <div class="d-group anim" style="--d: 60ms">
+                <span class="label-md d-eyebrow">Organizado por ti</span>
+                <article class="d-event">
+                  <div class="d-event__img"><img [src]="img.padel" alt="Pista de pádel" /></div>
+                  <div class="d-event__body">
+                    <div class="d-event__top">
+                      <span class="label-sm d-badge d-badge--sec">Organizador</span>
+                      <span class="body-sm d-muted">Sábado 29 Marzo · 11:00h</span>
+                    </div>
+                    <h3 class="title-md d-event__title">Torneo Pádel Inter-Másteres Tajamar</h3>
+                    <p class="body-sm d-muted d-clamp">
+                      Quedada informal de pádel por parejas en el polideportivo de Tajamar. Nivel mixto principiante/intermedio. ¡Habrá refrescos al terminar!
+                    </p>
+                    <div class="d-event__meta">
+                      <span class="label-sm d-event__m d-event__m--primary"><span class="material-symbols-outlined">group</span><span>16 / 16 plazas llenas</span></span>
+                      <span class="label-sm d-event__m"><span class="material-symbols-outlined">location_on</span><span>Pistas Tajamar</span></span>
+                    </div>
+                  </div>
+                  <div class="d-event__btns">
+                    <button class="label-md d-btn d-btn--dark" type="button" (click)="soon('Gestionar inscritos')">Gestionar inscritos</button>
+                    <a class="label-md d-btn d-btn--soft" routerLink="/publicar-evento">Editar</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="d-group anim" style="--d: 120ms">
+                <span class="label-md d-eyebrow">Eventos a los que asistes</span>
+                <div class="d-cards">
+                  <article class="d-card">
+                    <div class="d-card__body">
+                      <div class="d-card__top">
+                        <span class="label-sm d-badge d-badge--ok">Asistiendo</span>
+                        <span class="label-sm d-muted">Jueves 3 Abril · 17:00h</span>
+                      </div>
+                      <h4 class="title-md d-card__title">Hackathon IA &amp; Cloud Tajamar 2025</h4>
+                      <p class="body-sm d-muted d-clamp">24 horas desarrollando soluciones con LLMs locales y Azure. Auditorio Central de Tajamar con pizza incluida.</p>
+                    </div>
+                    <div class="d-card__foot">
+                      <span class="label-sm d-muted d-card__org"><span class="material-symbols-outlined">person</span><span>Org. Club Ciber</span></span>
+                      <button class="label-sm d-btn d-btn--soft d-btn--xs" type="button" (click)="soon('Ver programa')">Ver programa</button>
+                    </div>
+                  </article>
+                  <article class="d-card">
+                    <div class="d-card__body">
+                      <div class="d-card__top">
+                        <span class="label-sm d-badge d-badge--ok">Asistiendo</span>
+                        <span class="label-sm d-muted">Viernes 11 Abril · 19:30h</span>
+                      </div>
+                      <h4 class="title-md d-card__title">Afterwork Fin de Módulo Másteres</h4>
+                      <p class="body-sm d-muted d-clamp">Encuentro distendido de networking en terraza cercana a Conde de Casal para celebrar la entrega del proyecto 2.</p>
+                    </div>
+                    <div class="d-card__foot">
+                      <span class="label-sm d-muted d-card__org"><span class="material-symbols-outlined">location_on</span><span>Terraza C. de Casal</span></span>
+                      <button class="label-sm d-btn d-btn--soft d-btn--xs" type="button" (click)="soon('Ver detalles')">Ver detalles</button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          }
+
+          @case ('ajustes') {
+            <div class="d-pane">
+              <section class="d-panel d-panel--col anim" style="--d: 0ms">
+                <div class="d-panel__head">
+                  <div>
+                    <h3 class="headline-sm d-h">Datos de la Cuenta Tajamar</h3>
+                    <p class="body-sm d-muted">Tu información oficial de estudiante vinculada a BlaBlaMar</p>
+                  </div>
+                  <span class="material-symbols-outlined d-panel__icon">badge</span>
+                </div>
+                <form class="d-form" (submit)="$event.preventDefault()">
+                  <div class="d-field">
+                    <label class="label-lg" for="input-name">Nombre completo</label>
+                    <input class="body-md d-input" id="input-name" type="text" [value]="name()" (input)="name.set(value($event))" />
+                  </div>
+                  <div class="d-field">
+                    <div class="d-field__row">
+                      <label class="label-lg" for="input-email">Correo institucional Tajamar</label>
+                      <span class="label-sm d-locked"><span class="material-symbols-outlined">lock</span> Bloqueado</span>
+                    </div>
+                    <input class="body-md d-input d-input--locked" id="input-email" type="email" readonly value="laura.garcia@tajamar.es" />
+                    <span class="body-sm d-muted">Para cambiarlo, contacta con secretaría académica.</span>
+                  </div>
+                  <div class="d-field d-field--wide">
+                    <label class="label-lg" for="input-bio">Biografía de presentación</label>
+                    <textarea class="body-md d-input d-input--area" id="input-bio" rows="3" maxlength="200" [value]="bio()" (input)="bio.set(value($event))"></textarea>
+                    <span class="body-sm d-muted">Máximo 200 caracteres para mostrar en el perfil rápido.</span>
+                  </div>
+                </form>
+              </section>
+
+              <section class="d-panel d-panel--col anim" style="--d: 60ms">
+                <div class="d-panel__head">
+                  <div>
+                    <h3 class="headline-sm d-h">Preferencias de Viaje</h3>
+                    <p class="body-sm d-muted">Define el ambiente dentro del coche para tus compañeros</p>
+                  </div>
+                </div>
+                <div class="d-prefs">
+                  @for (p of preferences(); track p.title; let i = $index) {
+                    <label class="d-pref" [class.d-pref--locked]="p.locked">
+                      <div class="d-pref__l">
+                        <span class="d-pref__icon d-pref__icon--{{ p.tone }}"><span class="material-symbols-outlined">{{ p.icon }}</span></span>
+                        <div class="d-pref__text">
+                          <span class="label-lg">{{ p.title }}</span>
+                          <span class="body-sm d-muted">{{ p.hint }}</span>
+                        </div>
+                      </div>
+                      <input class="d-pref__check" type="checkbox" [checked]="p.checked" [disabled]="p.locked" (change)="togglePreference(i)" />
+                    </label>
+                  }
+                </div>
+              </section>
+
+              <section class="d-panel d-panel--col anim" style="--d: 120ms">
+                <div class="d-panel__head">
+                  <div>
+                    <h3 class="headline-sm d-h">Viajes pendientes</h3>
+                    <p class="body-sm d-muted">Tus próximos trayectos programados en BlaBlaMar</p>
+                  </div>
+                  <span class="material-symbols-outlined d-panel__icon">commute</span>
+                </div>
+                <div class="d-mini">
+                  <div class="d-group d-group--tight">
+                    <span class="label-md d-eyebrow d-eyebrow--flat">Creados por mí</span>
+                    <div class="d-mini__row">
+                      <div class="d-row__l">
+                        <span class="d-row__icon d-row__icon--primary"><span class="material-symbols-outlined">directions_car</span></span>
+                        <div class="d-mini__text">
+                          <span class="label-lg">Moncloa → Campus Tajamar</span>
+                          <span class="body-sm d-muted">Mañana · 08:15h · 2/4 plazas ocupadas</span>
+                        </div>
+                      </div>
+                      <span class="label-sm d-badge d-badge--primary d-badge--lg">Conductor</span>
+                    </div>
+                  </div>
+                  <div class="d-group d-group--tight">
+                    <span class="label-md d-eyebrow d-eyebrow--flat">Apuntado</span>
+                    <div class="d-mini__row">
+                      <div class="d-row__l">
+                        <span class="d-row__icon d-row__icon--ok"><span class="material-symbols-outlined">airline_seat_recline_normal</span></span>
+                        <div class="d-mini__text">
+                          <span class="label-lg">Campus Tajamar → Nuevos Ministerios</span>
+                          <span class="body-sm d-muted">Jueves · 18:30h · con Carlos M.</span>
+                        </div>
+                      </div>
+                      <span class="label-sm d-badge d-badge--ok d-badge--lg">Confirmado</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <div class="d-save anim" style="--d: 180ms">
+                <button class="label-md d-btn d-btn--soft" type="button" (click)="logout()">
+                  <span class="material-symbols-outlined">logout</span><span>Cerrar sesión actual</span>
+                </button>
+                <button class="label-lg d-btn d-btn--accent d-btn--save" type="button" (click)="save()">
+                  <span class="material-symbols-outlined">save</span><span>Guardar todos los cambios</span>
+                </button>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Aviso -->
+<div class="toast" [class.toast--on]="toastOpen()" role="status" aria-live="polite">
+  <span class="toast__icon"><span class="material-symbols-outlined">check_circle</span></span>
+  <span class="toast__text">
+    <span class="label-lg toast__title">{{ toastTitle() }}</span>
+    <span class="body-sm toast__msg">{{ toastMessage() }}</span>
+  </span>
+</div>

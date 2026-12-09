@@ -1,0 +1,603 @@
+@if (isMobile()) {
+  <!-- ======================= MÓVIL ======================= -->
+  <div class="m-page">
+    <!-- Progreso -->
+    <div class="m-progress anim" style="--d: 0ms">
+      <div class="m-progress__top">
+        <span class="label-md m-progress__badge">
+          <span class="material-symbols-outlined">bolt</span>
+          Paso 1 de 4 · En menos de 30 segundos
+        </span>
+        <span class="label-sm m-progress__pct">25% completado</span>
+      </div>
+      <div class="m-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" aria-label="Progreso del formulario">
+        <div class="m-progress__bar"></div>
+      </div>
+    </div>
+
+    <form class="m-form" (submit)="submit($event)">
+      <!-- 1. Ruta -->
+      <section class="m-card anim" style="--d: 60ms">
+        <h2 class="headline-sm m-card__title">
+          <span class="material-symbols-outlined">explore</span>
+          <span>Ruta del viaje</span>
+        </h2>
+
+        <div class="m-route">
+          <div class="m-route__spine" aria-hidden="true">
+            <span class="m-route__dot m-route__dot--from"></span>
+            <span class="m-route__dot m-route__dot--to"></span>
+          </div>
+
+          <div class="m-field m-field--route">
+            <span class="material-symbols-outlined m-field__icon m-field__icon--from">radio_button_checked</span>
+            <div class="m-field__body">
+              <label class="label-sm m-field__label" for="m-origin">Origen</label>
+              <input
+                class="body-md m-field__input"
+                id="m-origin"
+                type="text"
+                placeholder="Ej. Metro Pacífico, Madrid"
+                [value]="origin()"
+                (input)="origin.set(value($event))"
+              />
+            </div>
+          </div>
+
+          <button class="m-swap" type="button" aria-label="Invertir origen y destino" (click)="swapRoute()">
+            <span class="material-symbols-outlined">swap_vert</span>
+          </button>
+
+          <div class="m-field m-field--route">
+            <span class="material-symbols-outlined fill m-field__icon m-field__icon--to">location_on</span>
+            <div class="m-field__body">
+              <div class="m-field__row">
+                <label class="label-sm m-field__label" for="m-dest">Destino</label>
+                <span class="label-sm m-field__hint">Campus Tajamar</span>
+              </div>
+              <input
+                class="body-md m-field__input"
+                id="m-dest"
+                type="text"
+                [value]="destination()"
+                (input)="destination.set(value($event))"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Cuándo -->
+      <section class="m-card anim" style="--d: 120ms">
+        <div class="m-card__head">
+          <h2 class="headline-sm m-card__title">
+            <span class="material-symbols-outlined">schedule</span>
+            <span>¿Cuándo sales?</span>
+          </h2>
+          <span class="label-md m-card__aside">Puntual</span>
+        </div>
+
+        <div class="m-when">
+          <div class="m-field m-field--box">
+            <label class="label-sm m-field__label" for="m-date">Fecha</label>
+            <div class="m-field__inline">
+              <span class="material-symbols-outlined">event</span>
+              <input
+                class="title-md m-field__input"
+                id="m-date"
+                type="text"
+                [value]="mobileDate()"
+                (input)="mobileDate.set(value($event))"
+              />
+            </div>
+          </div>
+          <div class="m-field m-field--box">
+            <label class="label-sm m-field__label" for="m-time">Hora de salida</label>
+            <div class="m-field__inline">
+              <span class="material-symbols-outlined">access_time</span>
+              <input
+                class="title-md m-field__input"
+                id="m-time"
+                type="text"
+                [value]="mobileTime()"
+                (input)="mobileTime.set(value($event))"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Plazas y aportación -->
+      <section class="m-card m-card--loose anim" style="--d: 180ms">
+        <h2 class="headline-sm m-card__title">
+          <span class="material-symbols-outlined">airline_seat_recline_normal</span>
+          <span>Plazas y aportación</span>
+        </h2>
+
+        <div class="m-seats">
+          <div>
+            <p class="label-lg">Plazas disponibles</p>
+            <p class="body-sm m-muted">Sin contar conductor</p>
+          </div>
+          <div class="m-stepper">
+            <button class="m-stepper__btn" type="button" aria-label="Disminuir plazas" [disabled]="seats() <= minSeats" (click)="changeSeats(-1)">
+              <span class="material-symbols-outlined">remove</span>
+            </button>
+            <span class="title-md m-stepper__value" aria-live="polite">{{ seats() }}</span>
+            <button class="m-stepper__btn" type="button" aria-label="Aumentar plazas" [disabled]="seats() >= maxSeats" (click)="changeSeats(1)">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="m-price">
+          <div class="m-price__head">
+            <label class="label-lg" for="m-price">Aportación recomendada</label>
+            <span class="label-sm m-price__hint">Gastos de combustible</span>
+          </div>
+          <div class="m-price__row">
+            <div class="m-price__box">
+              <input
+                class="headline-sm m-price__input"
+                id="m-price"
+                type="text"
+                inputmode="decimal"
+                [value]="priceText()"
+                (input)="priceText.set(value($event))"
+              />
+              <span class="label-md m-muted m-price__unit">por plaza</span>
+            </div>
+            <button class="label-md m-price__btn" type="button" (click)="setPrice(0)">Gratis (0€)</button>
+            <button class="label-md m-price__btn m-price__btn--suggested" type="button" (click)="setPrice(suggestedPrice())">
+              Sugerido ({{ suggestedPrice() }}€)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Preferencias -->
+      <section class="m-card anim" style="--d: 240ms">
+        <h2 class="headline-sm m-card__title">
+          <span class="material-symbols-outlined">tune</span>
+          <span>Preferencias y punto de encuentro</span>
+        </h2>
+
+        <div class="m-chips">
+          @for (p of mobilePrefs; track p.id) {
+            <button
+              class="label-md m-chip"
+              type="button"
+              [class.m-chip--on]="isPrefActive(p.id)"
+              [attr.aria-pressed]="isPrefActive(p.id)"
+              (click)="togglePref(p.id)"
+            >
+              <span class="material-symbols-outlined">{{ p.icon }}</span>
+              {{ p.label }}
+            </button>
+          }
+        </div>
+
+        <div class="m-notes">
+          <label class="label-sm m-field__label" for="m-notes">Detalles del punto de encuentro</label>
+          <textarea
+            class="body-sm m-notes__input"
+            id="m-notes"
+            rows="2"
+            placeholder="Ej. Esperaré en la parada de taxis justo al lado de la boca de metro..."
+            [value]="notes()"
+            (input)="notes.set(value($event))"
+          ></textarea>
+        </div>
+
+        <div class="m-trust">
+          <span class="material-symbols-outlined">verified_user</span>
+          <p class="label-sm">Solo accesible por la comunidad verificada de máster de Tajamar.</p>
+        </div>
+      </section>
+
+      <!-- Acciones -->
+      <div class="m-actions anim" style="--d: 300ms">
+        <button
+          class="label-lg m-submit"
+          type="submit"
+          [class.m-submit--done]="submitState() === 'done'"
+          [class.m-submit--busy]="submitState() === 'loading'"
+          [attr.aria-busy]="submitState() === 'loading'"
+        >
+          @switch (submitState()) {
+            @case ('loading') {
+              <span class="material-symbols-outlined m-spin">progress_activity</span>
+              Publicando viaje...
+            }
+            @case ('done') {
+              <span class="material-symbols-outlined">check_circle</span>
+              ¡Viaje publicado!
+            }
+            @default {
+              <span class="material-symbols-outlined">add_circle</span>
+              Publicar viaje ahora
+            }
+          }
+        </button>
+        <button class="label-md m-cancel" type="button" (click)="cancel()">Cancelar y volver</button>
+      </div>
+    </form>
+  </div>
+} @else {
+  <!-- ======================= ESCRITORIO ======================= -->
+  <div class="d-page">
+    <div class="d-wrap">
+      <!-- Etiquetas de contexto -->
+      <div class="d-tags anim" style="--d: 0ms">
+        <div class="label-md d-tag d-tag--primary">
+          <span class="material-symbols-outlined fill">school</span>
+          <span>Comunidad Tajamar</span>
+          <span class="d-tag__sep">·</span>
+          <span class="d-tag__muted">Nuevo trayecto</span>
+        </div>
+        <div class="label-sm d-tag d-tag--secondary">
+          <span class="material-symbols-outlined">bolt</span>
+          <span>Publica tu trayecto en menos de 30 segundos</span>
+        </div>
+      </div>
+
+      <div class="d-intro anim" style="--d: 50ms">
+        <h1 class="headline-lg d-title">Publicar un viaje</h1>
+        <p class="body-md d-lead">
+          Comparte coche con tus compañeros de máster, reduce gastos en desplazamientos y ayuda a descongestionar el campus Tajamar.
+        </p>
+      </div>
+
+      <div class="d-grid">
+        <!-- Columna del formulario -->
+        <form class="d-form" (submit)="submit($event)">
+          <!-- 1. Ruta -->
+          <section class="d-card d-card--primary anim" style="--d: 100ms">
+            <header class="d-card__head">
+              <div class="d-card__heading">
+                <span class="d-card__icon d-card__icon--primary"><span class="material-symbols-outlined">route</span></span>
+                <h2 class="headline-sm">1. Ruta del trayecto</h2>
+              </div>
+              <span class="label-sm d-step">Paso 1 de 4</span>
+            </header>
+
+            <div class="d-route">
+              <div>
+                <label class="label-lg d-label" for="input-origin">Punto de salida (Origen)</label>
+                <div class="d-input">
+                  <span class="material-symbols-outlined d-input__icon">radio_button_checked</span>
+                  <input
+                    class="body-md d-input__field"
+                    id="input-origin"
+                    type="text"
+                    placeholder="Ej. Metro Pacífico o Calle Conde de Casal"
+                    [value]="origin()"
+                    (input)="origin.set(value($event))"
+                  />
+                </div>
+              </div>
+
+              <div class="d-swap">
+                <span class="d-swap__line"></span>
+                <button class="d-swap__btn" type="button" title="Invertir trayecto" aria-label="Invertir trayecto" (click)="swapRoute()">
+                  <span class="material-symbols-outlined">swap_vert</span>
+                </button>
+              </div>
+
+              <div>
+                <div class="d-label-row">
+                  <label class="label-lg" for="input-destination">Punto de destino</label>
+                  <span class="label-sm d-label-row__hint">Campus Tajamar predeterminado</span>
+                </div>
+                <div class="d-input">
+                  <span class="material-symbols-outlined d-input__icon d-input__icon--error">location_on</span>
+                  <input
+                    class="body-md d-input__field"
+                    id="input-destination"
+                    type="text"
+                    placeholder="Indica la dirección o punto de llegada"
+                    [value]="destination()"
+                    (input)="destination.set(value($event))"
+                  />
+                </div>
+              </div>
+
+              @if (stopOpen()) {
+                <div class="d-stop">
+                  <label class="label-lg d-label" for="input-stop">Parada intermedia</label>
+                  <div class="d-input">
+                    <span class="material-symbols-outlined d-input__icon d-input__icon--secondary">add_location_alt</span>
+                    <input
+                      class="body-md d-input__field d-input__field--remove"
+                      id="input-stop"
+                      type="text"
+                      placeholder="Ej. Estación de Atocha Renfe (opcional)"
+                      [value]="stop()"
+                      (input)="stop.set(value($event))"
+                    />
+                    <button class="d-input__remove" type="button" aria-label="Quitar parada intermedia" (click)="removeStop()">
+                      <span class="material-symbols-outlined">close</span>
+                    </button>
+                  </div>
+                </div>
+              } @else {
+                <div class="d-add-stop">
+                  <button class="label-md d-link-btn" type="button" (click)="openStop()">
+                    <span class="material-symbols-outlined">add_circle</span>
+                    <span>+ Añadir parada intermedia</span>
+                  </button>
+                </div>
+              }
+            </div>
+          </section>
+
+          <!-- 2. Horarios -->
+          <section class="d-card d-card--secondary anim" style="--d: 160ms">
+            <header class="d-card__head">
+              <div class="d-card__heading">
+                <span class="d-card__icon d-card__icon--secondary"><span class="material-symbols-outlined">schedule</span></span>
+                <h2 class="headline-sm">2. Horarios y Frecuencia</h2>
+              </div>
+              <span class="label-sm d-step">Paso 2 de 4</span>
+            </header>
+
+            <div class="d-block">
+              <label class="label-lg d-label" for="input-trip-date">Fecha del viaje</label>
+              <div class="d-input">
+                <span class="material-symbols-outlined d-input__icon">calendar_today</span>
+                <input
+                  class="body-md d-input__field"
+                  id="input-trip-date"
+                  type="date"
+                  [value]="date()"
+                  (input)="date.set(value($event))"
+                />
+              </div>
+            </div>
+
+            <div class="d-two">
+              <div>
+                <label class="label-lg d-label" for="time-departure">Hora de salida</label>
+                <div class="d-input">
+                  <span class="material-symbols-outlined d-input__icon">alarm</span>
+                  <input
+                    class="body-md d-input__field"
+                    id="time-departure"
+                    type="time"
+                    [value]="departure()"
+                    (input)="departure.set(value($event))"
+                  />
+                </div>
+                <span class="body-sm d-help">Recomendado: 15 min antes de clase</span>
+              </div>
+              <div>
+                <label class="label-lg d-label" for="time-arrival">Llegada estimada</label>
+                <div class="d-input">
+                  <span class="material-symbols-outlined d-input__icon d-input__icon--tertiary">flag</span>
+                  <input
+                    class="body-md d-input__field"
+                    id="time-arrival"
+                    type="time"
+                    [value]="arrival()"
+                    (input)="arrival.set(value($event))"
+                  />
+                </div>
+                <span class="body-sm d-help">Aproximadamente 25 min de trayecto</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Plazas y precio -->
+          <section class="d-card d-card--tertiary anim" style="--d: 220ms">
+            <header class="d-card__head">
+              <div class="d-card__heading">
+                <span class="d-card__icon d-card__icon--tertiary"><span class="material-symbols-outlined">airline_seat_recline_normal</span></span>
+                <h2 class="headline-sm">3. Plazas y Aportación de gasolina</h2>
+              </div>
+              <span class="label-sm d-step">Paso 3 de 4</span>
+            </header>
+
+            <div class="d-two d-two--panels">
+              <div class="d-panel">
+                <div>
+                  <p class="label-lg d-panel__title">Plazas libres para pasajeros</p>
+                  <p class="body-sm d-panel__help">Comodidad recomendada: máx. 3 detrás</p>
+                </div>
+                <div class="d-seats">
+                  <div class="d-seats__icons" aria-hidden="true">
+                    @for (i of seatSlots; track i + (i < seats() ? ':on' : ':off')) {
+                      <span class="material-symbols-outlined d-seat" [class.d-seat--on]="i < seats()">{{
+                        i < seats() ? 'airline_seat_recline_extra' : 'chair'
+                      }}</span>
+                    }
+                  </div>
+                  <div class="d-stepper">
+                    <button class="d-stepper__btn" type="button" aria-label="Restar una plaza" [disabled]="seats() <= minSeats" (click)="changeSeats(-1)">
+                      <span class="material-symbols-outlined">remove</span>
+                    </button>
+                    <span class="headline-sm d-stepper__value" aria-live="polite">{{ seats() }}</span>
+                    <button class="d-stepper__btn" type="button" aria-label="Añadir una plaza" [disabled]="seats() >= maxSeats" (click)="changeSeats(1)">
+                      <span class="material-symbols-outlined">add</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-panel">
+                <div>
+                  <label class="label-lg d-panel__title" for="input-price">Aportación por plaza y trayecto</label>
+                  <p class="body-sm d-panel__help">Cubre combustible y parking sin lucro</p>
+                </div>
+                <div class="d-price">
+                  <div class="d-price__box">
+                    <input
+                      class="headline-sm d-price__input"
+                      id="input-price"
+                      type="number"
+                      min="0"
+                      max="8"
+                      step="0.50"
+                      [value]="priceText()"
+                      (input)="priceText.set(value($event))"
+                    />
+                    <span class="headline-sm d-price__unit">€</span>
+                  </div>
+                  <div class="d-price__quick">
+                    <button class="label-md d-quick" type="button" (click)="setPrice(0)">Gratis (0 €)</button>
+                    <button class="label-md d-quick d-quick--suggested" type="button" (click)="setPrice(suggestedPrice())">
+                      Sugerido ({{ suggestedPrice().toFixed(2) }} €)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="body-sm d-note">
+              <span class="material-symbols-outlined">verified_user</span>
+              <span>BlaBlaMar fomenta compartir gastos reales entre alumnos de Tajamar sin comisiones ni recargos.</span>
+            </p>
+          </section>
+
+          <!-- 4. Preferencias -->
+          <section class="d-card d-card--fixed anim" style="--d: 280ms">
+            <header class="d-card__head">
+              <div class="d-card__heading">
+                <span class="d-card__icon d-card__icon--neutral"><span class="material-symbols-outlined">tune</span></span>
+                <h2 class="headline-sm">4. Preferencias y Punto de Encuentro</h2>
+              </div>
+              <span class="label-sm d-step">Paso 4 de 4</span>
+            </header>
+
+            <div class="d-block d-block--lg">
+              <p class="label-lg d-label d-label--lg" id="prefs-label">
+                Preferencia de viaje a bordo (pulsa para activar/desactivar)
+              </p>
+              <div class="d-chips" role="group" aria-labelledby="prefs-label">
+                @for (p of desktopPrefs; track p.id) {
+                  <button
+                    class="label-lg d-chip"
+                    type="button"
+                    [class.d-chip--on]="isPrefActive(p.id)"
+                    [attr.aria-pressed]="isPrefActive(p.id)"
+                    (click)="togglePref(p.id)"
+                  >
+                    <span class="material-symbols-outlined">{{ p.icon }}</span>
+                    <span>{{ p.label }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div>
+              <label class="label-lg d-label" for="trip-notes">Detalles del punto de encuentro y avisos</label>
+              <textarea
+                class="body-md d-textarea"
+                id="trip-notes"
+                rows="3"
+                maxlength="300"
+                placeholder="Ej. Espero en la boca de metro de Pacífico (salida Doctor Esquerdo). Si hay tráfico aviso por el chat interno."
+                [value]="notes()"
+                (input)="notes.set(value($event))"
+              ></textarea>
+              <div class="body-sm d-notes-foot">
+                <span>Sé lo más específico posible para evitar confusiones.</span>
+                <span>{{ notesLength() }} / 300</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="d-actions anim" style="--d: 340ms">
+            <button class="label-lg d-cancel" type="button" (click)="cancel()">Cancelar</button>
+            <button class="headline-sm d-submit" type="submit">
+              <span class="material-symbols-outlined">rocket_launch</span>
+              <span>Publicar viaje ahora</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Resumen en vivo -->
+        <aside class="d-aside anim" style="--d: 160ms" aria-label="Resumen del viaje">
+          <div class="d-summary">
+            <div class="d-summary__head">
+              <span class="d-summary__pulse"></span>
+              <span class="label-lg d-summary__title">RESUMEN DEL VIAJE</span>
+            </div>
+            <p class="body-sm d-summary__lead">Así verán tu viaje los alumnos de máster Tajamar en la cartelera:</p>
+
+            <div class="d-preview">
+              <div class="d-preview__top">
+                <div class="d-preview__times">
+                  <span class="headline-sm d-preview__start">{{ departure() || '--:--' }}</span>
+                  <span class="material-symbols-outlined">arrow_forward</span>
+                  <span class="title-md">{{ arrival() || '--:--' }}</span>
+                </div>
+                <div class="d-preview__price">
+                  <span class="headline-md">{{ previewPrice() }}</span>
+                  <span class="label-sm">por plaza</span>
+                </div>
+              </div>
+
+              <div class="d-preview__route">
+                <div class="d-preview__stop">
+                  <span class="d-preview__dot d-preview__dot--from"></span>
+                  <span class="label-md d-preview__text">{{ previewOrigin() }}</span>
+                </div>
+                <span class="d-preview__link"></span>
+                <div class="d-preview__stop">
+                  <span class="d-preview__dot d-preview__dot--to"></span>
+                  <span class="label-md d-preview__text d-preview__text--strong">{{ previewDestination() }}</span>
+                </div>
+              </div>
+
+              <div class="label-sm d-preview__date">
+                <div class="d-preview__date-l">
+                  <span class="material-symbols-outlined">event_repeat</span>
+                  <span>Fecha: {{ previewDate() }}</span>
+                </div>
+                <span class="d-preview__active">Activo</span>
+              </div>
+
+              <div class="d-preview__driver">
+                <div class="d-preview__who">
+                  <img [src]="driverImg" alt="Foto de perfil del conductor" width="36" height="36" />
+                  <div>
+                    <span class="label-lg d-preview__name">Marcos V.</span>
+                    <span class="label-sm d-preview__role">Máster Cloud DevOps</span>
+                  </div>
+                </div>
+                <span class="label-sm d-preview__seats">
+                  <span class="material-symbols-outlined">airline_seat_recline_normal</span>
+                  <span>{{ previewSeats() }}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diálogo de éxito -->
+  @if (dialogOpen()) {
+    <div class="d-dialog" (click)="closeDialog()">
+      <div
+        class="d-dialog__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="publish-success-title"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="d-dialog__icon">
+          <span class="material-symbols-outlined fill">check_circle</span>
+        </div>
+        <div>
+          <h3 class="headline-md d-dialog__title" id="publish-success-title">¡Viaje publicado con éxito!</h3>
+          <p class="body-md d-dialog__text">
+            Tus compañeros de Tajamar ya pueden solicitar plaza en tu ruta desde Vallecas y alrededores.
+          </p>
+        </div>
+        <button class="label-lg d-dialog__btn" type="button" (click)="viewPublished()">Ver mi viaje publicado</button>
+      </div>
+    </div>
+  }
+}
