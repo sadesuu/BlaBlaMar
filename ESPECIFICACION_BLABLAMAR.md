@@ -400,16 +400,16 @@ Diseño: `login_escritorio` (dos columnas: panel navy de marca + tarjeta de logi
 ### 6.1 Contenido
 
 - **Panel de marca (escritorio):** logo ámbar con `directions_car`, "BlaBlaMar / TAJAMAR MÁSTER", título "Comparte coche con tu gente de Tajamar", texto de presentación, tres ventajas (Ahorra dinero en tus trayectos · Conoce gente de tu máster · Menos CO₂ para Madrid) y tarjeta "+320 alumnos activos · Campus Madrid · Vallecas · Verificado". Todo es texto fijo.
-- **Formulario:** chip "Acceso estudiantes", título "Inicia sesión en BlaBlaMar", subtítulo, campos **Correo del centro** (icono `mail`, placeholder `tu.nombre@tajamar.es`, ayuda "Solo se admiten correos @tajamar.es") y **Contraseña** (icono `lock`, botón de ojo para mostrar u ocultar), casilla **Recordarme** y botón ámbar **Iniciar sesión**.
+- **Formulario:** chip "Acceso estudiantes", título "Inicia sesión en BlaBlaMar", subtítulo, campos **Correo del centro** (icono `mail`, placeholder `tu.nombre@tajamar365.com`, ayuda "Solo se admiten correos @tajamar365.com") y **Contraseña** (icono `lock`, botón de ojo para mostrar u ocultar), casilla **Recordarme** y botón ámbar **Iniciar sesión**.
 
 ### 6.2 Comportamiento
 
 | Caso | Resultado (textos del prototipo) |
 |---|---|
-| Correo vacío o que no termina en `@tajamar.es` | Error bajo el campo: "Introduce un correo válido terminado en @tajamar.es" (móvil: "Debes utilizar tu cuenta corporativa @tajamar.es") |
+| Correo vacío o que no termina en `@tajamar365.com` | Error bajo el campo: "Introduce un correo válido terminado en @tajamar365.com" (móvil: "Debes utilizar tu cuenta corporativa @tajamar365.com") |
 | Contraseña vacía o de menos de 6 caracteres | "La contraseña debe tener al menos 6 caracteres" |
 | Enviando | Botón deshabilitado con spinner y texto "Cargando..." (móvil: "Conectando...") |
-| Credenciales incorrectas o usuario inactivo (`ESTADO` = 0) | Aviso: "Credenciales incorrectas. Comprueba tu correo @tajamar.es y contraseña." |
+| Credenciales incorrectas o usuario inactivo (`ESTADO` = 0) | Aviso: "Credenciales incorrectas. Comprueba tu correo @tajamar365.com y contraseña." |
 | Correcto | Se guarda la sesión y se navega a `/eventos` (o a la URL que se pidió antes del login) |
 
 ### 6.3 Sesión
