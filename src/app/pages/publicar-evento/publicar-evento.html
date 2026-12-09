@@ -1,0 +1,330 @@
+@if (isMobile()) {
+  <!-- ======================= MÓVIL ======================= -->
+  <div class="m-page">
+    <div class="m-intro anim" style="--d: 0ms">
+      <div class="label-sm m-badge">
+        <span class="material-symbols-outlined fill">celebration</span>
+        <span>Comunidad Tajamar</span>
+      </div>
+      <h1 class="headline-sm m-title">Publicar un evento</h1>
+      <p class="body-sm m-lead">Organiza quedadas, charlas o planes con compañeros de máster.</p>
+    </div>
+
+    <form class="m-card anim" style="--d: 70ms" novalidate (submit)="$event.preventDefault()">
+      <!-- Título -->
+      <div class="m-group">
+        <label class="label-lg" for="event-title">Título del evento <span class="m-req">*</span></label>
+        <div class="m-input">
+          <span class="material-symbols-outlined m-input__icon">edit_note</span>
+          <input
+            #titleInput
+            class="body-md m-input__field"
+            [class.m-input__field--error]="titleError()"
+            id="event-title"
+            type="text"
+            maxlength="70"
+            placeholder="Ej. Torneo de Pádel Inter-Másteres"
+            [value]="title()"
+            (input)="title.set(value($event))"
+          />
+        </div>
+      </div>
+
+      <!-- Portada -->
+      <div class="m-group">
+        <span class="label-lg">Foto de portada</span>
+        <button class="m-upload" type="button" (click)="fileInput.click()">
+          @if (coverSrc(); as src) {
+            <img class="m-upload__img" [src]="src" alt="Vista previa de la portada" />
+            <span class="m-upload__overlay label-md">
+              <span class="material-symbols-outlined">change_circle</span>
+              <span>Cambiar foto</span>
+            </span>
+          } @else {
+            <span class="m-upload__empty">
+              <span class="m-upload__icon"><span class="material-symbols-outlined">add_photo_alternate</span></span>
+              <span class="label-md m-upload__title">Toca para subir foto de portada</span>
+              <span class="label-sm m-upload__hint">Formato PNG o JPG (máx. 5MB)</span>
+            </span>
+          }
+        </button>
+        <input #fileInput class="m-hidden" type="file" accept="image/png, image/jpeg" (change)="onFile($event)" />
+      </div>
+
+      <!-- Fecha y hora -->
+      <div class="m-two">
+        <div class="m-group">
+          <label class="label-lg" for="event-date">Fecha <span class="m-req">*</span></label>
+          <div class="m-input">
+            <span class="material-symbols-outlined m-input__icon m-input__icon--sm">calendar_today</span>
+            <input
+              class="body-sm m-input__field m-input__field--sm"
+              id="event-date"
+              type="date"
+              [value]="date()"
+              (input)="date.set(value($event))"
+            />
+          </div>
+        </div>
+        <div class="m-group">
+          <label class="label-lg" for="event-time">Hora <span class="m-req">*</span></label>
+          <div class="m-input">
+            <span class="material-symbols-outlined m-input__icon m-input__icon--sm">schedule</span>
+            <input
+              class="body-sm m-input__field m-input__field--sm"
+              id="event-time"
+              type="time"
+              [value]="time()"
+              (input)="time.set(value($event))"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Lugar -->
+      <div class="m-group">
+        <label class="label-lg" for="event-location">Lugar del encuentro <span class="m-req">*</span></label>
+        <div class="m-input">
+          <span class="material-symbols-outlined m-input__icon">pin_drop</span>
+          <input
+            class="body-md m-input__field"
+            id="event-location"
+            type="text"
+            placeholder="Ej. Aula Magna Tajamar o Pistas de Pádel"
+            [value]="location()"
+            (input)="location.set(value($event))"
+          />
+        </div>
+      </div>
+
+      <!-- Aforo -->
+      <div class="m-group">
+        <div class="m-row">
+          <label class="label-lg" for="event-capacity">Aforo máximo</label>
+          <span class="label-sm m-muted">Opcional</span>
+        </div>
+        <div class="m-input">
+          <span class="material-symbols-outlined m-input__icon">group</span>
+          <input
+            class="body-md m-input__field"
+            id="event-capacity"
+            type="number"
+            min="2"
+            max="500"
+            placeholder="Ej. 16 asistentes"
+            [value]="capacity()"
+            (input)="capacity.set(value($event))"
+          />
+        </div>
+        <span class="label-sm m-help">Si no especificas un límite, el aforo será abierto.</span>
+      </div>
+
+      <!-- Descripción -->
+      <div class="m-group">
+        <div class="m-row">
+          <label class="label-lg" for="event-description">Descripción</label>
+          <span class="label-sm m-muted" [class.m-counter--warn]="descriptionWarn()" aria-live="polite">
+            {{ descriptionLength() }} / {{ maxDescription }}
+          </span>
+        </div>
+        <textarea
+          class="body-md m-textarea"
+          id="event-description"
+          rows="4"
+          [attr.maxlength]="maxDescription"
+          placeholder="Explica de qué trata el evento, qué hay que llevar, el nivel necesario o cualquier detalle útil..."
+          [value]="description()"
+          (input)="description.set(value($event))"
+        ></textarea>
+      </div>
+    </form>
+
+    <div class="m-actions anim" style="--d: 140ms">
+      <button
+        class="label-lg m-submit"
+        type="button"
+        [class.m-submit--done]="submitState() === 'done'"
+        [disabled]="submitState() !== 'idle'"
+        [attr.aria-busy]="submitState() === 'loading'"
+        (click)="publishMobile(titleInput)"
+      >
+        @switch (submitState()) {
+          @case ('loading') {
+            <span class="material-symbols-outlined m-spin">sync</span>
+            <span>Publicando...</span>
+          }
+          @case ('done') {
+            <span class="material-symbols-outlined">check_circle</span>
+            <span>¡Evento publicado!</span>
+          }
+          @default {
+            <span class="material-symbols-outlined fill">rocket_launch</span>
+            <span>Publicar evento</span>
+          }
+        }
+      </button>
+      <button class="label-lg m-cancel" type="button" (click)="cancel()">Cancelar</button>
+    </div>
+  </div>
+} @else {
+  <!-- ======================= ESCRITORIO ======================= -->
+  <section class="d-section">
+    <div class="d-blob d-blob--primary" aria-hidden="true"></div>
+    <div class="d-blob d-blob--secondary" aria-hidden="true"></div>
+
+    <div class="d-wrap">
+      <div class="d-intro anim" style="--d: 0ms">
+        <div class="d-intro__tags">
+          <span class="label-md d-badge">Comunidad Tajamar</span>
+          <span class="label-sm d-muted">Nuevo plan</span>
+        </div>
+        <h1 class="headline-lg d-title">Publicar un evento</h1>
+        <p class="body-md d-muted">Organiza quedadas, charlas o planes con otros alumnos de máster</p>
+      </div>
+
+      <div class="d-card anim" style="--d: 70ms">
+        <form #form class="d-form" novalidate (submit)="submitDesktop($event, form)">
+          <div class="d-group">
+            <label class="label-lg" for="event-title">Título del evento</label>
+            <input
+              class="body-md d-field"
+              id="event-title"
+              name="title"
+              type="text"
+              required
+              placeholder="Ej. Torneo de Pádel Inter-Másteres"
+              [value]="title()"
+              (input)="title.set(value($event))"
+            />
+            <span class="body-sm d-muted">Usa un nombre claro y atractivo para que tus compañeros lo encuentren fácilmente.</span>
+          </div>
+
+          <div class="d-two">
+            <div class="d-group">
+              <label class="label-lg" for="event-capacity">
+                Aforo máximo <span class="body-sm d-muted d-normal">(opcional)</span>
+              </label>
+              <div class="d-icon-wrap">
+                <input
+                  class="body-md d-field d-field--icon"
+                  id="event-capacity"
+                  name="capacity"
+                  type="number"
+                  min="2"
+                  max="500"
+                  placeholder="Ej. 16"
+                  [value]="capacity()"
+                  (input)="capacity.set(value($event))"
+                />
+                <span class="material-symbols-outlined d-icon">group</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-group">
+            <span class="label-lg">Imagen de portada</span>
+            <div
+              class="d-drop"
+              [class.d-drop--over]="dragging()"
+              (dragover)="onDragOver($event)"
+              (dragleave)="onDragLeave()"
+              (drop)="onDrop($event)"
+            >
+              <input
+                class="d-drop__input"
+                type="file"
+                name="cover"
+                accept="image/*"
+                aria-label="Imagen de portada"
+                (change)="onFile($event)"
+              />
+              @if (coverSrc(); as src) {
+                <div class="d-drop__preview">
+                  <img [src]="src" alt="Vista previa de portada" />
+                  <span class="label-md d-drop__name">{{ coverName() }}</span>
+                </div>
+              } @else {
+                <div class="d-drop__empty">
+                  <span class="d-drop__icon"><span class="material-symbols-outlined">add_photo_alternate</span></span>
+                  <p class="label-lg d-drop__title">
+                    Arrastra una imagen aquí o <span class="d-drop__link">explora tu equipo</span>
+                  </p>
+                  <p class="body-sm d-muted">PNG, JPG o WEBP hasta 5 MB (recomendado 16:9)</p>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="d-two">
+            <div class="d-group">
+              <label class="label-lg" for="event-datetime">Fecha y hora</label>
+              <input
+                class="body-md d-field"
+                id="event-datetime"
+                name="datetime"
+                type="datetime-local"
+                required
+                [value]="datetime()"
+                (input)="datetime.set(value($event))"
+              />
+            </div>
+            <div class="d-group">
+              <label class="label-lg" for="event-location">Lugar</label>
+              <div class="d-icon-wrap">
+                <input
+                  class="body-md d-field d-field--icon"
+                  id="event-location"
+                  name="location"
+                  type="text"
+                  required
+                  placeholder="Ej. Aula Magna Tajamar o Pistas de Pádel Vallecas"
+                  [value]="location()"
+                  (input)="location.set(value($event))"
+                />
+                <span class="material-symbols-outlined d-icon">location_on</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-group">
+            <div class="d-row">
+              <label class="label-lg" for="event-description">Descripción</label>
+              <span class="label-sm d-muted" aria-live="polite">{{ descriptionLength() }} / {{ maxDescription }}</span>
+            </div>
+            <textarea
+              class="body-md d-field d-textarea"
+              id="event-description"
+              name="description"
+              rows="4"
+              required
+              [attr.maxlength]="maxDescription"
+              placeholder="Cuéntales a tus compañeros de qué trata el plan, qué tienen que llevar o dónde os encontráis exactamente..."
+              [value]="description()"
+              (input)="description.set(value($event))"
+            ></textarea>
+          </div>
+
+          @if (submitState() === 'done') {
+            <div class="body-sm d-feedback" role="status">
+              <span class="material-symbols-outlined fill">check_circle</span>
+              <span>¡Evento publicado con éxito! Redirigiendo a Eventos...</span>
+            </div>
+          }
+
+          <div class="d-actions">
+            <a class="label-lg d-cancel" routerLink="/eventos">Cancelar</a>
+            <button class="label-lg d-submit" type="submit" [disabled]="submitState() === 'loading'">
+              @if (submitState() === 'loading') {
+                <span class="material-symbols-outlined d-spin">progress_activity</span>
+                <span>Cargando...</span>
+              } @else {
+                <span class="material-symbols-outlined">publish</span>
+                <span>Publicar evento</span>
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+}

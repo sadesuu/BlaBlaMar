@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-tint":"#4059aa","surface":"#faf8ff","secondary":"#855300","surface-container":"#eaedff","inverse-primary":"#b6c4ff","on-surface-variant":"#444651","background":"#faf8ff","primary-fixed-dim":"#b6c4ff","primary-container":"#1e3a8a","error":"#ba1a1a","on-tertiary":"#ffffff","surface-container-lowest":"#ffffff","outline":"#757682","on-background":"#131b2e","on-primary-fixed-variant":"#264191","on-primary-fixed":"#00164e","surface-dim":"#d2d9f4","on-error-container":"#93000a","tertiary":"#00311f","on-error":"#ffffff","inverse-on-surface":"#eef0ff","surface-container-low":"#f2f3ff","tertiary-fixed-dim":"#4edea3","on-tertiary-fixed-variant":"#005236","on-secondary-container":"#684000","on-primary-container":"#90a8ff","outline-variant":"#c5c5d3","on-secondary-fixed":"#2a1700","secondary-container":"#fea619","surface-bright":"#faf8ff","on-surface":"#131b2e","inverse-surface":"#283044","on-secondary":"#ffffff","surface-container-highest":"#dae2fd","tertiary-fixed":"#6ffbbe","tertiary-container":"#004a31","primary-fixed":"#dce1ff","on-primary":"#ffffff","secondary-fixed-dim":"#ffb95f","surface-container-high":"#e2e7ff","error-container":"#ffdad6","on-tertiary-fixed":"#002113","surface-variant":"#dae2fd","primary":"#00236f","secondary-fixed":"#ffddb8","on-tertiary-container":"#27c38a","on-secondary-fixed-variant":"#653e00"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-sm":"0.5rem","space-lg":"1.5rem","space-xs":"0.25rem","space-xl":"2rem","gutter":"1rem","space-md":"1rem","margin":"1.5rem"},fontFamily:{"label-lg":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-md":["Inter"],"title-md":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"body-sm":["Inter"],"body-lg":["Inter"],"label-md":["Inter"]},fontSize:{"label-lg":["14px",{lineHeight:"20px",fontWeight:"600"}],"display-lg-mobile":["30px",{lineHeight:"38px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"600"}],"display-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"500"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"title-md":["18px",{lineHeight:"26px",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="sticky top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="max-w-5xl mx-auto px-gutter"><div class="h-16 flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">directions_car</span></div><div class="flex flex-col"><span class="font-title-md text-title-md text-primary leading-tight">BlaBlaMar</span><span class="font-label-sm text-label-sm text-outline leading-tight">Tajamar Máster</span></div></div><a aria-label="Perfil" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" href="#perfil"><div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[16px]">person</span></div><span class="font-label-md text-label-md">Perfil</span></a></div><nav class="py-2 flex items-center justify-between gap-2 border-t border-outline-variant/30 overflow-x-auto"><div class="flex items-center gap-1.5"><a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors whitespace-nowrap flex items-center gap-1.5" href="#viajes"><span class="material-symbols-outlined text-[18px]">commute</span>Viajes</a><a class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors whitespace-nowrap flex items-center gap-1.5" href="#eventos"><span class="material-symbols-outlined text-[18px]">event</span>Eventos</a></div><a class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md shadow-sm hover:brightness-95 transition-all whitespace-nowrap flex items-center gap-1" href="#publicar"><span class="material-symbols-outlined text-[18px]">add</span>Publicar</a></nav></div></header><main class="flex-1 flex flex-col relative w-full px-gutter pb-safe bg-surface pt-4"><div class="flex flex-col w-full pb-8">
+<!-- Progress Header Indicator -->
+<div class="mb-4">
+<div class="flex items-center justify-between mb-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+        Paso 1 de 4 · En menos de 30 segundos
+      </span>
+<span class="text-outline font-label-sm text-label-sm">25% completado</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full transition-all duration-300 w-1/4"></div>
+</div>
+</div>
+<form class="flex flex-col gap-5" id="publish-trip-form">
+<!-- SECCIÓN 1: RUTA -->
+<section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2 text-primary font-headline-sm text-headline-sm">
+<span class="material-symbols-outlined text-[20px]">explore</span>
+<span>Ruta del viaje</span>
+</div>
+<!-- Segmented Trip Direction -->
+
+<!-- Route Inputs Relative Layout -->
+<div class="relative flex flex-col gap-2 mt-1">
+<!-- Visual Timeline Spine -->
+<div class="absolute left-5 top-7 bottom-7 w-0.5 bg-surface-container-highest flex flex-col items-center justify-between py-1">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+</div>
+<!-- Origin -->
+<div class="flex items-center gap-3 pl-2 pr-12 py-1.5 bg-surface-container-low rounded-lg min-h-[48px]">
+<span class="material-symbols-outlined text-primary-container text-[20px] ml-1">radio_button_checked</span>
+<div class="flex-1 min-w-0">
+<label class="block font-label-sm text-label-sm text-outline" for="origin-input">Origen</label>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface outline-none placeholder:text-outline truncate" id="origin-input" placeholder="Ej. Metro Pacífico, Madrid" type="text" value="Metro Pacífico, Madrid">
+</div>
+</div>
+<!-- Invert Vertical Button -->
+<button aria-label="Invertir origen y destino" class="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 bg-surface-container rounded-full flex items-center justify-center text-primary-container shadow-sm active:scale-95 transition-transform hover:bg-surface-container-high" id="swap-route-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">swap_vert</span>
+</button>
+<!-- Destination -->
+<div class="flex items-center gap-3 pl-2 pr-12 py-1.5 bg-surface-container-low rounded-lg min-h-[48px]">
+<span class="material-symbols-outlined text-secondary-container text-[20px] ml-1" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<label class="block font-label-sm text-label-sm text-outline" for="dest-input">Destino</label>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Campus Tajamar</span>
+</div>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface outline-none truncate" id="dest-input" type="text" value="Tajamar (C/ Pío Felipe, 12)">
+</div>
+</div>
+</div>
+</section>
+<!-- SECCIÓN 2: FECHA Y HORA -->
+<section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-primary font-headline-sm text-headline-sm">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+<span>¿Cuándo sales?</span>
+</div>
+<span class="font-label-md text-label-md text-outline">Puntual</span>
+</div>
+<!-- Quick Date Chips -->
+
+<!-- Date & Time Pickers Grid -->
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col justify-center min-h-[48px]">
+<label class="font-label-sm text-label-sm text-outline" for="trip-date">Fecha</label>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-outline text-[18px]">event</span>
+<input class="w-full bg-transparent font-title-md text-title-md text-on-surface outline-none truncate" id="trip-date" type="text" value="Jueves, 24 Oct">
+</div>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col justify-center min-h-[48px]">
+<label class="font-label-sm text-label-sm text-outline" for="trip-time">Hora de salida</label>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-outline text-[18px]">access_time</span>
+<input class="w-full bg-transparent font-title-md text-title-md text-on-surface outline-none truncate" id="trip-time" type="text" value="08:15 AM">
+</div>
+</div>
+</div>
+<!-- Toggle Trayecto Recurrente -->
+
+</section>
+<!-- SECCIÓN 3: PLAZAS Y APORTACIÓN -->
+<section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-4">
+<div class="flex items-center gap-2 text-primary font-headline-sm text-headline-sm">
+<span class="material-symbols-outlined text-[20px]">airline_seat_recline_normal</span>
+<span>Plazas y aportación</span>
+</div>
+<!-- Plazas counter -->
+<div class="flex items-center justify-between bg-surface-container-low p-3 rounded-lg min-h-[48px]">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Plazas disponibles</p>
+<p class="font-body-sm text-body-sm text-outline">Sin contar conductor</p>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Disminuir plazas" class="w-11 h-11 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center active:scale-95 transition-transform hover:bg-surface-container-high" id="seat-decrease" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-8 text-center font-title-md text-title-md text-on-surface" id="seat-count">3</span>
+<button aria-label="Aumentar plazas" class="w-11 h-11 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center active:scale-95 transition-transform hover:bg-surface-container-high" id="seat-increase" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Price Contribution -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="price-input">Aportación recomendada</label>
+<span class="font-label-sm text-label-sm text-tertiary-container font-semibold">Gastos de combustible</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex-1 bg-surface-container-low px-3 py-2 rounded-lg flex items-center justify-between min-h-[48px]">
+<input class="font-headline-sm text-headline-sm text-on-surface bg-transparent outline-none w-24" id="price-input" type="text" value="2,00 €">
+<span class="font-label-md text-label-md text-outline">por plaza</span>
+</div>
+<button class="h-12 px-3 rounded-lg bg-surface-container font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all active:scale-95" id="price-free-btn" type="button">
+            Gratis (0€)
+          </button>
+<button class="h-12 px-3 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md shadow-sm transition-all active:scale-95" id="price-suggested-btn" type="button">
+            Sugerido (2€)
+          </button>
+</div>
+</div>
+<!-- Vehicle Card Registered -->
+
+</section>
+<!-- SECCIÓN 4: NORMAS Y COMENTARIOS -->
+<section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2 text-primary font-headline-sm text-headline-sm">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span>Preferencias y punto de encuentro</span>
+</div>
+<!-- Interactive Rules Chips -->
+<div class="flex flex-wrap gap-2">
+<button class="preference-chip h-11 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-1.5 bg-surface-container-high text-on-surface transition-colors active:scale-95" data-active="true" type="button">
+<span class="material-symbols-outlined text-[18px]">luggage</span>
+          Equipaje OK
+        </button>
+<button class="preference-chip h-11 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-1.5 bg-surface-container-high text-on-surface transition-colors active:scale-95" data-active="true" type="button">
+<span class="material-symbols-outlined text-[18px]">music_note</span>
+          Música a bordo
+        </button>
+<button class="preference-chip h-11 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-1.5 bg-surface-container text-on-surface-variant transition-colors active:scale-95" data-active="false" type="button">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+          Conversación
+        </button>
+<button class="preference-chip h-11 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-1.5 bg-surface-container-high text-on-surface transition-colors active:scale-95" data-active="true" type="button">
+<span class="material-symbols-outlined text-[18px]">smoke_free</span>
+          No fumar
+        </button>
+<button class="preference-chip h-11 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-1.5 bg-surface-container-high text-on-surface transition-colors active:scale-95" data-active="true" type="button"><span class="material-symbols-outlined text-[18px]">ac_unit</span>Aire acondicionado</button></div>
+<!-- Textarea / Meeting point details -->
+<div class="flex flex-col gap-1 mt-1">
+<label class="font-label-sm text-label-sm text-outline" for="meeting-details">Detalles del punto de encuentro</label>
+<textarea class="w-full bg-surface-container-low rounded-lg p-3 font-body-sm text-body-sm text-on-surface placeholder:text-outline outline-none resize-none" id="meeting-details" placeholder="Ej. Esperaré en la parada de taxis justo al lado de la boca de metro..." rows="2"></textarea>
+</div>
+<!-- Trust Notice -->
+<div class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]">verified_user</span>
+<p class="font-label-sm text-label-sm leading-tight">Solo accesible por la comunidad verificada de máster de Tajamar.</p>
+</div>
+</section>
+<!-- ACCIONES FINALES -->
+<div class="flex flex-col gap-2 pt-2">
+<button class="w-full min-h-[52px] rounded-xl bg-secondary-container text-on-secondary-container font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all hover:brightness-95" id="submit-btn" type="submit">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+        Publicar viaje ahora
+      </button>
+<button class="w-full min-h-[44px] rounded-xl text-outline font-label-md text-label-md hover:text-on-surface flex items-center justify-center transition-colors" onclick="history.back()" type="button">
+        Cancelar y volver
+      </button>
+</div>
+</form>
+</div>
+<script>
+  // Interacción de botones de tipo de viaje (Solo Ida, Vuelta, Ida y Vuelta)
+  document.querySelectorAll('.trip-type-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.trip-type-btn').forEach(b => {
+        b.className = 'trip-type-btn py-2 px-1 rounded-lg text-center font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface';
+      });
+      btn.className = 'trip-type-btn py-2 px-1 rounded-lg text-center font-label-md text-label-md transition-all bg-primary-container text-on-primary shadow-sm';
+    });
+  });
+
+  // Inversión de ruta
+  const swapBtn = document.getElementById('swap-route-btn');
+  const originInput = document.getElementById('origin-input');
+  const destInput = document.getElementById('dest-input');
+  if (swapBtn && originInput && destInput) {
+    swapBtn.addEventListener('click', () => {
+      const temp = originInput.value;
+      originInput.value = destInput.value;
+      destInput.value = temp;
+    });
+  }
+
+  // Contador de plazas
+  const seatCount = document.getElementById('seat-count');
+  const seatDecrease = document.getElementById('seat-decrease');
+  const seatIncrease = document.getElementById('seat-increase');
+  let seats = 3;
+
+  seatDecrease?.addEventListener('click', () => {
+    if (seats > 1) {
+      seats--;
+      seatCount.textContent = seats;
+    }
+  });
+
+  seatIncrease?.addEventListener('click', () => {
+    if (seats < 8) {
+      seats++;
+      seatCount.textContent = seats;
+    }
+  });
+
+  // Selector de chips de días
+  document.querySelectorAll('.day-circle').forEach(dayBtn => {
+    dayBtn.addEventListener('click', () => {
+      const isSelected = dayBtn.classList.contains('bg-primary-container');
+      if (isSelected) {
+        dayBtn.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        dayBtn.classList.add('bg-surface-container', 'text-outline');
+      } else {
+        dayBtn.classList.remove('bg-surface-container', 'text-outline');
+        dayBtn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+      }
+    });
+  });
+
+  // Chips de fecha rápida
+  document.querySelectorAll('.date-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.date-chip').forEach(c => {
+        c.className = 'date-chip h-11 px-4 rounded-full font-label-md text-label-md whitespace-nowrap bg-surface-container text-on-surface-variant flex items-center gap-1.5 active:scale-95 transition-all';
+      });
+      chip.className = 'date-chip h-11 px-4 rounded-full font-label-md text-label-md whitespace-nowrap bg-primary-container text-on-primary shadow-sm flex items-center gap-1.5 active:scale-95 transition-all';
+    });
+  });
+
+  // Botones de precio rápido
+  const priceInput = document.getElementById('price-input');
+  const priceFreeBtn = document.getElementById('price-free-btn');
+  const priceSuggestedBtn = document.getElementById('price-suggested-btn');
+
+  priceFreeBtn?.addEventListener('click', () => {
+    if (priceInput) priceInput.value = '0,00 €';
+  });
+
+  priceSuggestedBtn?.addEventListener('click', () => {
+    if (priceInput) priceInput.value = '2,00 €';
+  });
+
+  // Toggle de preferencias / normas
+  document.querySelectorAll('.preference-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const active = chip.getAttribute('data-active') === 'true';
+      if (active) {
+        chip.setAttribute('data-active', 'false');
+        chip.classList.remove('bg-surface-container-high', 'text-on-surface');
+        chip.classList.add('bg-surface-container', 'text-on-surface-variant');
+      } else {
+        chip.setAttribute('data-active', 'true');
+        chip.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        chip.classList.add('bg-surface-container-high', 'text-on-surface');
+      }
+    });
+  });
+
+  // Micro feedback al publicar
+  const submitBtn = document.getElementById('submit-btn');
+  submitBtn?.addEventListener('click', (e) => {
+    e.preventDefault();
+    submitBtn.innerHTML = `
+      <span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span>
+      Publicando viaje...
+    `;
+    submitBtn.classList.add('pointer-events-none', 'opacity-90');
+    setTimeout(() => {
+      submitBtn.innerHTML = `
+        <span class="material-symbols-outlined text-[20px]">check_circle</span>
+        ¡Viaje publicado!
+      `;
+      submitBtn.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+      submitBtn.classList.add('bg-tertiary-container', 'text-on-tertiary');
+    }, 1000);
+  });
+</script></main>
+
+
+
+
+
+</body></html>

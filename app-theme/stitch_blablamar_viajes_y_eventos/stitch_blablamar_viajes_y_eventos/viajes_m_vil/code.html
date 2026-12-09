@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-tint":"#4059aa","surface":"#faf8ff","secondary":"#855300","surface-container":"#eaedff","inverse-primary":"#b6c4ff","on-surface-variant":"#444651","background":"#faf8ff","primary-fixed-dim":"#b6c4ff","primary-container":"#1e3a8a","error":"#ba1a1a","on-tertiary":"#ffffff","surface-container-lowest":"#ffffff","outline":"#757682","on-background":"#131b2e","on-primary-fixed-variant":"#264191","on-primary-fixed":"#00164e","surface-dim":"#d2d9f4","on-error-container":"#93000a","tertiary":"#00311f","on-error":"#ffffff","inverse-on-surface":"#eef0ff","surface-container-low":"#f2f3ff","tertiary-fixed-dim":"#4edea3","on-tertiary-fixed-variant":"#005236","on-secondary-container":"#684000","on-primary-container":"#90a8ff","outline-variant":"#c5c5d3","on-secondary-fixed":"#2a1700","secondary-container":"#fea619","surface-bright":"#faf8ff","on-surface":"#131b2e","inverse-surface":"#283044","on-secondary":"#ffffff","surface-container-highest":"#dae2fd","tertiary-fixed":"#6ffbbe","tertiary-container":"#004a31","primary-fixed":"#dce1ff","on-primary":"#ffffff","secondary-fixed-dim":"#ffb95f","surface-container-high":"#e2e7ff","error-container":"#ffdad6","on-tertiary-fixed":"#002113","surface-variant":"#dae2fd","primary":"#00236f","secondary-fixed":"#ffddb8","on-tertiary-container":"#27c38a","on-secondary-fixed-variant":"#653e00"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-sm":"0.5rem","space-lg":"1.5rem","space-xs":"0.25rem","space-xl":"2rem","gutter":"1rem","space-md":"1rem","margin":"1.5rem"},fontFamily:{"label-lg":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-md":["Inter"],"title-md":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"body-sm":["Inter"],"body-lg":["Inter"],"label-md":["Inter"]},fontSize:{"label-lg":["14px",{lineHeight:"20px",fontWeight:"600"}],"display-lg-mobile":["30px",{lineHeight:"38px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"600"}],"display-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"500"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"title-md":["18px",{lineHeight:"26px",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[26px]">directions_car</span><span class="font-title-md text-title-md text-primary tracking-tight">BlaBlaMar</span></div><span class="bg-surface-container text-primary text-label-sm font-label-sm px-2 py-0.5 rounded-full">Tajamar Máster</span></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><nav class="px-gutter pb-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar"><div class="flex items-center gap-2"><a aria-current="page" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1.5 shrink-0" href="#"><span class="material-symbols-outlined text-[18px]">commute</span><span>Viajes</span></a><a class="px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest font-label-md text-label-md flex items-center gap-1.5 shrink-0 transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">confirmation_number</span><span>Eventos</span></a></div><a class="px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold flex items-center gap-1 shrink-0 shadow-sm active:scale-95 transition-transform" href="#"><span class="material-symbols-outlined text-[18px]">add</span><span>Publicar</span></a></nav></header><main class="flex-1 flex flex-col relative w-full px-gutter bg-surface pt-28 pb-8"><div class="flex flex-col w-full pb-6 space-y-4">
+<!-- Banner Impacto & Título de sección -->
+<section class="flex flex-col gap-2 pt-1">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Comunidad Tajamar</span>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">Viajes compartidos</h1>
+</div>
+
+</div>
+</section>
+<!-- Tarjeta Resumen: Mis viajes activos (Micro-reserva confirmada) -->
+<section class="w-full">
+<div class="relative overflow-hidden rounded-xl bg-surface-container-high p-3.5 shadow-sm">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0 text-on-primary">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+</div>
+<div class="truncate">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">Confirmado</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mañana 08:15</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface truncate font-semibold">Moncloa → Tajamar</p>
+</div>
+</div>
+<button aria-label="Ver detalles de mi viaje" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-primary active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[22px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Buscador Compacto -->
+<section class="w-full bg-surface-container-lowest rounded-xl p-4 shadow-md space-y-3.5">
+<!-- Píldoras Dirección Ida / Vuelta -->
+
+<!-- Campos de Origen y Destino con botón Swap -->
+<div class="relative flex flex-col gap-2">
+<!-- Input Origen -->
+<div class="relative flex items-center bg-surface-container-low rounded-lg px-3 min-h-[48px]">
+<span class="material-symbols-outlined text-outline text-[20px] mr-2.5">trip_origin</span>
+<div class="flex-1 flex flex-col justify-center">
+<label class="font-label-sm text-label-sm text-outline-variant leading-none" for="input-origen">Punto de salida</label>
+<input class="bg-transparent text-on-surface font-body-sm text-body-sm focus:outline-none placeholder-outline truncate" id="input-origen" placeholder="¿Dónde subes?" type="text" value="Madrid Centro, Pacífico">
+</div>
+</div>
+<!-- Botón Invertir Ruta flotante central -->
+<div class="absolute right-3 top-1/2 -translate-y-1/2 z-10">
+<button aria-label="Invertir origen y destino" class="w-10 h-10 rounded-full bg-surface-container-highest text-primary flex items-center justify-center shadow-sm active:rotate-180 transition-transform duration-300" id="btn-swap-route" type="button">
+<span class="material-symbols-outlined text-[20px]">swap_vert</span>
+</button>
+</div>
+<!-- Input Destino -->
+<div class="relative flex items-center bg-surface-container-low rounded-lg px-3 min-h-[48px]">
+<span class="material-symbols-outlined text-secondary-container text-[20px] mr-2.5">location_on</span>
+<div class="flex-1 flex flex-col justify-center">
+<label class="font-label-sm text-label-sm text-outline-variant leading-none" for="input-destino">Destino</label>
+<input class="bg-transparent text-on-surface font-body-sm text-body-sm focus:outline-none placeholder-outline truncate font-semibold" id="input-destino" type="text" value="Campus Tajamar">
+</div>
+</div>
+</div>
+<!-- Selector de fecha y botón Buscar -->
+<div class="flex flex-col sm:flex-row gap-2 pt-1">
+<div class="flex items-center bg-surface-container-low rounded-lg px-3 min-h-[44px] flex-1">
+<span class="material-symbols-outlined text-outline text-[20px] mr-2">calendar_today</span>
+<span class="font-label-md text-label-md text-on-surface">Hoy, 24 Octubre</span>
+<span class="material-symbols-outlined text-outline text-[18px] ml-auto">expand_more</span>
+</div>
+<button class="min-h-[44px] px-5 rounded-lg bg-secondary-container text-on-secondary-container font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-98 transition-transform shadow-sm font-semibold" type="button">
+<span class="material-symbols-outlined text-[20px]">search</span>
+<span>Buscar viajes</span>
+</button>
+</div>
+</section>
+<!-- Filtros en Scroll Horizontal -->
+<section class="w-full">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 -mx-gutter px-gutter justify-center">
+<button class="shrink-0 min-h-[44px] px-4 rounded-full bg-primary text-on-primary font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm font-semibold" type="button">
+<span>Todos</span>
+</button>
+<button class="shrink-0 min-h-[44px] px-4 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 hover:bg-surface-container-highest transition-colors" type="button">
+<span>Hoy</span>
+</button>
+<button class="shrink-0 min-h-[44px] px-4 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 hover:bg-surface-container-highest transition-colors" type="button">
+<span>Mañana</span>
+</button>
+<button class="shrink-0 min-h-[44px] px-4 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 hover:bg-surface-container-highest transition-colors" type="button">
+<span>Esta semana</span>
+</button>
+
+
+</div>
+</section>
+<!-- Listado de Viajes Disponibles -->
+<section class="flex flex-col gap-3.5">
+<!-- TARJETA 1: Laura G. -->
+<article class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<!-- Conductor y Badge Tipo -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-11 h-11 rounded-full overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Retrato de Laura G., estudiante joven de ciberseguridad sonriendo con gafas de pasta en un entorno universitario moderno con iluminación suave y tonos azul marino" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_n7vsYoZ6R1ZLjyUiWvtY_GL2Sd6kYTmZvIACrUjsgniYVVTmkCCTh_MW-WmH-G1wKxmQfQM4mndnbkWUS0guVErkSnaOgCIilZO8QpHGbowyYTQ0emDQJmfa15lPDCkjPGkvbAYpBGtJnvL9k4DpUWpsKXfzzfUv7iy3yFoXs8j5GxE-KTltigRsAOzCF7eB93cUvX8p8u8qmbqKmGaMqjbXa7GfeWjkos3njnA">
+</div>
+<div class="truncate">
+<div class="flex items-center gap-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Laura G.</span>
+<span class="material-symbols-outlined text-tertiary text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline truncate">Máster Ciberseguridad</p>
+</div>
+</div>
+
+</div>
+<!-- Ruta y Horario -->
+<div class="flex items-start gap-3 py-1">
+<div class="flex flex-col items-center gap-1 pt-1">
+<div class="w-2.5 h-2.5 rounded-full bg-outline"></div>
+<div class="w-0.5 h-6 bg-surface-variant"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+</div>
+<div class="flex-1 flex flex-col justify-between h-14">
+<div class="flex items-baseline justify-between">
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Moncloa</span>
+<span class="font-label-sm text-label-sm text-outline font-semibold">08:15</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold truncate">Campus Tajamar</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">08:45</span>
+</div>
+</div>
+</div>
+<!-- Plazas y Precio -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5">
+<div class="flex items-center text-primary gap-0.5">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">airline_seat_recline_normal</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">airline_seat_recline_normal</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">airline_seat_recline_normal</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">airline_seat_recline_normal</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">2/4 libres</span>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">2,00 €</span>
+</div>
+</div>
+<!-- Botón de acción -->
+<button class="w-full min-h-[44px] rounded-lg bg-secondary-container text-on-secondary-container font-label-lg text-label-lg font-semibold flex items-center justify-center gap-1.5 active:scale-98 transition-transform shadow-sm" type="button">
+<span>Reservar plaza</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</article>
+<!-- TARJETA 2: Carlos M. -->
+<article class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-11 h-11 rounded-full overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Fotografía de Carlos M., programador sonriente con camiseta polo azul y auriculares de cuello en el campus de Tajamar, iluminación cálida de mañana" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA98xZxmxQlV2JCW8yHqXWXXDk8jIT1guTrtslcIkNfDbCkE76Esf5dBeyoLlAiAUfNq3chqh6HuUp7fyFNi8x7wvydWpqXuPuQJWzqEh7U1lrywFGyykhJPIgMlpXYeoxEr3zqvsB8c0dV2h4YdaObPxwzYxL_cB6SBwWJyGfqtwHGNZCyFFLHTpVkSvF19rMehd2wh8Z7oLLm6NxxPk13-IZmTsuqXccqdW_-uKI">
+</div>
+<div class="truncate">
+<div class="flex items-center gap-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Carlos M.</span>
+<span class="material-symbols-outlined text-tertiary text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline truncate">Máster Full Stack</p>
+</div>
+</div>
+
+</div>
+<!-- Ruta y Horario -->
+<div class="flex items-start gap-3 py-1">
+<div class="flex flex-col items-center gap-1 pt-1">
+<div class="w-2.5 h-2.5 rounded-full bg-outline"></div>
+<div class="w-0.5 h-6 bg-surface-variant"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+</div>
+<div class="flex-1 flex flex-col justify-between h-14">
+<div class="flex items-baseline justify-between">
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Vallecas</span>
+<span class="font-label-sm text-label-sm text-outline font-semibold">08:30</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold truncate">Campus Tajamar</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">08:50</span>
+</div>
+</div>
+</div>
+<!-- Plazas y Precio (Gratis) -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5">
+<div class="flex items-center text-primary gap-0.5">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">airline_seat_recline_normal</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">airline_seat_recline_normal</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">airline_seat_recline_normal</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">airline_seat_recline_normal</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">3/4 libres</span>
+</div>
+<div class="text-right">
+<span class="font-label-lg text-label-lg text-tertiary-container font-bold px-2 py-0.5 rounded bg-tertiary-fixed">Gratis (Sin coste)</span>
+</div>
+</div>
+<!-- Botón de acción -->
+<button class="w-full min-h-[44px] rounded-lg bg-secondary-container text-on-secondary-container font-label-lg text-label-lg font-semibold flex items-center justify-center gap-1.5 active:scale-98 transition-transform shadow-sm" type="button">
+<span>Reservar plaza</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</article>
+<!-- TARJETA 3: Elena R. (Completo) -->
+<article class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3 opacity-80">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-11 h-11 rounded-full overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Retrato formal y fresco de Elena R., estudiante con peinado recogido, sonriente frente a una ventana luminosa en la sala de estudio de Tajamar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIj6_K2hhFJZFzkrVZFSqPhrA37JstcgwrdFBGpI1rNW6e1r1Ok7Azfq0C6gf6nu8ZNxG184VI1wLOjHqovmdL1GYfJYyqFqUDEY4HJ5QpoZVM6dzKPWLGwyVLwShRli3mv5M_fU21E5AvuUzmx9qsINJMNHOTmy2ihsGuEDZgE_pjxHofCgg11gMy19crMUhbOm55tLIDx9o7l4XUgoQY3NmGPQD9UTbxrFsjFrE">
+</div>
+<div class="truncate">
+<div class="flex items-center gap-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Elena R.</span>
+<span class="material-symbols-outlined text-outline text-[16px]">verified</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline truncate">Máster Data Science</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container font-semibold">Completo</span>
+</div>
+</div>
+<!-- Ruta y Horario -->
+<div class="flex items-start gap-3 py-1">
+<div class="flex flex-col items-center gap-1 pt-1">
+<div class="w-2.5 h-2.5 rounded-full bg-outline"></div>
+<div class="w-0.5 h-6 bg-surface-variant"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-outline"></div>
+</div>
+<div class="flex-1 flex flex-col justify-between h-14">
+<div class="flex items-baseline justify-between">
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Chamartín</span>
+<span class="font-label-sm text-label-sm text-outline font-semibold">15:00</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold truncate">Campus Tajamar</span>
+<span class="font-label-sm text-label-sm text-outline font-semibold">15:35</span>
+</div>
+</div>
+</div>
+<!-- Plazas y Precio -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5">
+<div class="flex items-center text-outline-variant gap-0.5">
+<span class="material-symbols-outlined text-[18px]">airline_seat_recline_normal</span>
+<span class="material-symbols-outlined text-[18px]">airline_seat_recline_normal</span>
+<span class="material-symbols-outlined text-[18px]">airline_seat_recline_normal</span>
+<span class="material-symbols-outlined text-[18px]">airline_seat_recline_normal</span>
+</div>
+<span class="font-label-sm text-label-sm text-error font-medium">0/4 plazas</span>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">2,50 €</span>
+</div>
+</div>
+<!-- Botón de acción Deshabilitado -->
+<button class="w-full min-h-[44px] rounded-lg bg-surface-container-high text-outline font-label-lg text-label-lg font-semibold flex items-center justify-center gap-1.5 cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">event_busy</span>
+<span>Sin plazas disponibles</span>
+</button>
+</article>
+<!-- TARJETA 4: Javier S. (Vuelta) -->
+<article class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-11 h-11 rounded-full overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Retrato de Javier S., joven profesional de DevOps con sudadera gris y sonrisa relajada junto a su vehículo ecológico en el aparcamiento del campus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcyx0kp5XtDrrF3Ghc8iHtsiyUAr3XeLfW1BH4kRXIUAOC_J1Pp9Qstoeeo6VKHRn0v1MbRqmvD8nwZVU_qzxqTtJeqXNI24FaIMqKuOU1TgHMMXnOEmM_1FY29E3DkAVDIOHdyzaZ8Yvq-J9ZLoYBuTzJRTdNyc_lZkllHz01v5zSDNdAzMlNjEvb_U7B1teCSFTHMZFa73bfW3DKoeKnmEygZfn9pSoob8_nYvE">
+</div>
+<div class="truncate">
+<div class="flex items-center gap-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Javier S.</span>
+<span class="material-symbols-outlined text-tertiary text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline truncate">Máster Cloud &amp; DevOps</p>
+</div>
+</div>
+
+</div>
+<!-- Ruta y Horario -->
+<div class="flex items-start gap-3 py-1">
+<div class="flex flex-col items-center gap-1 pt-1">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary-container"></div>
+<div class="w-0.5 h-6 bg-surface-variant"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+</div>
+<div class="flex-1 flex flex-col justify-between h-14">
+<div class="flex items-baseline justify-between">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold truncate">Campus Tajamar</span>
+<span class="font-label-sm text-label-sm text-outline font-semibold">18:15</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Atocha</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">18:40</span>
+</div>
+</div>
+</div>
+<!-- Plazas y Precio -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5">
+<div class="flex items-center text-primary gap-0.5">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">airline_seat_recline_normal</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">airline_seat_recline_normal</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">airline_seat_recline_normal</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">¡Última plaza! (1/3)</span>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">1,50 €</span>
+</div>
+</div>
+<!-- Botón de acción -->
+<button class="w-full min-h-[44px] rounded-lg bg-secondary-container text-on-secondary-container font-label-lg text-label-lg font-semibold flex items-center justify-center gap-1.5 active:scale-98 transition-transform shadow-sm" type="button">
+<span>Reservar plaza</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</article>
+</section>
+</div>
+<script>
+  // Micro-interacción: Invertir ruta Origen <-> Destino
+  document.getElementById('btn-swap-route')?.addEventListener('click', () => {
+    const origenInput = document.getElementById('input-origen');
+    const destinoInput = document.getElementById('input-destino');
+    if (origenInput && destinoInput) {
+      const tempVal = origenInput.value;
+      origenInput.value = destinoInput.value;
+      destinoInput.value = tempVal;
+    }
+  });
+
+  // Micro-interacción: Cambio de Pestañas Ida / Vuelta
+  const tabIda = document.getElementById('tab-ida');
+  const tabVuelta = document.getElementById('tab-vuelta');
+  const origenInput = document.getElementById('input-origen');
+  const destinoInput = document.getElementById('input-destino');
+
+  tabIda?.addEventListener('click', () => {
+    tabIda.className = "min-h-[44px] rounded-lg font-label-md text-label-md flex items-center justify-center gap-1.5 bg-primary text-on-primary shadow-sm transition-all font-semibold";
+    tabVuelta.className = "min-h-[44px] rounded-lg font-label-md text-label-md flex items-center justify-center gap-1.5 bg-transparent text-on-surface-variant hover:text-on-surface transition-all";
+    if (origenInput && destinoInput) {
+      origenInput.value = "Madrid Centro, Pacífico";
+      destinoInput.value = "Campus Tajamar";
+    }
+  });
+
+  tabVuelta?.addEventListener('click', () => {
+    tabVuelta.className = "min-h-[44px] rounded-lg font-label-md text-label-md flex items-center justify-center gap-1.5 bg-primary text-on-primary shadow-sm transition-all font-semibold";
+    tabIda.className = "min-h-[44px] rounded-lg font-label-md text-label-md flex items-center justify-center gap-1.5 bg-transparent text-on-surface-variant hover:text-on-surface transition-all";
+    if (origenInput && destinoInput) {
+      origenInput.value = "Campus Tajamar";
+      destinoInput.value = "Madrid Centro, Pacífico";
+    }
+  });
+</script></main>
+
+</body></html>

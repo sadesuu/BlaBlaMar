@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>BlaBlaMar</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-container-lowest":"#ffffff","on-secondary-fixed":"#2a1700","background":"#faf8ff","surface-bright":"#faf8ff","on-primary-fixed-variant":"#264191","secondary-container":"#fea619","tertiary":"#00311f","surface":"#faf8ff","secondary-fixed":"#ffddb8","on-primary-container":"#90a8ff","surface-dim":"#d2d9f4","primary-fixed":"#dce1ff","primary-fixed-dim":"#b6c4ff","outline":"#757682","surface-container":"#eaedff","surface-tint":"#4059aa","inverse-on-surface":"#eef0ff","inverse-primary":"#b6c4ff","surface-container-low":"#f2f3ff","on-tertiary":"#ffffff","on-primary-fixed":"#00164e","on-tertiary-container":"#27c38a","error-container":"#ffdad6","inverse-surface":"#283044","tertiary-fixed-dim":"#4edea3","on-background":"#131b2e","primary-container":"#1e3a8a","on-secondary-fixed-variant":"#653e00","on-error-container":"#93000a","tertiary-container":"#004a31","on-tertiary-fixed-variant":"#005236","on-tertiary-fixed":"#002113","surface-container-highest":"#dae2fd","on-surface":"#131b2e","on-secondary":"#ffffff","tertiary-fixed":"#6ffbbe","on-secondary-container":"#684000","secondary-fixed-dim":"#ffb95f","on-primary":"#ffffff","on-surface-variant":"#444651","surface-variant":"#dae2fd","surface-container-high":"#e2e7ff","outline-variant":"#c5c5d3","secondary":"#855300","primary":"#00236f","error":"#ba1a1a","on-error":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2rem","space-md":"1rem","space-xs":"0.25rem","space-sm":"0.5rem","margin":"1.5rem","gutter":"1rem","space-lg":"1.5rem"},"fontFamily":{"title-md":["Plus Jakarta Sans"],"body-lg":["Inter"],"body-sm":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-md":["Inter"],"label-sm":["Inter"],"headline-sm":["Plus Jakarta Sans"],"label-lg":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"body-md":["Inter"],"display-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"]},"fontSize":{"title-md":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"body-sm":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"display-lg-mobile":["30px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-space-lg lg:px-space-xl flex items-center justify-between gap-space-md"><a class="flex items-center gap-space-sm shrink-0" data-path="viajes" href="#"><img alt="BlaBlaMar Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD39hNFrxkg-NtazepJAS3cbe_1yTfWLSCnSRnMkMET25TV0-LeKbJqb5R4JbuGa6y-5UDNdVo75-J6_idy-amQv_x9Mp_3qlEaxk9tItsJUgTm-p9TB8gjAFIdUE-tJeyHUi11UcXYZU9rydZsFLaZAmudeSeoiZv5QnHRR_AqZP27MjOQ7InbRxS_bVGfqjBliVKzvdlT5CfS-0A0lRPPPHktlTFDffRSaxxKW8E"><span class="font-title-md text-title-md text-primary tracking-tight">BlaBlaMar</span></a><nav class="hidden md:flex items-center gap-space-sm" data-active-classes="bg-primary-fixed text-on-primary-fixed font-semibold rounded-full"><a aria-current="page" class="px-space-md py-space-sm transition-colors bg-primary-fixed text-on-primary-fixed font-semibold rounded-full" data-path="viajes" href="#">Viajes</a><a class="px-space-md py-space-sm rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" data-path="eventos" href="#">Eventos</a></nav><div class="flex items-center gap-space-md shrink-0"><div class="relative group"><button class="min-h-[44px] px-space-md py-space-sm rounded-full bg-secondary-container text-on-secondary-container font-label-lg text-label-lg flex items-center gap-space-xs hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed transition-colors cursor-pointer" type="button"><span>+ Publicar</span><span class="material-symbols-outlined text-[18px]">expand_more</span></button><div class="hidden group-hover:block absolute right-0 top-full pt-space-xs w-48 z-50"><div class="bg-surface-container-lowest rounded-xl shadow-[0_8px_20px_rgba(15,23,42,0.10)] py-space-xs"><a class="flex items-center gap-space-sm px-space-md py-space-sm font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="publicar-viaje" href="#"><span class="material-symbols-outlined text-[18px]">directions_car</span><span>Publicar viaje</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="publicar-evento" href="#"><span class="material-symbols-outlined text-[18px]">event</span><span>Publicar evento</span></a></div></div></div><div class="relative group"><button class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors cursor-pointer" type="button"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeLSGGnoVbiy6uqcIs8QyBMpyU3vrm7ulktvQPQCIVQ1P7TZNx8zKBH202v4x0_D9iityt7iMWug-d8fbgjsTPlNemOtW4tJJaen_KAsw6fRJxP7fy45fVEe-PWzPAg81QNW79h1CW-yerTUSVGoBfppjmiAXKbCq1kTTIIFghB6E_nFZcnwIvjbT7tUlSNZqHQ3zsolsa7Fw9523L0KJC3Au4tLtIzbBaBpw77xk"></button><div class="hidden group-hover:block absolute right-0 top-full pt-space-xs w-48 z-50"><div class="bg-surface-container-lowest rounded-xl shadow-[0_8px_20px_rgba(15,23,42,0.10)] py-space-xs"><a class="flex items-center gap-space-sm px-space-md py-space-sm font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="mi-perfil" href="#"><span class="material-symbols-outlined text-[18px]">person</span><span>Mi perfil</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="mis-viajes" href="#"><span class="material-symbols-outlined text-[18px]">commute</span><span>Mis viajes</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="mis-eventos" href="#"><span class="material-symbols-outlined text-[18px]">calendar_month</span><span>Mis eventos</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm font-body-sm text-body-sm text-error hover:bg-error-container hover:text-on-error-container transition-colors" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span>Cerrar sesión</span></a></div></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full">
+<!-- Top Search & Heroic Utility Section -->
+<section class="w-full bg-surface-container-low pb-space-xl pt-space-lg relative overflow-hidden">
+<div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-space-lg lg:px-space-xl relative">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+<div>
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary">Comunidad Tajamar</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mt-space-xs">Viajes compartidos</h1>
+</div>
+<div class="flex items-center gap-space-sm text-on-surface-variant font-body-sm text-body-sm">
+
+
+</div>
+</div>
+<!-- Prominent Search Bar -->
+
+<!-- Quick Filter Chips -->
+<div class="flex flex-wrap items-center gap-space-sm mt-space-lg" id="quick-filters">
+<button class="filter-chip min-h-[44px] px-space-md rounded-full font-label-lg text-label-lg transition-colors cursor-pointer bg-surface-container-lowest text-on-surface-variant" data-filter="all" type="button">Todos</button>
+<button class="filter-chip min-h-[44px] px-space-md rounded-full bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high font-label-lg text-label-lg transition-colors shadow-sm cursor-pointer" data-filter="hoy" type="button">Hoy</button>
+<button class="filter-chip min-h-[44px] px-space-md rounded-full bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high font-label-lg text-label-lg transition-colors shadow-sm cursor-pointer" data-filter="manana" type="button">Mañana</button>
+<button class="filter-chip min-h-[44px] px-space-md rounded-full bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high font-label-lg text-label-lg transition-colors shadow-sm cursor-pointer" data-filter="semana" type="button">Esta semana</button>
+
+
+
+</div>
+</div>
+</section>
+<!-- Main Two-Column Content -->
+<section class="max-w-7xl w-full mx-auto px-space-lg lg:px-space-xl py-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left/Center Column (2/3 width): Trip Cards -->
+<div class="lg:col-span-8 flex flex-col gap-space-md" id="trips-list">
+<div class="flex items-center justify-between mb-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Viajes disponibles <span class="text-on-surface-variant font-body-md text-body-md ml-space-xs" id="trip-count">(3)</span></h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Haz clic en un viaje para ver detalles</span>
+</div>
+<!-- Trip Card 1: Laura -->
+<article class="trip-card bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col gap-space-md" data-tags="hoy ida libres" data-trip-id="1">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of a friendly 24-year-old Spanish female master's student named Laura smiling warmly outdoors on a sunny campus morning, wearing a casual navy jacket, soft natural daylight, shallow depth of field, clean modern photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4woWWPYow_myF2Y3pbQXtkIXt4n66l7kpU3ySiAkB5tGP7vYqVAANSEkVxsWlDV_pyg1lykOwgQVzqtJg7Kht88ePGNPX1SRUDZck7VtG47AZJUELk-BLi7glmC5KV0EXtJ2CsD2lOn8clnJCiEcBEDSAdxFLO4GaoEAY7EYNk_CcE_kgwzK3eP5M7xPRCf0ify6vWhmwNCvArp8_b4pQ0rX1Qjh3ATiyR08QdEU">
+<div class="min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Laura G.</h3>
+<span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">Ida</span>
+<span class="px-space-sm py-space-xs rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">Últimas plazas</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Máster Ciberseguridad</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-surface">2 €</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Aportación sugerida</p>
+</div>
+</div>
+<!-- Visual Route Line -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">08:15</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Moncloa</span>
+</div>
+<div class="flex-1 flex items-center gap-space-xs px-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+<div class="flex-1 h-0.5 bg-outline-variant relative">
+<span class="material-symbols-outlined text-primary text-[18px] absolute left-1/2 -top-2.5 -translate-x-1/2 bg-surface-container-low px-space-xs">directions_car</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-title-md text-title-md text-on-surface">08:45</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Campus Tajamar</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-md pt-space-xs">
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Hoy, 12 May</span>
+</div>
+<div class="flex items-center gap-space-xs text-primary font-label-lg text-label-lg" title="2 de 4 plazas disponibles">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">event_seat</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">event_seat</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">event_seat</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">event_seat</span>
+<span class="ml-space-xs">2/4 plazas</span>
+</div>
+</div>
+<button class="reserve-btn min-h-[44px] px-space-lg rounded-lg bg-secondary-container text-on-secondary-fixed font-label-lg text-label-lg hover:bg-secondary-fixed-dim transition-colors cursor-pointer" type="button">Reservar plaza</button>
+</div>
+</article>
+<!-- Trip Card 2: Carlos -->
+<article class="trip-card bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col gap-space-md" data-tags="hoy ida libres" data-trip-id="2">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of a 25-year-old Spanish male software engineering student named Carlos with short dark hair and glasses, smiling confidently in a bright modern university courtyard, casual hoodie, clean editorial lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhjC4kVQYlipeMnmDYlWyhkVfidJ8_lidUky30c0o0yC7uKaaih7YZj8W0_245WTsSkTw2lFnpMOHtLatkP93Rn2JRUNMdqvR4d7mWgLUvgEjK9D23PKVjL7Vw1B1tVv4VRWIMejpXbvTtdkj8wjH2ZizGdMVosbpSn9XhYY94rQQ7_irNVLLEDPiYVa83GhhV0NzGS55GTpufPSyD3j_2roegcAVx8zBA-sRvWX8">
+<div class="min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Carlos M.</h3>
+<span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">Ida</span>
+<span class="px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">Nuevo</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Máster Full Stack</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-headline-sm text-headline-sm text-tertiary">Gratis</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Sin coste</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-md flex items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">08:30</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Vallecas</span>
+</div>
+<div class="flex-1 flex items-center gap-space-xs px-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+<div class="flex-1 h-0.5 bg-outline-variant relative">
+<span class="material-symbols-outlined text-primary text-[18px] absolute left-1/2 -top-2.5 -translate-x-1/2 bg-surface-container-low px-space-xs">directions_car</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-title-md text-title-md text-on-surface">08:50</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Campus Tajamar</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-md pt-space-xs">
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Hoy, 12 May</span>
+</div>
+<div class="flex items-center gap-space-xs text-primary font-label-lg text-label-lg" title="3 de 4 plazas disponibles">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">event_seat</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">event_seat</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">event_seat</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">event_seat</span>
+<span class="ml-space-xs">3/4 plazas</span>
+</div>
+</div>
+<button class="reserve-btn min-h-[44px] px-space-lg rounded-lg bg-secondary-container text-on-secondary-fixed font-label-lg text-label-lg hover:bg-secondary-fixed-dim transition-colors cursor-pointer" type="button">Reservar plaza</button>
+</div>
+</article>
+<!-- Trip Card 3: Elena (Completo) -->
+<article class="trip-card bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col gap-space-md opacity-90 hidden" data-tags="manana semana ida" data-trip-id="3">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of a 23-year-old Spanish female data science student named Elena with curly hair, wearing a light blazer over a white t-shirt, smiling warmly in a sunlit Madrid street, crisp modern portrait photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5b-KIDEdPo04VGisOVy4caIO0czWtvAW3cmDSbrKeTf10bb5Fr5FF6MbIcKzvHqHHLJ45NtX6WeWVZ0TyTEl1MUpjzwYVitb-w1HB7NyTyBQfNnfMa9UpZBzpQ_VqcuAAQhiQFPbk4txP5gTh9tKIYBI-L5fDLzgprZHb-4WOZ-CPPHKRh6yqOvn81un6pwOGeSa9sGI5BGyCZ7P-EEkS9_q09nUH6L8KJ4HLSEk">
+<div class="min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Elena R.</h3>
+<span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">Ida</span>
+<span class="px-space-sm py-space-xs rounded-full bg-error-container text-on-error-container font-label-md text-label-md">Completo</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Máster Data Science</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-surface">2,50 €</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Aportación sugerida</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-md flex items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">15:00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Chamartín</span>
+</div>
+<div class="flex-1 flex items-center gap-space-xs px-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+<div class="flex-1 h-0.5 bg-outline-variant relative">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-1/2 -top-2.5 -translate-x-1/2 bg-surface-container-low px-space-xs">directions_car</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-title-md text-title-md text-on-surface">15:35</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Campus Tajamar</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-md pt-space-xs">
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Mañana, 13 May</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-lg text-label-lg" title="0 de 4 plazas disponibles">
+<span class="material-symbols-outlined text-[18px] text-outline-variant">event_seat</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">event_seat</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">event_seat</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">event_seat</span>
+<span class="ml-space-xs">0/4 plazas</span>
+</div>
+</div>
+<button class="min-h-[44px] px-space-lg rounded-lg bg-error-container text-on-error-container font-label-lg text-label-lg cursor-not-allowed" disabled="" type="button">Completo</button>
+</div>
+</article>
+<!-- Trip Card 4: Javier (Vuelta) -->
+<article class="trip-card bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col gap-space-md" data-tags="semana vuelta libres" data-trip-id="4">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of a 26-year-old Spanish male cloud engineering student named Javier with a neat beard, wearing a casual denim shirt, relaxed smile in an urban Madrid setting, natural soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHfkivqZuqZMbAww6MnusNQ7NDeU1rLx0Cv8yWm44NB6pyMhn0FqhmrgdC8V7Nacs65XvsC0uX0xGiexBy8z6JwrVBnfOPAN2Pe7KVJh4INwyKWZJ7lUjRULpjEUaEf8LMgHjJW3lwP5Z6P1_emhzcg5GtFaIsTtBtv-oeBrb6UE524zj2BTpASGCChe-Y5Y7UjUdwAJpDS-iXjWKZZi5OjOWdv_E7nsnIfqQSnhc">
+<div class="min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Javier S.</h3>
+<span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">Vuelta</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Máster Cloud &amp; DevOps</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-surface">1,50 €</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Aportación sugerida</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-md flex items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">18:15</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Campus Tajamar</span>
+</div>
+<div class="flex-1 flex items-center gap-space-xs px-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+<div class="flex-1 h-0.5 bg-outline-variant relative">
+<span class="material-symbols-outlined text-primary text-[18px] absolute left-1/2 -top-2.5 -translate-x-1/2 bg-surface-container-low px-space-xs">directions_car</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-title-md text-title-md text-on-surface">18:40</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Atocha</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-md pt-space-xs">
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Jue, 15 May</span>
+</div>
+<div class="flex items-center gap-space-xs text-primary font-label-lg text-label-lg" title="1 de 3 plazas disponibles">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">event_seat</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">event_seat</span>
+<span class="material-symbols-outlined text-[18px] text-outline-variant">event_seat</span>
+<span class="ml-space-xs">1/3 plazas</span>
+</div>
+</div>
+<button class="reserve-btn min-h-[44px] px-space-lg rounded-lg bg-secondary-container text-on-secondary-fixed font-label-lg text-label-lg hover:bg-secondary-fixed-dim transition-colors cursor-pointer" type="button">Reservar plaza</button>
+</div>
+</article>
+</div>
+<!-- Right Sidebar (1/3 width): Mis Viajes Panel -->
+<aside class="lg:col-span-4 flex flex-col gap-space-lg">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Mis viajes</h2>
+<span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-primary font-label-md text-label-md">2 activos</span>
+</div>
+<!-- Tabs: Como conductor / Como pasajero -->
+<div class="flex bg-surface-container-low rounded-lg p-space-xs" role="tablist">
+<button class="my-trips-tab flex-1 min-h-[44px] rounded-md font-label-md text-label-md bg-surface-container-lowest text-primary shadow-sm transition-all cursor-pointer" data-tab="pasajero" type="button">Como pasajero</button>
+<button class="my-trips-tab flex-1 min-h-[44px] rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all cursor-pointer" data-tab="conductor" type="button">Como conductor</button>
+</div>
+<!-- Tab Content: Como pasajero -->
+<div class="flex flex-col gap-space-md" id="tab-pasajero">
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">Confirmado</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mañana, 08:15</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface mt-space-xs">Moncloa → Campus Tajamar</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Conductora: Laura G. · 2 €</p>
+</div>
+</div>
+<!-- Tab Content: Como conductor (hidden by default) -->
+<div class="hidden flex-col gap-space-md" id="tab-conductor">
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">2/3 ocupadas</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Vie, 14:30</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface mt-space-xs">Campus Tajamar → Nuevos Ministerios</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pasajeros: Marcos L., Ana P.</p>
+</div>
+</div>
+<a class="min-h-[44px] w-full rounded-lg bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:bg-primary-container transition-colors" data-path="publicar-viaje" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Publicar un viaje</span>
+</a>
+</div>
+<!-- Community Impact Mini-Card with Inline SVG Ring -->
+
+</aside>
+</div>
+</section>
+</div>
+<!-- Trip Detail Modal -->
+<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-space-md hidden" id="trip-modal">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl max-w-2xl w-full max-h-[921px] overflow-y-auto p-space-lg lg:p-space-xl flex flex-col gap-space-lg relative">
+<button aria-label="Cerrar modal" class="absolute top-space-md right-space-md min-h-[44px] min-w-[44px] rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface flex items-center justify-center cursor-pointer" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="flex items-center gap-space-md pr-space-xl">
+<img class="w-14 h-14 rounded-full object-cover shrink-0" data-alt="Portrait of a friendly Spanish master's student driver smiling warmly, natural daylight, clean modern photography." id="modal-avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmOnkayMj3O8MmnhNUGhH3sTJuYOSWAzVuNTDfENCQ5Z8ua55hjh2JIhczQPj1C1cN0XeBeezSHgp3aHmB-5Rw-9FTjAQlZNgWPCcoGKkxWMKM3qItezks0bBRTvCRUYlzNUcSlQrPWQuw6xNgBM_kO9wbD90LT-nHq7la0BHKgKrid59rCpk_E5d5tI6e_0fZiYzUsty_A_VY0ZEe8a1NU5koFksZVm9xAcVQNZ8">
+<div>
+<div class="flex items-center gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="modal-driver">Laura G.</h3>
+<span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md" id="modal-direction">Ida</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="modal-course">Máster Ciberseguridad</p>
+</div>
+</div>
+<!-- Route Map Placeholder -->
+<div class="w-full h-48 bg-cover bg-center rounded-xl shadow-sm" data-location="Moncloa to Campus Tajamar, Madrid" id="modal-map" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAUrxhCsZohUolJ2PRoDgtDP43fsn1Ru3pllqq8xRMJnD4gpGwn42k5a8T1_7gLD7HaI8lkmhKsHAcbkhZ8cxDz5PJ2n1Ey9L8qibm1nlXVinQi8H6K1MDKZzunlNFj9hi-CovHtTopR62EaQkYGvR5_l-osikwcDj3iehRBGqtI8by0GLFpil8DBgCX6UZ0sgrEU77x9Mr6iHVtLML9O1JzeYmeFofVCvRfH1iPGs')"></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="bg-surface-container-low rounded-lg p-space-md">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Punto de encuentro</span>
+<p class="font-title-md text-title-md text-on-surface mt-space-xs" id="modal-meeting">Intercambiador de Moncloa (Salida Princesa)</p>
+</div>
+
+</div>
+<!-- Driver Rules -->
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-space-sm">Normas del conductor</h4>
+<div class="flex flex-wrap gap-space-sm">
+<span class="px-space-md py-space-xs rounded-full bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">music_note</span> Música ambiente
+        </span>
+<span class="px-space-md py-space-xs rounded-full bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">smoke_free</span> No fumar
+        </span>
+<span class="px-space-md py-space-xs rounded-full bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Puntualidad (5 min cortesía)
+        </span>
+</div>
+</div>
+<!-- Passenger List -->
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-space-sm">Pasajeros confirmados</h4>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-full">
+<span class="material-symbols-outlined text-primary text-[18px]">person</span>
+<span class="font-body-sm text-body-sm text-on-surface">Diego M.</span>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-full">
+<span class="material-symbols-outlined text-primary text-[18px]">person</span>
+<span class="font-body-sm text-body-sm text-on-surface">Sofía V.</span>
+</div>
+</div>
+</div>
+<!-- Modal Actions -->
+<div class="flex flex-col sm:flex-row items-center gap-space-md pt-space-sm">
+<button class="w-full sm:flex-1 min-h-[44px] px-space-lg rounded-lg bg-secondary-container text-on-secondary-fixed font-label-lg text-label-lg hover:bg-secondary-fixed-dim transition-colors cursor-pointer" id="modal-reserve-btn" type="button">Reservar plaza</button>
+
+</div>
+</div>
+</div>
+<!-- Confirmation Toast -->
+<div class="fixed bottom-6 right-6 z-50 bg-tertiary text-on-tertiary px-space-lg py-space-md rounded-xl shadow-xl flex items-center gap-space-sm hidden" id="toast-notification">
+<span class="material-symbols-outlined text-tertiary-fixed">check_circle</span>
+<span class="font-label-lg text-label-lg">¡Plaza reservada!</span>
+</div>
+<script>
+  (function() {
+    // Direction toggle
+    const dirBtns = document.querySelectorAll('.direction-toggle');
+    dirBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        dirBtns.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Quick filter chips
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const tripCards = document.querySelectorAll('.trip-card');
+    const tripCount = document.getElementById('trip-count');
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        });
+        chip.classList.add('bg-primary', 'text-on-primary');
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+
+        const filter = chip.getAttribute('data-filter');
+        let visible = 0;
+        tripCards.forEach(card => {
+          const tags = card.getAttribute('data-tags') || '';
+          if (filter === 'all' || tags.includes(filter)) {
+            card.classList.remove('hidden');
+            visible++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        tripCount.textContent = `(${visible})`;
+      });
+    });
+
+    // Mis viajes tabs
+    const myTripsTabs = document.querySelectorAll('.my-trips-tab');
+    const tabPasajero = document.getElementById('tab-pasajero');
+    const tabConductor = document.getElementById('tab-conductor');
+
+    myTripsTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        myTripsTabs.forEach(t => {
+          t.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+          t.classList.add('text-on-surface-variant');
+        });
+        tab.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        tab.classList.remove('text-on-surface-variant');
+
+        const target = tab.getAttribute('data-tab');
+        if (target === 'pasajero') {
+          tabPasajero.classList.remove('hidden');
+          tabPasajero.classList.add('flex');
+          tabConductor.classList.add('hidden');
+          tabConductor.classList.remove('flex');
+        } else {
+          tabConductor.classList.remove('hidden');
+          tabConductor.classList.add('flex');
+          tabPasajero.classList.add('hidden');
+          tabPasajero.classList.remove('flex');
+        }
+      });
+    });
+
+    // Modal & Toast
+    const modal = document.getElementById('trip-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalReserveBtn = document.getElementById('modal-reserve-btn');
+    const toast = document.getElementById('toast-notification');
+
+    function showToast() {
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    tripCards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.reserve-btn')) {
+          e.stopPropagation();
+          showToast();
+          return;
+        }
+        modal.classList.remove('hidden');
+      });
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+      }
+    });
+
+    modalReserveBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+      showToast();
+    });
+  })();
+</script></main><footer class="w-full bg-surface-container-low py-space-lg"><div class="max-w-7xl mx-auto px-space-lg lg:px-space-xl flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-body-sm text-body-sm"><span>© 2025 BlaBlaMar · Comunidad de Másteres Tajamar</span><div class="flex items-center gap-space-md"><a class="hover:text-on-surface transition-colors" data-path="viajes" href="#">Viajes</a><a class="hover:text-on-surface transition-colors" data-path="eventos" href="#">Eventos</a></div></div></footer>
+
+
+
+</body></html>

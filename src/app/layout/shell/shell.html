@@ -1,0 +1,247 @@
+@if (isMobile()) {
+  <!-- ======================= MÓVIL ======================= -->
+  @if (profileHeader()) {
+    <header class="m-header">
+      <div class="m-header__top">
+        <div class="m-header__brand">
+          <a class="m-header__logo" routerLink="/viajes" aria-label="BlaBlaMar, ir a viajes">
+            <span class="material-symbols-outlined">directions_car</span>
+            <span class="title-md">BlaBlaMar</span>
+          </a>
+          <span class="label-sm m-header__chip">Tajamar Máster</span>
+        </div>
+        <a class="label-md f-profile" routerLink="/perfil" aria-current="page">
+          <span class="material-symbols-outlined">account_circle</span>
+          <span>Perfil</span>
+        </a>
+      </div>
+
+      <nav class="f-nav" aria-label="Navegación principal">
+        <div class="f-nav__tabs">
+          <a class="label-md f-tab" routerLink="/viajes">
+            <span class="material-symbols-outlined">commute</span>
+            <span>Viajes</span>
+          </a>
+          <a class="label-md f-tab" routerLink="/eventos">
+            <span class="material-symbols-outlined">confirmation_number</span>
+            <span>Eventos</span>
+          </a>
+        </div>
+        <a class="label-md f-publish" routerLink="/publicar-viaje">
+          <span class="material-symbols-outlined">add</span>
+          <span>Publicar</span>
+        </a>
+      </nav>
+    </header>
+  } @else if (eventHeader()) {
+    <header class="p-header">
+      <div class="p-header__top">
+        <a class="p-header__brand" routerLink="/viajes" aria-label="BlaBlaMar, ir a viajes">
+          <span class="p-header__logo"><span class="material-symbols-outlined">directions_car</span></span>
+          <span class="p-header__names">
+            <span class="title-md p-header__name">BlaBlaMar</span>
+            <span class="label-sm p-header__sub">Tajamar Máster</span>
+          </span>
+        </a>
+        <a class="label-md p-header__profile p-header__profile--compact" routerLink="/perfil" aria-label="Perfil">
+          <span class="p-header__profile-icon"><span class="material-symbols-outlined">person</span></span>
+        </a>
+      </div>
+
+      <nav class="e-nav" aria-label="Principal">
+        <a class="label-md e-pill" routerLink="/viajes">
+          <span class="material-symbols-outlined">commute</span>
+          <span>Viajes</span>
+        </a>
+        <a class="label-md e-pill" routerLink="/eventos">
+          <span class="material-symbols-outlined">event</span>
+          <span>Eventos</span>
+        </a>
+        <a class="label-md e-pill e-pill--publish" routerLink="/publicar-evento">
+          <span class="material-symbols-outlined">add</span>
+          <span>Publicar</span>
+        </a>
+      </nav>
+    </header>
+  } @else if (publishHeader()) {
+    <header class="p-header">
+      <div class="p-header__top">
+        <a class="p-header__brand" routerLink="/viajes" aria-label="BlaBlaMar, ir a viajes">
+          <span class="p-header__logo"><span class="material-symbols-outlined">directions_car</span></span>
+          <span class="p-header__names">
+            <span class="title-md p-header__name">BlaBlaMar</span>
+            <span class="label-sm p-header__sub">Tajamar Máster</span>
+          </span>
+        </a>
+        <a class="label-md p-header__profile" routerLink="/perfil" aria-label="Perfil">
+          <span class="p-header__profile-icon"><span class="material-symbols-outlined">person</span></span>
+          <span>Perfil</span>
+        </a>
+      </div>
+
+      <nav class="p-nav" aria-label="Principal">
+        <div class="p-nav__tabs">
+          <a class="label-md p-tab" routerLink="/viajes">
+            <span class="material-symbols-outlined">commute</span>
+            Viajes
+          </a>
+          <a class="label-md p-tab" routerLink="/eventos">
+            <span class="material-symbols-outlined">event</span>
+            Eventos
+          </a>
+        </div>
+        <a class="label-md p-publish" routerLink="/publicar-viaje" routerLinkActive="p-publish--active">
+          <span class="material-symbols-outlined">add</span>
+          Publicar
+        </a>
+      </nav>
+    </header>
+  } @else if (tabsHeader()) {
+    <header class="t-header">
+      <div class="t-header__top">
+        <div class="t-header__brand">
+          <a class="t-header__logo" routerLink="/viajes" aria-label="BlaBlaMar, ir a viajes">
+            <span class="material-symbols-outlined">directions_car</span>
+            <span class="title-md">BlaBlaMar</span>
+          </a>
+          <span class="label-sm m-header__chip">Tajamar Máster</span>
+        </div>
+        <a class="label-md t-header__profile" routerLink="/perfil" aria-label="Perfil">
+          <span class="t-header__profile-icon"><span class="material-symbols-outlined">person</span></span>
+          <span>Perfil</span>
+        </a>
+      </div>
+
+      <nav class="t-nav" aria-label="Navegación principal">
+        <div class="t-nav__tabs">
+          <a class="label-lg t-tab" routerLink="/viajes" routerLinkActive="t-tab--active" ariaCurrentWhenActive="page">
+            <span class="material-symbols-outlined">commute</span>
+            <span>Viajes</span>
+          </a>
+          <a class="label-lg t-tab" routerLink="/eventos" routerLinkActive="t-tab--active" ariaCurrentWhenActive="page">
+            <span class="material-symbols-outlined">confirmation_number</span>
+            <span>Eventos</span>
+          </a>
+        </div>
+        <a class="label-md t-publish" routerLink="/publicar-evento">
+          <span class="material-symbols-outlined">add</span>
+          <span>Publicar</span>
+        </a>
+      </nav>
+    </header>
+  } @else {
+    <header class="m-header">
+      <div class="m-header__top">
+        <div class="m-header__brand">
+          <a class="m-header__logo" routerLink="/viajes" aria-label="BlaBlaMar, ir a viajes">
+            <span class="material-symbols-outlined">directions_car</span>
+            <span class="title-md">BlaBlaMar</span>
+          </a>
+          <span class="label-sm m-header__chip">Tajamar Máster</span>
+        </div>
+        <a class="m-header__avatar" routerLink="/perfil" aria-label="Mi perfil">
+          <span class="material-symbols-outlined">person</span>
+        </a>
+      </div>
+
+      <nav class="m-nav" aria-label="Principal">
+        <div class="m-nav__tabs">
+          <a class="label-md m-pill" routerLink="/viajes" routerLinkActive="m-pill--active" ariaCurrentWhenActive="page">
+            <span class="material-symbols-outlined">commute</span>
+            <span>Viajes</span>
+          </a>
+          <a class="label-md m-pill" routerLink="/eventos" routerLinkActive="m-pill--active" ariaCurrentWhenActive="page">
+            <span class="material-symbols-outlined">confirmation_number</span>
+            <span>Eventos</span>
+          </a>
+        </div>
+        <a class="label-md m-publish" routerLink="/publicar-viaje">
+          <span class="material-symbols-outlined">add</span>
+          <span>Publicar</span>
+        </a>
+      </nav>
+    </header>
+  }
+
+  <main class="m-main">
+    <router-outlet />
+  </main>
+} @else {
+  <!-- ======================= ESCRITORIO ======================= -->
+  <header class="d-header">
+    <div class="d-header__inner">
+      <a class="d-header__brand" routerLink="/viajes" aria-label="BlaBlaMar, ir a viajes">
+        <span class="d-header__logo"
+          ><span class="material-symbols-outlined fill">directions_car</span></span
+        >
+        <span class="title-md d-header__name">BlaBlaMar</span>
+      </a>
+
+      <nav class="d-nav" aria-label="Principal">
+        <a class="d-nav__link" routerLink="/viajes" routerLinkActive="d-nav__link--active" ariaCurrentWhenActive="page">Viajes</a>
+        <a class="d-nav__link" routerLink="/eventos" routerLinkActive="d-nav__link--active" ariaCurrentWhenActive="page">Eventos</a>
+      </nav>
+
+      <div class="d-header__actions">
+        <div class="menu">
+          <button class="label-lg d-publish" type="button" aria-haspopup="menu">
+            <span>+ Publicar</span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </button>
+          <div class="menu__panel menu__panel--w48">
+            <div class="menu__list" role="menu">
+              <a class="body-sm menu__item" role="menuitem" routerLink="/publicar-viaje">
+                <span class="material-symbols-outlined">directions_car</span>
+                <span>Publicar viaje</span>
+              </a>
+              <a class="body-sm menu__item" role="menuitem" routerLink="/publicar-evento">
+                <span class="material-symbols-outlined">event</span>
+                <span>Publicar evento</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu">
+          <button class="d-profile" type="button" aria-haspopup="menu" aria-label="Menú de perfil">
+            <img alt="" [src]="profileImg" />
+          </button>
+          <div class="menu__panel menu__panel--w48">
+            <div class="menu__list" role="menu">
+              <a class="body-sm menu__item" role="menuitem" routerLink="/perfil">
+                <span class="material-symbols-outlined">person</span>
+                <span>Mi perfil</span>
+              </a>
+              <a class="body-sm menu__item" role="menuitem" routerLink="/mis-viajes">
+                <span class="material-symbols-outlined">commute</span>
+                <span>Mis viajes</span>
+              </a>
+              <a class="body-sm menu__item" role="menuitem" routerLink="/mis-eventos">
+                <span class="material-symbols-outlined">calendar_month</span>
+                <span>Mis eventos</span>
+              </a>
+              <a class="body-sm menu__item menu__item--danger" role="menuitem" routerLink="/login">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Cerrar sesión</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="d-main">
+    <router-outlet />
+  </main>
+
+  <footer class="d-footer">
+    <div class="d-footer__inner body-sm">
+      <span>© {{ year }} BlaBlaMar · Comunidad de Másteres Tajamar</span>
+      <div class="d-footer__links">
+        <a routerLink="/viajes">Viajes</a>
+        <a routerLink="/eventos">Eventos</a>
+      </div>
+    </div>
+  </footer>
+}
