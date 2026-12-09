@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-tint":"#4059aa","surface":"#faf8ff","secondary":"#855300","surface-container":"#eaedff","inverse-primary":"#b6c4ff","on-surface-variant":"#444651","background":"#faf8ff","primary-fixed-dim":"#b6c4ff","primary-container":"#1e3a8a","error":"#ba1a1a","on-tertiary":"#ffffff","surface-container-lowest":"#ffffff","outline":"#757682","on-background":"#131b2e","on-primary-fixed-variant":"#264191","on-primary-fixed":"#00164e","surface-dim":"#d2d9f4","on-error-container":"#93000a","tertiary":"#00311f","on-error":"#ffffff","inverse-on-surface":"#eef0ff","surface-container-low":"#f2f3ff","tertiary-fixed-dim":"#4edea3","on-tertiary-fixed-variant":"#005236","on-secondary-container":"#684000","on-primary-container":"#90a8ff","outline-variant":"#c5c5d3","on-secondary-fixed":"#2a1700","secondary-container":"#fea619","surface-bright":"#faf8ff","on-surface":"#131b2e","inverse-surface":"#283044","on-secondary":"#ffffff","surface-container-highest":"#dae2fd","tertiary-fixed":"#6ffbbe","tertiary-container":"#004a31","primary-fixed":"#dce1ff","on-primary":"#ffffff","secondary-fixed-dim":"#ffb95f","surface-container-high":"#e2e7ff","error-container":"#ffdad6","on-tertiary-fixed":"#002113","surface-variant":"#dae2fd","primary":"#00236f","secondary-fixed":"#ffddb8","on-tertiary-container":"#27c38a","on-secondary-fixed-variant":"#653e00"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-sm":"0.5rem","space-lg":"1.5rem","space-xs":"0.25rem","space-xl":"2rem","gutter":"1rem","space-md":"1rem","margin":"1.5rem"},fontFamily:{"label-lg":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-md":["Inter"],"title-md":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"body-sm":["Inter"],"body-lg":["Inter"],"label-md":["Inter"]},fontSize:{"label-lg":["14px",{lineHeight:"20px",fontWeight:"600"}],"display-lg-mobile":["30px",{lineHeight:"38px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"600"}],"display-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"500"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"title-md":["18px",{lineHeight:"26px",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.06)]"><div class="h-14 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><a class="flex items-center gap-space-xs" href="#"><span class="material-symbols-outlined text-primary text-[24px]">directions_car</span><span class="font-title-md text-title-md text-primary tracking-tight">BlaBlaMar</span></a><span class="bg-surface-container text-primary text-label-sm font-label-sm px-2 py-0.5 rounded-full">Tajamar Máster</span></div><a aria-label="Perfil" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-primary transition-colors" href="#"><div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[15px]">person</span></div><span class="font-label-md text-label-md">Perfil</span></a></div><nav aria-label="Navegación principal" class="px-gutter border-t border-outline-variant/25 flex items-center justify-between h-11 gap-2"><div class="flex items-center gap-1 h-full"><a class="h-full px-2.5 flex items-center gap-1.5 text-on-surface-variant hover:text-primary font-label-lg text-label-lg border-b-2 border-transparent transition-colors" data-path="viajes" href="#"><span class="material-symbols-outlined text-[18px]">commute</span><span>Viajes</span></a><a aria-current="page" class="h-full px-2.5 flex items-center gap-1.5 text-primary font-label-lg text-label-lg font-semibold border-b-2 border-primary transition-colors" data-path="eventos" href="#"><span class="material-symbols-outlined text-[18px]">confirmation_number</span><span>Eventos</span></a></div><a class="px-3 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md flex items-center gap-1 shadow-sm active:scale-95 transition-transform" data-path="publicar" href="#"><span class="material-symbols-outlined text-[16px]">add</span><span>Publicar</span></a></nav></header><main class="flex-1 flex flex-col relative w-full px-gutter pt-28 pb-6 bg-surface"><div class="flex flex-col w-full pb-6 space-y-5">
+<!-- Search & Heading Section -->
+<div class="flex flex-col space-y-3 pt-1">
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Eventos de Campus</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Conecta con la comunidad de Tajamar</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[22px]">celebration</span>
+</div>
+</div>
+<!-- Search Input -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">search</span>
+<input class="w-full h-11 pl-11 pr-10 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline text-body-sm font-body-sm shadow-[0_2px_8px_rgba(15,23,42,0.04)] focus:outline-none focus:ring-2 focus:ring-primary-fixed-dim transition-all" placeholder="Buscar eventos, ponencias, quedadas..." type="search"/>
+<button aria-label="Filtros avanzados" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Filter Chips Horizontal Scroll -->
+<!-- Featured Event Card (Hero Card) -->
+<div class="relative w-full rounded-2xl bg-surface-container-lowest shadow-[0_8px_24px_rgba(15,23,42,0.08)] overflow-hidden flex flex-col group">
+<!-- Image with overlay tags -->
+<div class="relative w-full h-44 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Modern collaborative university hackathon in Madrid. Students gathered around laptops and monitors with glowing code, neon blue and warm amber stage lighting, glass campus architecture in the background. Highly energetic, professional and cinematic tech atmosphere with authentic candid interactions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS7FhAexWbGTd8NBgX0jNYJ0Z3_t5EmFPFtNA2sSuBcLRizVh6hzja5-JsUC4Fikw-MTN53ZeZ89e1Su-34qph2GM-kMryS9Ru790cTwsyORI5x6tlsa3X5kAqucRZYsYtjwV-NmKXUq4okv20CytsdJayFRQdrX1Nq6MJ2ZAl8wPsytOkndix-YwPKqN7k5zRpX9yyGYAXd2NBnyuT_5d8YK4iUdWB3e0UUrU9P8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<!-- Badges -->
+<div class="absolute top-3 left-3 flex items-center gap-2">
+<span class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm shadow-md">
+<span class="material-symbols-outlined text-[14px]">hotel_class</span>
+<span>Destacado</span>
+</span>
+</div>
+<!-- Quick Date floating pill -->
+<div class="absolute bottom-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-md text-label-md shadow">
+<span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
+<span>14 NOV · 16:00 - 21:30</span>
+</div>
+</div>
+<!-- Content -->
+<div class="p-4 flex flex-col space-y-3.5">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">
+          Hackathon IA &amp; Cloud Tajamar 2025
+        </h2>
+<div class="flex items-center gap-1.5 mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">pin_drop</span>
+<span class="truncate">Salón de Actos, Campus Tajamar</span>
+</div>
+</div>
+<!-- Attendees counter with overlapping avatars -->
+<div class="flex items-center justify-between py-1 bg-surface-container-low px-3 py-2 rounded-xl">
+<div class="flex items-center -space-x-2">
+<img class="w-7 h-7 rounded-full object-cover shadow-sm bg-surface-container" data-alt="Close-up portrait of a smiling young male student with glasses wearing a navy hoodie" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNpvODy9xtxXDIP-0eUt9rxacr5u1xkK5IpLAwEZbdx5PPLJw9lADD2-GpcnK5njjxMeZ7ZR4pNrpl5xQ61PX8guwbcSZVEfCJKrHCULRXxVCKxBzhHs3y_UcpDN2x3Ake7pPaSHTHudUoG4lca8fiyKyjEKyRb9tMkn195rgTpzx_uZDmmgr5ghnCMpQKLlnImmkMt9oZ9OAvyA7IQMacoA4ihKzGn0T-EF2oCXo"/>
+<img class="w-7 h-7 rounded-full object-cover shadow-sm bg-surface-container" data-alt="Young female software engineering student smiling with braided hair in casual campus clothes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4W72ckYrupRGBCNvFwkTtaaRad2tUp6Z5gGrBor5zp44wBaWijkA3R2nJy4AsOzBxiWd3LxMXzn68KXDM-kfKOtFCCg4gHqQ9J-NUWHslUnxdfLtlDLAlO5RygMQU4a6bE0541m-3TGyDeLTLq7uViKFWn3hc4WXVzIw6nsbPyvvus2qFnTGIdirG8zkpIAoC4y_k-RIFzgOvWBFahWp8HYABveNZyBX1PsB2Kf8"/>
+<img class="w-7 h-7 rounded-full object-cover shadow-sm bg-surface-container" data-alt="Headshot of a friendly student with curly dark hair and warm natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSc9I0mf-E8XSuLR14bFtuY6gNLd9hzNDvGUJL5caSxAY0klhU03GmeXDTTNHl2xOO_105Q71DZCHmAfzrCQ24d8lqhNvF3H-RAiQxErTk7TcM-RkkX6zh4iJJOgcIzTwtDWGXNqYoWP5BNPEMUrNc_NppynfGRn69xJ9ZH_JPu9c3f0c_q1F2WO4Dz8EN4CkgwIkdICHlGu6pAF7idBpfHCmKqUJpWRAILxldCu8"/>
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm flex items-center justify-center shadow-sm">
+            +64
+          </div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">67 compañeros van</span>
+<div class="grid grid-cols-2 gap-2 pt-0.5"><button class="min-h-[44px] px-2.5 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all" onclick="toggleAttend(this)"><span class="material-symbols-outlined text-[18px]">add</span><span class="btn-text">Asistir</span></button><a class="min-h-[44px] px-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all" href="#"><span class="material-symbols-outlined text-[18px]">directions_car</span><span>Buscar viaje</span></a></div></div>
+<!-- Interactive Actions -->
+<div class="grid grid-cols-2 gap-2.5 pt-1">
+<button class="min-h-[44px] px-3 rounded-xl bg-secondary-container text-on-secondary-container font-label-lg text-label-lg flex items-center justify-center gap-1.5 shadow-[0_2px_8px_rgba(254,166,25,0.25)] active:scale-95 transition-all" id="btn-destacado" onclick="toggleAttend(this)">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span class="btn-text">Asistir</span>
+</button>
+<a class="min-h-[44px] px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all text-center" href="#">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+<span class="truncate">Buscar viaje</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Section: Próximos eventos -->
+<div class="flex flex-col space-y-3 pt-2">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Próximos eventos</h3>
+<span class="font-label-sm text-label-sm text-primary font-semibold">4 disponibles</span>
+</div>
+<div class="space-y-3.5">
+<!-- Tarjeta 1: Torneo Pádel -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-[0_4px_16px_rgba(15,23,42,0.05)] flex flex-col space-y-3">
+<div class="flex items-start justify-between gap-3">
+<!-- Big Date Badge -->
+<div class="w-12 h-14 rounded-xl bg-surface-container-high flex flex-col items-center justify-center text-center flex-shrink-0">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">OCT</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold -mt-0.5">24</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface-variant font-label-sm text-label-sm">18:30h</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold truncate mt-0.5">
+              Torneo Pádel Inter-Máster
+            </h4>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm truncate mt-0.5">
+</div>
+</div>
+</div>
+<!-- Organizer info -->
+<div class="flex items-center justify-between text-body-sm font-body-sm bg-surface-container-low px-3 py-1.5 rounded-xl">
+<div class="flex items-center gap-2">
+<img class="w-5 h-5 rounded-full object-cover" data-alt="Portrait avatar of male student Carlos smiling in sporty athletic apparel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8SuCjo5DpYoe-HT55_GFkG1FYoaAaVDEVHs4w7hREyuCIABIsmkZL1Ab6Vle5oTUDaZzVGTcffWUrS7fyH6GW21raoA_-HgdLQWFfBEvoJmtHOkmxDKtPX4Qb606YOC_fJi6JKaH7BcH7QoHgubwD6c-lgL4DFksOpt96VBBbDPUwl19jRme6vMFyNxwM0d64CTdR7-3K-0lnikCwO2SrKlqOYRJ0nkbJljFZ-KU"/>
+<span class="text-on-surface-variant text-label-sm font-label-sm">Organiza <strong class="text-on-surface font-medium">Carlos M.</strong></span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-medium">16/16 parejas</span>
+</div>
+<!-- Action Row -->
+<div class="grid grid-cols-2 gap-2 pt-0.5">
+<button class="min-h-[44px] px-2.5 rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all bg-surface-container text-primary" data-attending="false" onclick="toggleAttend(this)">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="btn-text">Asistir</span>
+</button>
+<a class="min-h-[44px] px-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">commute</span>
+<span>Buscar viaje</span>
+</a>
+</div>
+</div>
+<!-- Tarjeta 2: Afterwork Máster (Ya Apuntado) -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-[0_4px_16px_rgba(15,23,42,0.05)] flex flex-col space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="w-12 h-14 rounded-xl bg-secondary-fixed flex flex-col items-center justify-center text-center flex-shrink-0">
+<span class="font-label-sm text-label-sm text-on-secondary-fixed uppercase font-bold tracking-wider">OCT</span>
+<span class="font-headline-sm text-headline-sm text-on-secondary-fixed font-bold -mt-0.5">25</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface-variant font-label-sm text-label-sm">20:00h</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold truncate mt-0.5">
+              Afterwork Máster: Bienvenida Otoño
+            </h4>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm truncate mt-0.5">
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm bg-surface-container-low px-3 py-1.5 rounded-xl">
+<div class="flex items-center gap-2">
+<img class="w-5 h-5 rounded-full object-cover" data-alt="Portrait avatar of female student Lucía with warm friendly smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLPGjnebL8wLXhgxRKeJIc4sKgHLz_z19S0_jw_09-a_B2-WY8ejvGWU27-WsKY05p6CAbAG_HwP6jmqSllQUZcmivVAS7zSPEEMOnPAFO-Hxu_AJ4IyoQbk_zo7AjLYECVonzq-hBN48uJrV6FrA0yhkf-_vD1vnObPwPw26QKqSViOiAmtsqa_eQHXBzAbqdCSrJxd3qMspvbDnjXI5xM4ehTmNSrNJ3aprImsc"/>
+<span class="text-on-surface-variant text-label-sm font-label-sm">Organiza <strong class="text-on-surface font-medium">Lucía F.</strong></span>
+</div>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+<span>Apuntado</span>
+</span>
+</div>
+<!-- Action Row: Ridesharing Focus -->
+<div class="grid grid-cols-2 gap-2 pt-0.5"><button class="min-h-[44px] px-2.5 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all" onclick="toggleAttend(this)"><span class="material-symbols-outlined text-[18px]">add</span><span class="btn-text">Asistir</span></button><a class="min-h-[44px] px-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all" href="#"><span class="material-symbols-outlined text-[18px]">directions_car</span><span>Buscar viaje</span></a></div></div>
+<!-- Tarjeta 3: Charla Ciberseguridad & Zero Trust -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-[0_4px_16px_rgba(15,23,42,0.05)] flex flex-col space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="w-12 h-14 rounded-xl bg-surface-container flex flex-col items-center justify-center text-center flex-shrink-0">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">OCT</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold -mt-0.5">29</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface-variant font-label-sm text-label-sm">17:30h</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold truncate mt-0.5">
+              Charla Ciberseguridad &amp; Zero Trust
+            </h4>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm truncate mt-0.5">
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm bg-surface-container-low px-3 py-1.5 rounded-xl">
+<div class="flex items-center gap-2">
+<img class="w-5 h-5 rounded-full object-cover" data-alt="Portrait avatar of Javier R, postgraduate computer science student with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIWDcLZZhaeHWTwAH_SYjoVRhMZ1F5AjWzQLboxSTsEQzd3MgEt7V4dj4a2-w7t-idum_kbL81VQPRuKuxcfru6DSb0YiEpQ5DLUUuH7jOL0PcxsEh7_1juPAoS8_qb6yzV_GoaSNHgwnw8rSARmLYAnAo7B3O51bivskccAFTv3F56NWjwpFt27bVNlme8CCARblpjPfLzX819wpD6qN5B-4T-Cpsyq1hwvj5hjc"/>
+<span class="text-on-surface-variant text-label-sm font-label-sm">Organiza <strong class="text-on-surface font-medium">Javier R.</strong></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">38 plazas libres</span>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-0.5">
+<button class="min-h-[44px] px-2.5 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all" onclick="toggleAttend(this)">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="btn-text">Asistir</span>
+</button>
+<a class="min-h-[44px] px-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+<span>Buscar viaje</span>
+</a>
+</div>
+</div>
+<!-- Tarjeta 4: Torneo FIFA & Mario Kart Campus -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-[0_4px_16px_rgba(15,23,42,0.05)] flex flex-col space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="w-12 h-14 rounded-xl bg-surface-container-high flex flex-col items-center justify-center text-center flex-shrink-0">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">NOV</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold -mt-0.5">08</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface-variant font-label-sm text-label-sm">16:30h</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold truncate mt-0.5">
+              Torneo FIFA &amp; Mario Kart Campus
+            </h4>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm truncate mt-0.5">
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm bg-surface-container-low px-3 py-1.5 rounded-xl">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">sports_esports</span>
+<span>Consolas PS5 y Switch disponibles</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Gratuito</span>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-0.5">
+<button class="min-h-[44px] px-2.5 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all" onclick="toggleAttend(this)">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="btn-text">Asistir</span>
+</button>
+<a class="min-h-[44px] px-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+<span>Buscar viaje</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom CTA card for proposing events -->
+<div class="rounded-2xl bg-surface-container-high p-4 flex items-center justify-between gap-3 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">add_task</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface font-semibold text-sm leading-tight">¿Tienes una idea de evento?</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-xs">Organiza torneos o quedadas para tu máster</p>
+</div>
+</div>
+<button class="h-10 px-3.5 rounded-xl bg-surface-container-lowest text-primary font-label-sm text-label-sm shadow-sm active:scale-95 transition-transform whitespace-nowrap">
+      Crear
+    </button>
+</div>
+</div>
+<script>
+  function toggleAttend(button) {
+    const isAttending = button.getAttribute('data-attending') === 'true';
+    const textSpan = button.querySelector('.btn-text');
+    const iconSpan = button.querySelector('.material-symbols-outlined');
+
+    if (!isAttending) {
+      button.setAttribute('data-attending', 'true');
+      button.classList.remove('bg-surface-container', 'text-primary', 'bg-secondary-container', 'text-on-secondary-container');
+      button.classList.add('bg-tertiary-fixed', 'text-on-tertiary-fixed');
+      if (textSpan) textSpan.textContent = 'Apuntado';
+      if (iconSpan) iconSpan.textContent = 'check_circle';
+    } else {
+      button.setAttribute('data-attending', 'false');
+      button.classList.remove('bg-tertiary-fixed', 'text-on-tertiary-fixed');
+      button.classList.add('bg-surface-container', 'text-primary');
+      if (textSpan) textSpan.textContent = 'Asistir';
+      if (iconSpan) iconSpan.textContent = 'add';
+    }
+  }
+
+  // Handle active filter chip toggle
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(c => {
+        c.classList.remove('bg-primary', 'text-on-primary');
+        c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+      });
+      chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+      chip.classList.add('bg-primary', 'text-on-primary');
+    });
+  });
+</script></main>
+</body></html>
