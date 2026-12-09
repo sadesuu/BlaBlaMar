@@ -1,0 +1,436 @@
+@if (isMobile()) {
+  <!-- ======================================================================
+       MÓVIL
+       ====================================================================== -->
+  <div class="m-page">
+    <!-- Título y buscador -->
+    <div class="m-head anim" style="--d: 0ms">
+      <div class="m-head__row">
+        <div>
+          <h1 class="headline-md m-head__title">Eventos de Campus</h1>
+          <p class="body-sm m-head__sub">Conecta con la comunidad de Tajamar</p>
+        </div>
+        <div class="m-head__icon"><span class="material-symbols-outlined">celebration</span></div>
+      </div>
+      <div class="m-search">
+        <span class="material-symbols-outlined m-search__icon">search</span>
+        <input
+          class="body-sm m-search__input"
+          type="search"
+          placeholder="Buscar eventos, ponencias, quedadas..."
+          aria-label="Buscar eventos"
+          [value]="query()"
+          (input)="setQuery($event)"
+        />
+        <button class="m-search__tune" type="button" aria-label="Filtros avanzados">
+          <span class="material-symbols-outlined">tune</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Evento destacado -->
+    <article class="m-hero anim" style="--d: 80ms">
+      <div class="m-hero__media">
+        <img alt="" [src]="img.mobile.featured" />
+        <div class="m-hero__shade"></div>
+        <span class="label-sm m-hero__badge">
+          <span class="material-symbols-outlined">hotel_class</span>
+          <span>Destacado</span>
+        </span>
+        <div class="label-md m-hero__date">
+          <span class="material-symbols-outlined">calendar_today</span>
+          <span>{{ featured.day }} {{ featured.month }} · 16:00 - 21:30</span>
+        </div>
+      </div>
+      <div class="m-hero__body">
+        <div>
+          <h2 class="headline-sm m-hero__title">{{ featured.title }}</h2>
+          <div class="body-sm m-hero__place">
+            <span class="material-symbols-outlined">pin_drop</span>
+            <span>{{ featured.location }}</span>
+          </div>
+        </div>
+
+        <div class="m-going">
+          <div class="m-going__avatars">
+            @for (a of img.mobile.featuredAttendees; track a) {
+              <img alt="" [src]="a" />
+            }
+            <span class="label-sm m-going__more">+{{ count(featured) }}</span>
+          </div>
+          <span class="label-sm m-going__text">{{ count(featured) + 3 }} compañeros van</span>
+        </div>
+
+        <div class="m-actions m-actions--hero">
+          <button
+            class="label-lg m-btn m-btn--accent"
+            [class.m-btn--on]="isAttending(featured)"
+            [attr.aria-pressed]="isAttending(featured)"
+            type="button"
+            (click)="toggleAttend(featured)"
+          >
+            <span class="material-symbols-outlined">{{ isAttending(featured) ? 'check_circle' : 'add_circle' }}</span>
+            <span>{{ isAttending(featured) ? 'Apuntado' : 'Asistir' }}</span>
+          </button>
+          <a class="label-lg m-btn m-btn--soft" routerLink="/viajes">
+            <span class="material-symbols-outlined">directions_car</span>
+            <span>Buscar viaje</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Próximos eventos -->
+    <section class="m-section anim" style="--d: 160ms">
+      <div class="m-section__head">
+        <h3 class="title-md m-section__title">Próximos eventos</h3>
+        <span class="label-sm m-section__count">{{ mobileEvents().length }} {{ mobileEvents().length === 1 ? 'disponible' : 'disponibles' }}</span>
+      </div>
+
+      <div class="m-list">
+        @for (e of mobileEvents(); track e.id; let i = $index) {
+          @let m = e.mobile!;
+          <article class="m-card" [style.--d]="i * 70 + 'ms'">
+            <div class="m-card__top">
+              <div class="m-date" [attr.data-tone]="m.dateTone">
+                <span class="label-sm m-date__month">{{ e.month }}</span>
+                <span class="headline-sm m-date__day">{{ e.day }}</span>
+              </div>
+              <div class="m-card__main">
+                <span class="label-sm m-card__time">{{ e.time }}</span>
+                <h4 class="title-md m-card__title">{{ e.title }}</h4>
+              </div>
+            </div>
+
+            <div class="m-info">
+              @if (m.organizerShort) {
+                <div class="m-info__who">
+                  <img alt="" [src]="img.mobile.organizers[e.id]" />
+                  <span class="label-sm m-info__org">Organiza <strong>{{ m.organizerShort }}</strong></span>
+                </div>
+              } @else {
+                <div class="label-sm m-info__game">
+                  <span class="material-symbols-outlined">{{ m.leftIcon }}</span>
+                  <span>{{ m.leftText }}</span>
+                </div>
+              }
+
+              @if (isAttending(e)) {
+                <span class="label-sm m-info__done">
+                  <span class="material-symbols-outlined">done_all</span>
+                  <span>Apuntado</span>
+                </span>
+              } @else {
+                <span class="label-sm m-info__value" [attr.data-tone]="m.infoTone">{{ m.info }}</span>
+              }
+            </div>
+
+            <div class="m-actions">
+              <button
+                class="label-lg m-btn"
+                [class.m-btn--soft]="!isAttending(e)"
+                [class.m-btn--on]="isAttending(e)"
+                [attr.aria-pressed]="isAttending(e)"
+                type="button"
+                (click)="toggleAttend(e)"
+              >
+                <span class="material-symbols-outlined">{{ isAttending(e) ? 'check_circle' : 'add' }}</span>
+                <span>{{ isAttending(e) ? 'Apuntado' : 'Asistir' }}</span>
+              </button>
+              <a class="label-lg m-btn m-btn--primary" routerLink="/viajes">
+                <span class="material-symbols-outlined">{{ m.searchIcon }}</span>
+                <span>Buscar viaje</span>
+              </a>
+            </div>
+          </article>
+        } @empty {
+          <div class="m-empty">
+            <span class="material-symbols-outlined">event_busy</span>
+            <h3 class="title-md">No hay eventos que coincidan</h3>
+            <p class="body-sm">Prueba con otra categoría o término de búsqueda.</p>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Proponer un evento -->
+    <aside class="m-cta anim" style="--d: 240ms">
+      <div class="m-cta__main">
+        <div class="m-cta__icon"><span class="material-symbols-outlined">add_task</span></div>
+        <div>
+          <p class="m-cta__title">¿Tienes una idea de evento?</p>
+          <p class="m-cta__text">Organiza torneos o quedadas para tu máster</p>
+        </div>
+      </div>
+      <a class="label-sm m-cta__btn" routerLink="/publicar-evento">Crear</a>
+    </aside>
+  </div>
+} @else {
+  <!-- ======================================================================
+       ESCRITORIO
+       ====================================================================== -->
+  <div class="page">
+    <!-- Cabecera y buscador -->
+    <section class="head anim" style="--d: 0ms">
+      <div class="head__row">
+        <div class="head__titles">
+          <span class="label-md head__eyebrow">Comunidad Tajamar · Vida en el Campus</span>
+          <h1 class="headline-lg head__h1">Eventos</h1>
+        </div>
+        <div class="search">
+          <span class="material-symbols-outlined search__icon">search</span>
+          <input
+            id="event-search"
+            class="body-sm search__input"
+            type="text"
+            placeholder="Buscar eventos en Tajamar..."
+            aria-label="Buscar eventos"
+            [value]="query()"
+            (input)="setQuery($event)"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Evento destacado -->
+    <section class="anim" style="--d: 80ms">
+      <article class="card hero" tabindex="0" (click)="openModal(featured)" (keydown.enter)="openModal(featured)">
+        <div class="hero__media">
+          <img alt="" [src]="img.featured" />
+          <span class="label-md hero__badge">
+            <span class="material-symbols-outlined fill">star</span>
+            Destacado
+          </span>
+        </div>
+        <div class="hero__body">
+          <div class="hero__top">
+            <div class="hero__when">
+              <div class="hero__date">
+                <span class="headline-md hero__day">{{ featured.day }}</span>
+                <span class="label-sm hero__month">{{ featured.month }}</span>
+              </div>
+              <div class="hero__meta">
+                <span class="label-md hero__time">Viernes · 16:00 - 21:30</span>
+                <span class="body-sm hero__place">
+                  <span class="material-symbols-outlined">location_on</span>
+                  {{ featured.location }}
+                </span>
+              </div>
+            </div>
+            <h2 class="headline-md hero__title">{{ featured.title }}</h2>
+            <p class="body-md hero__text">{{ featured.description }}</p>
+          </div>
+
+          <div class="hero__foot">
+            <div class="hero__going">
+              <div class="hero__avatars">
+                @for (a of img.featuredAttendees; track a) {
+                  <img alt="" [src]="a" />
+                }
+              </div>
+              <span class="body-sm hero__count">+{{ count(featured) }} asistentes</span>
+            </div>
+            <div class="hero__actions">
+              <a class="label-lg btn-soft" routerLink="/viajes" (click)="$event.stopPropagation()">
+                <span class="material-symbols-outlined">directions_car</span>
+                <span>Buscar viaje</span>
+              </a>
+              <button
+                class="label-lg attend hero__attend"
+                [class.attend--on]="isAttending(featured)"
+                [attr.aria-pressed]="isAttending(featured)"
+                type="button"
+                (click)="toggleAttend(featured, $event)"
+              >
+                @if (isAttending(featured)) {
+                  <span class="material-symbols-outlined">check</span>
+                  <span>Apuntado</span>
+                } @else {
+                  <span>Asistiré</span>
+                }
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Rejilla -->
+    <section class="grid-section">
+      <div class="grid-section__head anim" style="--d: 140ms">
+        <h2 class="headline-sm grid-section__title">Próximos eventos</h2>
+        <span class="body-sm grid-section__count">{{ resultsLabel(events().length) }}</span>
+      </div>
+
+      @if (events().length) {
+        <div class="grid">
+          @for (e of events(); track e.id; let i = $index) {
+            <article
+              class="card ev"
+              [style.--d]="180 + i * 70 + 'ms'"
+              tabindex="0"
+              (click)="openModal(e)"
+              (keydown.enter)="openModal(e)"
+            >
+              <div>
+                <div class="ev__banner" [style.background]="e.banner">
+                  <div class="ev__tile">
+                    <span class="material-symbols-outlined">{{ e.icon }}</span>
+                  </div>
+                  <div class="ev__date">
+                    <span class="headline-sm ev__day">{{ e.day }}</span>
+                    <span class="label-sm ev__month">{{ e.month }}</span>
+                  </div>
+                </div>
+
+                <div class="ev__body">
+                  <h3 class="title-md ev__title">{{ e.title }}</h3>
+                  <div class="body-sm ev__meta">
+                    <span class="ev__meta-row">
+                      <span class="material-symbols-outlined">schedule</span>
+                      {{ e.time }}
+                    </span>
+                    <span class="ev__meta-row">
+                      <span class="material-symbols-outlined">location_on</span>
+                      <span class="ev__truncate">{{ e.location }}</span>
+                    </span>
+                  </div>
+
+                  <div class="ev__org">
+                    <div class="ev__org-who">
+                      <div class="label-sm ev__initials">{{ e.organizerInitials }}</div>
+                      <span class="body-sm ev__org-name">{{ e.organizer }}</span>
+                    </div>
+                    <div class="ev__org-count">
+                      <div class="ev__bubbles">
+                        <span class="ev__bubble"><span class="material-symbols-outlined">person</span></span>
+                        <span class="ev__bubble ev__bubble--amber"
+                          ><span class="material-symbols-outlined">person</span></span
+                        >
+                      </div>
+                      <span class="label-sm">+{{ count(e) }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ev__foot">
+                <a class="label-md ev__link" routerLink="/viajes" (click)="$event.stopPropagation()">
+                  <span class="material-symbols-outlined">directions_car</span>
+                  <span>Buscar viaje a este evento</span>
+                </a>
+                <button
+                  class="label-lg attend"
+                  [class.attend--on]="isAttending(e)"
+                  [attr.aria-pressed]="isAttending(e)"
+                  type="button"
+                  (click)="toggleAttend(e, $event)"
+                >
+                  @if (isAttending(e)) {
+                    <span class="material-symbols-outlined">check</span>
+                    <span>Apuntado</span>
+                  } @else {
+                    <span>Asistiré</span>
+                  }
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty">
+          <span class="material-symbols-outlined">event_busy</span>
+          <h3 class="title-md">No hay eventos que coincidan</h3>
+          <p class="body-sm">Prueba con otra categoría o término de búsqueda.</p>
+        </div>
+      }
+    </section>
+  </div>
+
+  <!-- Detalle del evento -->
+  @if (modalEvent(); as m) {
+    <div class="modal" (click)="closeModal()">
+      <div
+        class="modal__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="modal__cover" [style.background]="modalCover(m) ? '' : m.banner">
+          @if (modalCover(m)) {
+            <img alt="" [src]="img.featured" />
+          } @else {
+            <div class="ev__tile ev__tile--lg"><span class="material-symbols-outlined">{{ m.icon }}</span></div>
+          }
+          <button class="modal__close" type="button" aria-label="Cerrar modal" (click)="closeModal()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div class="modal__body">
+          <div class="modal__titles">
+            <h2 class="headline-md modal__title" id="modal-title">{{ m.title }}</h2>
+            <div class="body-sm modal__meta">
+              <span class="modal__meta-row">
+                <span class="material-symbols-outlined">calendar_today</span>
+                {{ m.day }} {{ m.month }} · {{ m.time }}
+              </span>
+              <span class="modal__meta-row">
+                <span class="material-symbols-outlined">location_on</span>
+                {{ m.location }}
+              </span>
+            </div>
+          </div>
+
+          <p class="body-md modal__text">{{ m.description }}</p>
+
+          <div class="modal__block">
+            <span class="label-lg">Ubicación en el mapa</span>
+            <div
+              class="modal__map"
+              [style.background-image]="'url(' + img.map + '), linear-gradient(135deg, #f2f3ff, #e2e7ff)'"
+            ></div>
+          </div>
+
+          <div class="modal__block">
+            <div class="modal__block-head">
+              <span class="label-lg">Asistentes confirmados</span>
+              <span class="body-sm modal__count">{{ count(m) }} personas</span>
+            </div>
+            <div class="modal__people">
+              @for (p of sampleAttendees; track p.name) {
+                <div class="modal__person">
+                  <div class="modal__person-initials">{{ p.initials }}</div>
+                  <span class="label-sm">{{ p.name }}</span>
+                </div>
+              }
+              <span class="label-sm modal__more">+{{ count(m) > 5 ? count(m) - 5 : 1 }} más</span>
+            </div>
+          </div>
+
+          <div class="modal__actions">
+            <a class="label-lg btn-soft" routerLink="/viajes">
+              <span class="material-symbols-outlined">directions_car</span>
+              <span>Buscar viaje</span>
+            </a>
+            <button
+              class="label-lg attend hero__attend"
+              [class.attend--on]="isAttending(m)"
+              [attr.aria-pressed]="isAttending(m)"
+              type="button"
+              (click)="toggleAttend(m)"
+            >
+              @if (isAttending(m)) {
+                <span class="material-symbols-outlined">check</span>
+                <span>Apuntado</span>
+              } @else {
+                <span>Asistiré</span>
+              }
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+}
