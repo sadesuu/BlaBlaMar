@@ -454,6 +454,9 @@
                                 <span class="req-badge">{{ n }}</span>
                               }
                             </button>
+                            <button class="label-md d-btn d-btn--danger d-btn--xs" type="button" [disabled]="isBusy('trip-' + t.id)" (click)="cancelTrip(t)">
+                              {{ confirming() === 'trip-' + t.id ? '¿Seguro? Confirmar' : 'Cancelar viaje' }}
+                            </button>
                           </div>
                         </div>
                       }

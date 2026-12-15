@@ -210,9 +210,14 @@
           </div>
 
           @if (t.relation === 'own') {
-            <button class="label-lg m-reserve m-reserve--disabled" type="button" disabled>
-              <span class="material-symbols-outlined">directions_car</span>
-              <span>Es tu viaje</span>
+            <button
+              class="label-lg m-reserve m-reserve--danger"
+              type="button"
+              [disabled]="busyId() === t.id"
+              (click)="cancelTrip(t, $event)"
+            >
+              <span class="material-symbols-outlined">close</span>
+              <span>{{ cancelLabel(t) }}</span>
             </button>
           } @else if (t.relation) {
             <button
@@ -408,7 +413,16 @@
                   <span class="trip__seats-text">{{ t.seatsFree }}/{{ t.seatsTotal }} plazas</span>
                 </div>
               </div>
-              @if (t.relation) {
+              @if (t.relation === 'own') {
+                <button
+                  class="label-lg reserve reserve--danger"
+                  type="button"
+                  [disabled]="busyId() === t.id"
+                  (click)="cancelTrip(t, $event)"
+                >
+                  {{ cancelLabel(t) }}
+                </button>
+              } @else if (t.relation) {
                 <button class="label-lg reserve reserve--full" type="button" disabled>{{ reserveLabel(t) }}</button>
               } @else if (isFull(t)) {
                 <button class="label-lg reserve reserve--full" type="button" disabled>Completo</button>
@@ -573,7 +587,14 @@
 
         <div class="modal__actions">
           @if (m.relation === 'own') {
-            <button class="label-lg reserve reserve--full modal__reserve" type="button" disabled>Es tu viaje</button>
+            <button
+              class="label-lg reserve reserve--danger modal__reserve"
+              type="button"
+              [disabled]="busyId() === m.id"
+              (click)="cancelTrip(m)"
+            >
+              {{ cancelLabel(m) }}
+            </button>
           } @else if (m.relation) {
             <button
               class="label-lg reserve modal__reserve modal__reserve--cancel"

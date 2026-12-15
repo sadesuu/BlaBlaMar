@@ -1405,3 +1405,14 @@ a.m-reserve.retry {
     animation: none;
   }
 }
+
+/* Cancelar mi propio viaje (conductor) */
+.reserve--danger,
+.reserve--danger:hover:not(:disabled) {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+.m-reserve--danger {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}

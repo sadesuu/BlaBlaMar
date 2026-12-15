@@ -46,6 +46,7 @@ export class Viajes {
   private readonly currentUser = inject(CurrentUser);
   private readonly route = inject(ActivatedRoute);
   private toastTimer?: ReturnType<typeof setTimeout>;
+  private confirmTimer?: ReturnType<typeof setTimeout>;
 
   protected readonly isMobile = inject(Viewport).isMobile;
   protected readonly today = dayLabel(new Date());
@@ -66,6 +67,8 @@ export class Viajes {
   private readonly mios = signal<MisViajes>({ comoConductor: [], comoPasajero: [] });
   /** Viaje al que se está pidiendo o cancelando plaza (desactiva sus botones). */
   protected readonly busyId = signal<number | null>(null);
+  /** Viaje propio cuya cancelación espera la segunda pulsación de confirmación. */
+  protected readonly confirmingId = signal<number | null>(null);
 
   /** Evento elegido desde «Buscar viaje» (`/viajes?evento=3`). */
   protected readonly eventId = toSignalParam(this.route);
@@ -142,7 +145,10 @@ export class Viajes {
   });
 
   constructor() {
-    this.destroyRef.onDestroy(() => clearTimeout(this.toastTimer));
+    this.destroyRef.onDestroy(() => {
+      clearTimeout(this.toastTimer);
+      clearTimeout(this.confirmTimer);
+    });
     this.load();
   }
 
@@ -307,6 +313,41 @@ export class Viajes {
           this.showToast(apiErrorMessage(err, 'No se pudo cancelar la reserva'), 'error', true);
         },
       });
+  }
+
+  /** El conductor cancela su viaje: primera pulsación pide confirmar, la segunda (en 4 s) lo cancela. */
+  protected cancelTrip(t: TripCard, event?: Event): void {
+    event?.stopPropagation();
+    if (t.relation !== 'own' || this.busyId() !== null) return;
+    if (this.confirmingId() !== t.id) {
+      this.confirmingId.set(t.id);
+      clearTimeout(this.confirmTimer);
+      this.confirmTimer = setTimeout(() => this.confirmingId.set(null), 4000);
+      return;
+    }
+    clearTimeout(this.confirmTimer);
+    this.confirmingId.set(null);
+    this.busyId.set(t.id);
+    this.viajesApi
+      .cancelar(t.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.busyId.set(null);
+          this.closeModal();
+          this.showToast('Viaje cancelado. Hemos avisado a tus pasajeros.', 'check_circle');
+          this.refresh();
+        },
+        error: (err) => {
+          this.busyId.set(null);
+          this.showToast(apiErrorMessage(err, 'No se pudo cancelar el viaje'), 'error', true);
+        },
+      });
+  }
+
+  protected cancelLabel(t: TripCard): string {
+    if (this.busyId() === t.id) return 'Cancelando…';
+    return this.confirmingId() === t.id ? '¿Seguro? Confirmar' : 'Cancelar viaje';
   }
 
   private showToast(text: string, icon: string, error = false): void {
