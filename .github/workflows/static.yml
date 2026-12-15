@@ -31,6 +31,10 @@ jobs:
 
       - run: npm run build -- --base-href /BlaBlaMar/
 
+      # GitHub Pages es un servidor estático: no conoce rutas como /login y responde 404.html.
+      # Con una copia de index.html como 404.html, Angular arranca y resuelve la ruta.
+      - run: cp dist/blablacar/browser/index.html dist/blablacar/browser/404.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/blablacar/browser
