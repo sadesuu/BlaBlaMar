@@ -790,3 +790,10 @@ a {
   background: var(--primary-fixed);
   color: var(--on-primary-fixed);
 }
+
+/* Campana de notificaciones junto al acceso al perfil (cabeceras móviles) */
+.hdr-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}

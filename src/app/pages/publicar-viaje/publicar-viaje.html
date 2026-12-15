@@ -15,13 +15,27 @@
       </div>
     </div>
 
-    <form class="m-form" (submit)="submit($event)">
+    <form class="m-form" novalidate (submit)="submit($event)">
       <!-- 1. Ruta -->
       <section class="m-card anim" style="--d: 60ms">
         <h2 class="headline-sm m-card__title">
           <span class="material-symbols-outlined">explore</span>
           <span>Ruta del viaje</span>
         </h2>
+
+        <div class="m-field m-field--box m-event">
+          <label class="label-sm m-field__label" for="m-event">Evento</label>
+          <div class="m-field__inline">
+            <span class="material-symbols-outlined">event</span>
+            <select class="body-md m-field__input m-select" id="m-event" (change)="selectEvent($event)">
+              <option value="" [selected]="eventId() === null">Elige el evento al que vas…</option>
+              @for (e of eventos(); track e.idEvento) {
+                <option [value]="e.idEvento" [selected]="e.idEvento === eventId()">{{ eventLabel(e) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <ng-container *ngTemplateOutlet="eventNotice" />
 
         <div class="m-route">
           <div class="m-route__spine" aria-hidden="true">
@@ -53,14 +67,17 @@
             <div class="m-field__body">
               <div class="m-field__row">
                 <label class="label-sm m-field__label" for="m-dest">Destino</label>
-                <span class="label-sm m-field__hint">Campus Tajamar</span>
+                @if (event(); as ev) {
+                  <span class="label-sm m-field__hint">{{ ev.lugar }}</span>
+                }
               </div>
               <input
                 class="body-md m-field__input"
                 id="m-dest"
                 type="text"
+                placeholder="¿A dónde vas?"
                 [value]="destination()"
-                (input)="destination.set(value($event))"
+                (input)="setDestination(value($event))"
               />
             </div>
           </div>
@@ -85,9 +102,10 @@
               <input
                 class="title-md m-field__input"
                 id="m-date"
-                type="text"
-                [value]="mobileDate()"
-                (input)="mobileDate.set(value($event))"
+                type="date"
+                [min]="today"
+                [value]="date()"
+                (input)="date.set(value($event))"
               />
             </div>
           </div>
@@ -98,9 +116,9 @@
               <input
                 class="title-md m-field__input"
                 id="m-time"
-                type="text"
-                [value]="mobileTime()"
-                (input)="mobileTime.set(value($event))"
+                type="time"
+                [value]="departure()"
+                (input)="departure.set(value($event))"
               />
             </div>
           </div>
@@ -163,16 +181,16 @@
         </h2>
 
         <div class="m-chips">
-          @for (p of mobilePrefs; track p.id) {
+          @for (p of features(); track p.idCaracteristica) {
             <button
               class="label-md m-chip"
               type="button"
-              [class.m-chip--on]="isPrefActive(p.id)"
-              [attr.aria-pressed]="isPrefActive(p.id)"
-              (click)="togglePref(p.id)"
+              [class.m-chip--on]="isPrefActive(p.idCaracteristica)"
+              [attr.aria-pressed]="isPrefActive(p.idCaracteristica)"
+              (click)="togglePref(p.idCaracteristica)"
             >
               <span class="material-symbols-outlined">{{ p.icon }}</span>
-              {{ p.label }}
+              {{ p.nombre }}
             </button>
           }
         </div>
@@ -183,6 +201,7 @@
             class="body-sm m-notes__input"
             id="m-notes"
             rows="2"
+            [attr.maxlength]="maxNotes"
             placeholder="Ej. Esperaré en la parada de taxis justo al lado de la boca de metro..."
             [value]="notes()"
             (input)="notes.set(value($event))"
@@ -196,6 +215,12 @@
       </section>
 
       <!-- Acciones -->
+      @if (error(); as err) {
+        <p class="label-md pv-error" role="alert">
+          <span class="material-symbols-outlined">error</span>
+          <span>{{ err }}</span>
+        </p>
+      }
       <div class="m-actions anim" style="--d: 300ms">
         <button
           class="label-lg m-submit"
@@ -203,6 +228,7 @@
           [class.m-submit--done]="submitState() === 'done'"
           [class.m-submit--busy]="submitState() === 'loading'"
           [attr.aria-busy]="submitState() === 'loading'"
+          [disabled]="submitState() !== 'idle' || loadState() !== 'ready'"
         >
           @switch (submitState()) {
             @case ('loading') {
@@ -250,7 +276,7 @@
 
       <div class="d-grid">
         <!-- Columna del formulario -->
-        <form class="d-form" (submit)="submit($event)">
+        <form class="d-form" novalidate (submit)="submit($event)">
           <!-- 1. Ruta -->
           <section class="d-card d-card--primary anim" style="--d: 100ms">
             <header class="d-card__head">
@@ -262,6 +288,20 @@
             </header>
 
             <div class="d-route">
+              <div>
+                <label class="label-lg d-label" for="input-event">Evento al que vas</label>
+                <div class="d-input">
+                  <span class="material-symbols-outlined d-input__icon">event</span>
+                  <select class="body-md d-input__field d-select" id="input-event" (change)="selectEvent($event)">
+                    <option value="" [selected]="eventId() === null">Elige un evento activo…</option>
+                    @for (e of eventos(); track e.idEvento) {
+                      <option [value]="e.idEvento" [selected]="e.idEvento === eventId()">{{ eventLabel(e) }}</option>
+                    }
+                  </select>
+                </div>
+                <ng-container *ngTemplateOutlet="eventNotice" />
+              </div>
+
               <div>
                 <label class="label-lg d-label" for="input-origin">Punto de salida (Origen)</label>
                 <div class="d-input">
@@ -287,7 +327,9 @@
               <div>
                 <div class="d-label-row">
                   <label class="label-lg" for="input-destination">Punto de destino</label>
-                  <span class="label-sm d-label-row__hint">Campus Tajamar predeterminado</span>
+                  @if (event(); as ev) {
+                    <span class="label-sm d-label-row__hint">Lugar del evento: {{ ev.lugar }}</span>
+                  }
                 </div>
                 <div class="d-input">
                   <span class="material-symbols-outlined d-input__icon d-input__icon--error">location_on</span>
@@ -297,25 +339,25 @@
                     type="text"
                     placeholder="Indica la dirección o punto de llegada"
                     [value]="destination()"
-                    (input)="destination.set(value($event))"
+                    (input)="setDestination(value($event))"
                   />
                 </div>
               </div>
 
               @if (stopOpen()) {
                 <div class="d-stop">
-                  <label class="label-lg d-label" for="input-stop">Parada intermedia</label>
+                  <label class="label-lg d-label" for="input-stop">Punto de recogida (opcional)</label>
                   <div class="d-input">
                     <span class="material-symbols-outlined d-input__icon d-input__icon--secondary">add_location_alt</span>
                     <input
                       class="body-md d-input__field d-input__field--remove"
                       id="input-stop"
                       type="text"
-                      placeholder="Ej. Estación de Atocha Renfe (opcional)"
+                      placeholder="Ej. Estación de Atocha Renfe, si recoges en otro sitio"
                       [value]="stop()"
                       (input)="stop.set(value($event))"
                     />
-                    <button class="d-input__remove" type="button" aria-label="Quitar parada intermedia" (click)="removeStop()">
+                    <button class="d-input__remove" type="button" aria-label="Quitar punto de recogida" (click)="removeStop()">
                       <span class="material-symbols-outlined">close</span>
                     </button>
                   </div>
@@ -324,7 +366,7 @@
                 <div class="d-add-stop">
                   <button class="label-md d-link-btn" type="button" (click)="openStop()">
                     <span class="material-symbols-outlined">add_circle</span>
-                    <span>+ Añadir parada intermedia</span>
+                    <span>+ Añadir punto de recogida distinto</span>
                   </button>
                 </div>
               }
@@ -349,6 +391,7 @@
                   class="body-md d-input__field"
                   id="input-trip-date"
                   type="date"
+                  [min]="today"
                   [value]="date()"
                   (input)="date.set(value($event))"
                 />
@@ -382,7 +425,9 @@
                     (input)="arrival.set(value($event))"
                   />
                 </div>
-                <span class="body-sm d-help">Aproximadamente 25 min de trayecto</span>
+                <span class="body-sm d-help">{{
+                  tripMinutes() ? 'Aproximadamente ' + tripMinutes() + ' min de trayecto' : 'Opcional'
+                }}</span>
               </div>
             </div>
           </section>
@@ -470,19 +515,19 @@
 
             <div class="d-block d-block--lg">
               <p class="label-lg d-label d-label--lg" id="prefs-label">
-                Preferencia de viaje a bordo (pulsa para activar/desactivar)
+                Características del viaje (pulsa para activar/desactivar)
               </p>
               <div class="d-chips" role="group" aria-labelledby="prefs-label">
-                @for (p of desktopPrefs; track p.id) {
+                @for (p of features(); track p.idCaracteristica) {
                   <button
                     class="label-lg d-chip"
                     type="button"
-                    [class.d-chip--on]="isPrefActive(p.id)"
-                    [attr.aria-pressed]="isPrefActive(p.id)"
-                    (click)="togglePref(p.id)"
+                    [class.d-chip--on]="isPrefActive(p.idCaracteristica)"
+                    [attr.aria-pressed]="isPrefActive(p.idCaracteristica)"
+                    (click)="togglePref(p.idCaracteristica)"
                   >
                     <span class="material-symbols-outlined">{{ p.icon }}</span>
-                    <span>{{ p.label }}</span>
+                    <span>{{ p.nombre }}</span>
                   </button>
                 }
               </div>
@@ -494,23 +539,35 @@
                 class="body-md d-textarea"
                 id="trip-notes"
                 rows="3"
-                maxlength="300"
+                [attr.maxlength]="maxNotes"
                 placeholder="Ej. Espero en la boca de metro de Pacífico (salida Doctor Esquerdo). Si hay tráfico aviso por el chat interno."
                 [value]="notes()"
                 (input)="notes.set(value($event))"
               ></textarea>
               <div class="body-sm d-notes-foot">
                 <span>Sé lo más específico posible para evitar confusiones.</span>
-                <span>{{ notesLength() }} / 300</span>
+                <span>{{ notesLength() }} / {{ maxNotes }}</span>
               </div>
             </div>
           </section>
 
+          @if (error(); as err) {
+            <p class="label-md pv-error" role="alert">
+              <span class="material-symbols-outlined">error</span>
+              <span>{{ err }}</span>
+            </p>
+          }
           <div class="d-actions anim" style="--d: 340ms">
             <button class="label-lg d-cancel" type="button" (click)="cancel()">Cancelar</button>
-            <button class="headline-sm d-submit" type="submit">
-              <span class="material-symbols-outlined">rocket_launch</span>
-              <span>Publicar viaje ahora</span>
+            <button
+              class="headline-sm d-submit"
+              type="submit"
+              [disabled]="submitState() !== 'idle' || loadState() !== 'ready'"
+            >
+              <span class="material-symbols-outlined" [class.pv-spin]="submitState() === 'loading'">{{
+                submitState() === 'loading' ? 'progress_activity' : 'rocket_launch'
+              }}</span>
+              <span>{{ submitState() === 'loading' ? 'Publicando…' : 'Publicar viaje ahora' }}</span>
             </button>
           </div>
         </form>
@@ -559,10 +616,14 @@
 
               <div class="d-preview__driver">
                 <div class="d-preview__who">
-                  <img [src]="driverImg" alt="Foto de perfil del conductor" width="36" height="36" />
+                  @if (userImage(); as img) {
+                    <img [src]="img" alt="Tu foto de perfil" width="36" height="36" />
+                  } @else {
+                    <span class="d-preview__initials label-lg" aria-hidden="true">{{ userInitials() }}</span>
+                  }
                   <div>
-                    <span class="label-lg d-preview__name">Marcos V.</span>
-                    <span class="label-sm d-preview__role">Máster Cloud DevOps</span>
+                    <span class="label-lg d-preview__name">{{ driverName() }}</span>
+                    <span class="label-sm d-preview__role">{{ eventName() || 'Elige un evento' }}</span>
                   </div>
                 </div>
                 <span class="label-sm d-preview__seats">
@@ -593,7 +654,7 @@
         <div>
           <h3 class="headline-md d-dialog__title" id="publish-success-title">¡Viaje publicado con éxito!</h3>
           <p class="body-md d-dialog__text">
-            Tus compañeros de Tajamar ya pueden solicitar plaza en tu ruta desde Vallecas y alrededores.
+            Tus compañeros de Tajamar ya pueden solicitar plaza en tu ruta desde {{ origin() }}.
           </p>
         </div>
         <button class="label-lg d-dialog__btn" type="button" (click)="viewPublished()">Ver mi viaje publicado</button>
@@ -601,3 +662,36 @@
     </div>
   }
 }
+
+<!-- Avisos bajo el selector de evento -->
+<ng-template #eventNotice>
+  @switch (loadState()) {
+    @case ('loading') {
+      <p class="body-sm pv-notice"><span class="material-symbols-outlined pv-spin">progress_activity</span> Cargando eventos…</p>
+    }
+    @case ('error') {
+      <p class="body-sm pv-notice pv-notice--error">
+        <span class="material-symbols-outlined">cloud_off</span>
+        <span>No se pudieron cargar los eventos.</span>
+        <button class="label-md pv-notice__btn" type="button" (click)="load()">Reintentar</button>
+      </p>
+    }
+    @default {
+      @if (!eventos().length) {
+        <p class="body-sm pv-notice">
+          <span class="material-symbols-outlined">event_busy</span>
+          <span>No hay eventos activos. Un viaje siempre va asociado a un evento.</span>
+          <a class="label-md pv-notice__btn" routerLink="/publicar-evento">Crear evento</a>
+        </p>
+      } @else if (needsJoin()) {
+        <p class="body-sm pv-notice">
+          <span class="material-symbols-outlined">info</span>
+          <span>Para publicar un viaje a este evento tienes que estar apuntado.</span>
+          <button class="label-md pv-notice__btn" type="button" [disabled]="joining()" (click)="join()">
+            {{ joining() ? 'Apuntando…' : 'Apuntarme' }}
+          </button>
+        </p>
+      }
+    }
+  }
+</ng-template>

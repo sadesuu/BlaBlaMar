@@ -1487,3 +1487,119 @@ textarea {
 .m-cancel:hover {
   color: var(--on-surface);
 }
+
+/* ==================================================================
+   DATOS REALES: evento, avisos, errores y carga
+   ================================================================== */
+.d-select,
+.m-select {
+  appearance: auto;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.m-select {
+  min-height: 24px;
+}
+.m-event {
+  margin-bottom: var(--space-sm);
+}
+
+/* Aviso bajo el selector de evento */
+.pv-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  background: var(--secondary-fixed);
+  color: var(--on-secondary-fixed);
+  animation: pv-in 260ms var(--ease-out) both;
+}
+.pv-notice .material-symbols-outlined {
+  font-size: 20px;
+}
+.pv-notice--error {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+.pv-notice__btn {
+  margin-left: auto;
+  min-height: 36px;
+  padding: 0 var(--space-md);
+  border: 0;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+.pv-notice__btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.pv-notice__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Error de validación o de la API */
+.pv-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  background: var(--error-container);
+  color: var(--on-error-container);
+  animation: pv-in 260ms var(--ease-out) both;
+}
+.pv-error .material-symbols-outlined {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.d-preview__initials {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+}
+
+.pv-spin {
+  animation: pv-rotate 1s linear infinite;
+}
+.d-submit:disabled,
+.m-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+@keyframes pv-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pv-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-spin {
+    animation: none;
+  }
+}

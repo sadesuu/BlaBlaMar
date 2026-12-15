@@ -9,23 +9,25 @@
     </section>
 
     <!-- Resumen: mi próximo viaje -->
-    <section class="anim" style="--d: 60ms">
-      <div class="m-next">
-        <div class="m-next__main">
-          <div class="m-next__icon"><span class="material-symbols-outlined">event_available</span></div>
-          <div class="m-next__text">
-            <div class="m-next__row">
-              <span class="label-sm m-next__badge">Confirmado</span>
-              <span class="label-sm m-next__when">Mañana 08:15</span>
+    @if (next(); as n) {
+      <section class="anim" style="--d: 60ms">
+        <div class="m-next">
+          <div class="m-next__main">
+            <div class="m-next__icon"><span class="material-symbols-outlined">event_available</span></div>
+            <div class="m-next__text">
+              <div class="m-next__row">
+                <span class="label-sm m-next__badge">{{ n.badge }}</span>
+                <span class="label-sm m-next__when">{{ n.when }}</span>
+              </div>
+              <p class="label-lg m-next__route">{{ n.route }}</p>
             </div>
-            <p class="label-lg m-next__route">Moncloa → Tajamar</p>
           </div>
+          <a class="m-next__btn" routerLink="/perfil" aria-label="Ver mis viajes">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </a>
         </div>
-        <button class="m-next__btn" type="button" aria-label="Ver detalles de mi viaje">
-          <span class="material-symbols-outlined">chevron_right</span>
-        </button>
-      </div>
-    </section>
+      </section>
+    }
 
     <!-- Buscador compacto -->
     <section class="m-search anim" style="--d: 120ms">
@@ -39,6 +41,7 @@
               class="body-sm m-field__input"
               type="text"
               placeholder="¿Dónde subes?"
+              autocomplete="off"
               [value]="origin()"
               (input)="setOrigin($event)"
             />
@@ -59,6 +62,8 @@
               id="input-destino"
               class="body-sm m-field__input m-field__input--strong"
               type="text"
+              placeholder="¿A dónde vas?"
+              autocomplete="off"
               [value]="destination()"
               (input)="setDestination($event)"
             />
@@ -69,10 +74,10 @@
       <div class="m-search__actions">
         <div class="m-date">
           <span class="material-symbols-outlined m-date__icon">calendar_today</span>
-          <span class="label-md">Hoy, 24 Octubre</span>
+          <span class="label-md">{{ today }}</span>
           <span class="material-symbols-outlined m-date__chev">expand_more</span>
         </div>
-        <button class="label-lg m-search__btn" type="button">
+        <button class="label-lg m-search__btn" type="button" (click)="$any($event.target).blur()">
           <span class="material-symbols-outlined">search</span>
           <span>Buscar viajes</span>
         </button>
@@ -94,13 +99,53 @@
       }
     </section>
 
+    @if (eventName(); as ev) {
+      <div class="m-eventchip anim" style="--d: 200ms">
+        <span class="material-symbols-outlined">event</span>
+        <span class="label-md m-eventchip__name">{{ ev }}</span>
+        <button class="m-eventchip__x" type="button" aria-label="Quitar filtro de evento" (click)="clearEvent()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+    }
+
     <!-- Listado -->
     <section class="m-list" aria-label="Viajes disponibles">
+      @switch (state()) {
+        @case ('loading') {
+          <div class="m-empty">
+            <span class="material-symbols-outlined spin">progress_activity</span>
+            <h3 class="title-md">Cargando viajes…</h3>
+          </div>
+        }
+        @case ('error') {
+          <div class="m-empty">
+            <span class="material-symbols-outlined">cloud_off</span>
+            <h3 class="title-md">No se pudieron cargar los viajes</h3>
+            <p class="body-sm">Comprueba tu conexión e inténtalo de nuevo.</p>
+            <button class="label-lg m-reserve retry" type="button" (click)="load()">Reintentar</button>
+          </div>
+        }
+        @default {
+          @if (!trips().length) {
+            <div class="m-empty">
+              <span class="material-symbols-outlined">directions_car</span>
+              <h3 class="title-md">No hay viajes que coincidan</h3>
+              <p class="body-sm">Prueba con otro filtro o publica tú un viaje.</p>
+              <a class="label-lg m-reserve retry" routerLink="/publicar-viaje">Publicar un viaje</a>
+            </div>
+          }
       @for (t of trips(); track t.id; let i = $index) {
         <article class="m-card" [class.m-card--full]="isFull(t)" [style.--d]="i * 70 + 'ms'">
           <div class="m-card__head">
             <div class="m-card__who">
-              <div class="m-card__avatar"><img alt="" [src]="avatar(t)" /></div>
+              <div class="m-card__avatar" [class.m-card__avatar--initials]="!t.image">
+                @if (t.image) {
+                  <img alt="" [src]="t.image" />
+                } @else {
+                  <span class="label-md">{{ t.initials }}</span>
+                }
+              </div>
               <div class="m-card__name">
                 <div class="m-card__name-row">
                   <span class="label-lg m-card__driver">{{ t.driver }}</span>
@@ -111,7 +156,7 @@
                     >verified</span
                   >
                 </div>
-                <p class="label-sm m-card__course">{{ t.course }}</p>
+                <p class="label-sm m-card__course">{{ t.event }}</p>
               </div>
             </div>
             @if (isFull(t)) {
@@ -121,21 +166,18 @@
 
           <div class="m-route">
             <div class="m-route__track">
-              <span
-                class="m-route__dot"
-                [class.m-route__dot--amber]="!isFull(t) && t.direction === 'Vuelta'"
-              ></span>
+              <span class="m-route__dot"></span>
               <span class="m-route__line"></span>
               <span class="m-route__dot m-route__dot--end" [class.m-route__dot--muted]="isFull(t)"></span>
             </div>
             <div class="m-route__stops">
               <div class="m-route__stop">
-                <span class="body-sm m-route__place" [class.m-route__place--bold]="t.from === 'Campus Tajamar'">{{ t.from }}</span>
+                <span class="body-sm m-route__place">{{ t.from }}</span>
                 <span class="label-sm m-route__time">{{ t.fromTime }}</span>
               </div>
               <div class="m-route__stop">
-                <span class="body-sm m-route__place" [class.m-route__place--bold]="t.to === 'Campus Tajamar'">{{ t.to }}</span>
-                <span class="label-sm m-route__time m-route__time--end" [class.m-route__time--muted]="isFull(t)">{{ t.toTime }}</span>
+                <span class="body-sm m-route__place m-route__place--bold">{{ t.to }}</span>
+                <span class="label-sm m-route__time m-route__time--end" [class.m-route__time--muted]="isFull(t)">{{ t.toTime ?? '' }}</span>
               </div>
             </div>
           </div>
@@ -143,7 +185,7 @@
           <div class="m-card__meta">
             <div class="m-seats">
               <div class="m-seats__icons" [class.m-seats__icons--full]="isFull(t)">
-                @for (taken of seats(t); track $index) {
+                @for (taken of t.seats; track $index) {
                   <span
                     class="material-symbols-outlined m-seat"
                     [class.fill]="taken"
@@ -160,25 +202,42 @@
                 >{{ mobileSeatText(t) }}</span
               >
             </div>
-            @if (t.price === 0) {
+            @if (!t.price) {
               <span class="label-lg m-free">Gratis (Sin coste)</span>
             } @else {
               <span class="headline-sm m-price" [class.m-price--muted]="isFull(t)">{{ price(t) }}</span>
             }
           </div>
 
-          @if (isFull(t)) {
+          @if (t.relation === 'own') {
+            <button class="label-lg m-reserve m-reserve--disabled" type="button" disabled>
+              <span class="material-symbols-outlined">directions_car</span>
+              <span>Es tu viaje</span>
+            </button>
+          } @else if (t.relation) {
+            <button
+              class="label-lg m-reserve m-reserve--mine"
+              type="button"
+              [disabled]="busyId() === t.id"
+              (click)="cancelReservation(t)"
+            >
+              <span class="material-symbols-outlined">{{ t.relation === 'accepted' ? 'check_circle' : 'hourglass_top' }}</span>
+              <span>{{ reserveLabel(t) }} · Cancelar</span>
+            </button>
+          } @else if (isFull(t)) {
             <button class="label-lg m-reserve m-reserve--disabled" type="button" disabled>
               <span class="material-symbols-outlined">event_busy</span>
               <span>Sin plazas disponibles</span>
             </button>
           } @else {
-            <button class="label-lg m-reserve" type="button" (click)="reserve($event)">
-              <span>Reservar plaza</span>
+            <button class="label-lg m-reserve" type="button" [disabled]="busyId() === t.id" (click)="reserve(t, $event)">
+              <span>{{ busyId() === t.id ? 'Reservando…' : 'Reservar plaza' }}</span>
               <span class="material-symbols-outlined">chevron_right</span>
             </button>
           }
         </article>
+      }
+        }
       }
     </section>
   </div>
@@ -207,6 +266,15 @@
             {{ f.label }}
           </button>
         }
+        @if (eventName(); as ev) {
+          <span class="label-lg d-eventchip">
+            <span class="material-symbols-outlined">event</span>
+            <span class="d-eventchip__name">{{ ev }}</span>
+            <button class="d-eventchip__x" type="button" aria-label="Quitar filtro de evento" (click)="clearEvent()">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </span>
+        }
       </div>
     </div>
   </section>
@@ -224,6 +292,30 @@
           <span class="body-sm trips__hint">Haz clic en un viaje para ver detalles</span>
         </div>
 
+        @switch (state()) {
+          @case ('loading') {
+            <div class="empty">
+              <span class="material-symbols-outlined spin">progress_activity</span>
+              <h3 class="title-md">Cargando viajes…</h3>
+            </div>
+          }
+          @case ('error') {
+            <div class="empty">
+              <span class="material-symbols-outlined">cloud_off</span>
+              <h3 class="title-md">No se pudieron cargar los viajes</h3>
+              <p class="body-sm">Comprueba tu conexión e inténtalo de nuevo.</p>
+              <button class="label-lg reserve retry" type="button" (click)="load()">Reintentar</button>
+            </div>
+          }
+          @default {
+            @if (!trips().length) {
+              <div class="empty">
+                <span class="material-symbols-outlined">directions_car</span>
+                <h3 class="title-md">No hay viajes que coincidan</h3>
+                <p class="body-sm">Prueba con otro filtro o publica tú un viaje.</p>
+                <a class="label-lg reserve retry" routerLink="/publicar-viaje">Publicar un viaje</a>
+              </div>
+            }
         @for (t of trips(); track t.id; let i = $index) {
           <article
             class="trip"
@@ -235,28 +327,35 @@
           >
             <div class="trip__top">
               <div class="trip__who">
-                <img class="trip__avatar" alt="" [src]="avatar(t)" />
+                @if (t.image) {
+                  <img class="trip__avatar" alt="" [src]="t.image" />
+                } @else {
+                  <span class="trip__avatar trip__avatar--initials title-md" aria-hidden="true">{{ t.initials }}</span>
+                }
                 <div class="trip__id">
                   <div class="trip__name-row">
                     <h3 class="title-md trip__name">{{ t.driver }}</h3>
-                    <span class="label-md pill pill--primary">{{ t.direction }}</span>
+                    @if (t.relation === 'own') {
+                      <span class="label-md pill pill--primary">Tu viaje</span>
+                    } @else if (t.relation === 'accepted') {
+                      <span class="label-md pill pill--green">Tienes plaza</span>
+                    } @else if (t.relation === 'pending') {
+                      <span class="label-md pill pill--primary">En espera</span>
+                    }
                     @switch (t.badge) {
                       @case ('Últimas plazas') {
                         <span class="label-md pill pill--amber">Últimas plazas</span>
-                      }
-                      @case ('Nuevo') {
-                        <span class="label-md pill pill--green">Nuevo</span>
                       }
                       @case ('Completo') {
                         <span class="label-md pill pill--red">Completo</span>
                       }
                     }
                   </div>
-                  <p class="body-sm trip__course">{{ t.course }}</p>
+                  <p class="body-sm trip__course">{{ t.event }}</p>
                 </div>
               </div>
               <div class="trip__price">
-                @if (t.price === 0) {
+                @if (!t.price) {
                   <span class="headline-sm trip__price-free">Gratis</span>
                   <p class="label-sm">Sin coste</p>
                 } @else {
@@ -281,7 +380,7 @@
                 <span class="route__dot route__dot--finish"></span>
               </div>
               <div class="route__end route__end--right">
-                <span class="title-md">{{ t.toTime }}</span>
+                <span class="title-md">{{ t.toTime ?? '—' }}</span>
                 <span class="body-sm">{{ t.to }}</span>
               </div>
             </div>
@@ -297,7 +396,7 @@
                   [class.trip__seats--full]="isFull(t)"
                   [title]="t.seatsFree + ' de ' + t.seatsTotal + ' plazas disponibles'"
                 >
-                  @for (taken of seats(t); track $index) {
+                  @for (taken of t.seats; track $index) {
                     <span
                       class="material-symbols-outlined seat"
                       [class.fill]="taken"
@@ -309,13 +408,19 @@
                   <span class="trip__seats-text">{{ t.seatsFree }}/{{ t.seatsTotal }} plazas</span>
                 </div>
               </div>
-              @if (isFull(t)) {
+              @if (t.relation) {
+                <button class="label-lg reserve reserve--full" type="button" disabled>{{ reserveLabel(t) }}</button>
+              } @else if (isFull(t)) {
                 <button class="label-lg reserve reserve--full" type="button" disabled>Completo</button>
               } @else {
-                <button class="label-lg reserve" type="button" (click)="reserve($event)">Reservar plaza</button>
+                <button class="label-lg reserve" type="button" [disabled]="busyId() === t.id" (click)="reserve(t, $event)">
+                  {{ busyId() === t.id ? 'Reservando…' : 'Reservar plaza' }}
+                </button>
               }
             </div>
           </article>
+        }
+          }
         }
       </div>
 
@@ -324,7 +429,7 @@
         <div class="panel">
           <div class="panel__head">
             <h2 class="headline-sm">Mis viajes</h2>
-            <span class="label-md panel__count">2 activos</span>
+            <span class="label-md panel__count">{{ activeCount() }} {{ activeCount() === 1 ? 'activo' : 'activos' }}</span>
           </div>
 
           <div class="tabs" role="tablist">
@@ -350,21 +455,26 @@
             </button>
           </div>
 
-          @let mine = myTrips[tab()];
           <div class="mine" role="tabpanel">
-            <div class="mine__card" [class.mine__card--alt]="tab() === 'conductor'">
-              <div class="mine__row">
-                <span
-                  class="label-sm pill pill--sm"
-                  [class.pill--green]="mine.badgeTone === 'success'"
-                  [class.pill--primary]="mine.badgeTone === 'primary'"
-                  >{{ mine.badge }}</span
-                >
-                <span class="label-sm mine__when">{{ mine.when }}</span>
+            @for (mine of myTrips(); track mine.id) {
+              <div class="mine__card" [class.mine__card--alt]="tab() === 'conductor'">
+                <div class="mine__row">
+                  <span
+                    class="label-sm pill pill--sm"
+                    [class.pill--green]="mine.tone === 'success'"
+                    [class.pill--primary]="mine.tone === 'primary'"
+                    >{{ mine.badge }}</span
+                  >
+                  <span class="label-sm mine__when">{{ mine.when }}</span>
+                </div>
+                <p class="title-md mine__route">{{ mine.route }}</p>
+                <p class="body-sm mine__detail">{{ mine.detail }}</p>
               </div>
-              <p class="title-md mine__route">{{ mine.route }}</p>
-              <p class="body-sm mine__detail">{{ mine.detail }}</p>
-            </div>
+            } @empty {
+              <p class="body-sm mine__empty">
+                {{ tab() === 'pasajero' ? 'No tienes viajes reservados.' : 'No has publicado ningún viaje próximo.' }}
+              </p>
+            }
           </div>
 
           <a class="label-lg panel__cta" routerLink="/publicar-viaje">
@@ -391,52 +501,99 @@
         </button>
 
         <div class="modal__head">
-          <img class="modal__avatar" alt="" [src]="avatar(m)" />
+          @if (m.image) {
+            <img class="modal__avatar" alt="" [src]="m.image" />
+          } @else {
+            <span class="modal__avatar modal__avatar--initials headline-sm" aria-hidden="true">{{ m.initials }}</span>
+          }
           <div>
             <div class="modal__name-row">
-              <h3 class="headline-sm" id="modal-title">{{ m.driver }}</h3>
-              <span class="label-md pill pill--primary">{{ m.direction }}</span>
+              <h3 class="headline-sm" id="modal-title">{{ m.driverFull }}</h3>
             </div>
-            <p class="body-sm modal__course">{{ m.course }}</p>
+            <p class="body-sm modal__course">{{ m.event }}</p>
           </div>
         </div>
-
-        <div class="modal__map" [style.background-image]="'url(' + img.routeMap + '), linear-gradient(135deg, #eaedff, #e2e7ff)'"></div>
 
         <div class="modal__grid">
           <div class="modal__box">
             <span class="label-sm modal__box-label">Punto de encuentro</span>
             <p class="title-md modal__box-value">{{ m.meeting }}</p>
           </div>
-        </div>
-
-        <div>
-          <h4 class="label-lg modal__h4">Normas del conductor</h4>
-          <div class="modal__chips">
-            @for (r of m.rules; track r.label) {
-              <span class="body-sm modal__chip">
-                <span class="material-symbols-outlined">{{ r.icon }}</span> {{ r.label }}
-              </span>
-            }
+          <div class="modal__box">
+            <span class="label-sm modal__box-label">Salida</span>
+            <p class="title-md modal__box-value">{{ m.dateLabel }} · {{ m.fromTime }}</p>
+          </div>
+          <div class="modal__box">
+            <span class="label-sm modal__box-label">Destino</span>
+            <p class="title-md modal__box-value">{{ m.to }}</p>
+          </div>
+          <div class="modal__box">
+            <span class="label-sm modal__box-label">Aportación</span>
+            <p class="title-md modal__box-value">{{ m.price ? price(m) + ' por plaza' : 'Gratis' }}</p>
           </div>
         </div>
+
+        @if (m.note) {
+          <div>
+            <h4 class="label-lg modal__h4">Notas del conductor</h4>
+            <p class="body-sm modal__note">{{ m.note }}</p>
+          </div>
+        }
+
+        @if (m.features.length) {
+          <div>
+            <h4 class="label-lg modal__h4">Características del viaje</h4>
+            <div class="modal__chips">
+              @for (r of m.features; track r.label) {
+                <span class="body-sm modal__chip">
+                  <span class="material-symbols-outlined">{{ r.icon }}</span> {{ r.label }}
+                </span>
+              }
+            </div>
+          </div>
+        }
 
         <div>
           <h4 class="label-lg modal__h4">Pasajeros confirmados</h4>
           <div class="modal__chips">
-            @for (p of m.passengers; track p) {
-              <span class="body-sm modal__person">
-                <span class="material-symbols-outlined">person</span>
-                <span>{{ p }}</span>
-              </span>
+            @if (passengers(); as list) {
+              @for (p of list; track p.idPasajero) {
+                <span class="body-sm modal__person">
+                  <span class="material-symbols-outlined">person</span>
+                  <span>{{ short(p.nombre) }}</span>
+                </span>
+              } @empty {
+                <span class="body-sm modal__none">Todavía no hay pasajeros.</span>
+              }
+            } @else {
+              <span class="body-sm modal__none">Cargando…</span>
             }
           </div>
         </div>
 
         <div class="modal__actions">
-          <button class="label-lg reserve modal__reserve" type="button" [class.reserve--full]="isFull(m)" [disabled]="isFull(m)" (click)="reserve()">
-            {{ isFull(m) ? 'Completo' : 'Reservar plaza' }}
-          </button>
+          @if (m.relation === 'own') {
+            <button class="label-lg reserve reserve--full modal__reserve" type="button" disabled>Es tu viaje</button>
+          } @else if (m.relation) {
+            <button
+              class="label-lg reserve modal__reserve modal__reserve--cancel"
+              type="button"
+              [disabled]="busyId() === m.id"
+              (click)="cancelReservation(m)"
+            >
+              {{ m.relation === 'accepted' ? 'Cancelar mi reserva' : 'Cancelar mi solicitud' }}
+            </button>
+          } @else {
+            <button
+              class="label-lg reserve modal__reserve"
+              type="button"
+              [class.reserve--full]="isFull(m)"
+              [disabled]="isFull(m) || busyId() === m.id"
+              (click)="reserve(m)"
+            >
+              {{ isFull(m) ? 'Completo' : busyId() === m.id ? 'Reservando…' : 'Reservar plaza' }}
+            </button>
+          }
         </div>
       </div>
     </div>
@@ -444,9 +601,9 @@
 }
 
 <!-- Aviso de confirmación -->
-@if (toastVisible()) {
-  <div class="toast" role="status">
-    <span class="material-symbols-outlined">check_circle</span>
-    <span class="label-lg">¡Plaza reservada!</span>
+@if (toast(); as t) {
+  <div class="toast" [class.toast--error]="t.error" role="status">
+    <span class="material-symbols-outlined">{{ t.icon }}</span>
+    <span class="label-lg">{{ t.text }}</span>
   </div>
 }

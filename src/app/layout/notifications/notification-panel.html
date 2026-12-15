@@ -1,0 +1,60 @@
+@if (store.panelOpen()) {
+  <div class="np" (click)="store.close()">
+    <section class="np__panel" role="dialog" aria-modal="true" aria-labelledby="np-title" (click)="$event.stopPropagation()">
+      <header class="np__head">
+        <h2 class="title-md np__title" id="np-title">Notificaciones</h2>
+        <button class="label-md np__all" type="button" [disabled]="!store.hasUnread()" (click)="store.markAllRead()">
+          <span class="material-symbols-outlined">done_all</span>
+          <span>Marcar todas como leídas</span>
+        </button>
+        <button class="np__close" type="button" aria-label="Cerrar notificaciones" (click)="store.close()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+
+      @switch (store.state()) {
+        @case ('loading') {
+          <div class="np__state">
+            <span class="material-symbols-outlined np__spin">progress_activity</span>
+            <span class="body-md">Cargando…</span>
+          </div>
+        }
+        @case ('error') {
+          <div class="np__state">
+            <span class="material-symbols-outlined">cloud_off</span>
+            <span class="body-md">No se pudieron cargar</span>
+            <button class="label-md np__retry" type="button" (click)="store.loadList()">Reintentar</button>
+          </div>
+        }
+        @default {
+          @if (!store.items().length) {
+            <div class="np__state">
+              <span class="material-symbols-outlined">notifications_off</span>
+              <span class="title-md">Todo al día</span>
+              <span class="body-sm">Cuando alguien pida plaza o responda a tu solicitud, lo verás aquí.</span>
+            </div>
+          } @else {
+            <ul class="np__list">
+              @for (n of store.items(); track n.idNotificacion; let i = $index) {
+                <li [style.--d]="i * 30 + 'ms'">
+                  <button class="np__item" type="button" [class.np__item--unread]="!n.leida" (click)="open(n)">
+                    <span class="np__icon np__icon--{{ look(n).tone }}">
+                      <span class="material-symbols-outlined">{{ look(n).icon }}</span>
+                    </span>
+                    <span class="np__body">
+                      <span class="body-sm np__msg">{{ n.mensaje }}</span>
+                      <span class="label-sm np__when">{{ when(n) }}</span>
+                    </span>
+                    @if (!n.leida) {
+                      <span class="np__dot" aria-label="Sin leer"></span>
+                    }
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        }
+      }
+    </section>
+  </div>
+}

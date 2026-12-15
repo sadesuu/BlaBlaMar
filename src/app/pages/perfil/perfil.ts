@@ -1,15 +1,15 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
-import { forkJoin } from 'rxjs';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { catchError, forkJoin, map, of } from 'rxjs';
 import { apiErrorMessage } from '../../core/api/api-error';
 import { EventosService } from '../../core/api/eventos.service';
-import { UsuarioActual } from '../../core/api/models';
+import { Solicitud, SolicitudesViaje, UsuarioActual, Viaje } from '../../core/api/models';
 import { PerfilService } from '../../core/api/perfil.service';
 import { SolicitudesService } from '../../core/api/solicitudes.service';
 import { ViajesService } from '../../core/api/viajes.service';
 import { AuthService } from '../../core/auth/auth.service';
-import { initialsOf } from '../../core/format';
+import { initialsOf, relativeDay, timeOf } from '../../core/format';
 import { Viewport } from '../../core/viewport';
 import { EventItem, toEventItem } from '../eventos/eventos.model';
 import { TripItem, driverTrip, isHistory, isUpcoming, passengerTrip } from './perfil.model';
@@ -29,6 +29,7 @@ const HISTORY_LIMIT = 5;
   imports: [RouterLink],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
+  host: { '(document:keydown.escape)': 'closeRequests()' },
 })
 export class Perfil {
   private readonly auth = inject(AuthService);
@@ -37,6 +38,8 @@ export class Perfil {
   private readonly eventosApi = inject(EventosService);
   private readonly solicitudesApi = inject(SolicitudesService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   protected readonly isMobile = inject(Viewport).isMobile;
 
   /** Pestaña inicial; llega desde los datos de la ruta (`/mis-viajes`, `/mis-eventos`). */
@@ -89,6 +92,14 @@ export class Perfil {
   /** Acción en curso. */
   protected readonly busy = signal<string | null>(null);
 
+  // Solicitudes de plaza de mis viajes (conductor)
+  /** Solicitudes pendientes por viaje, para el contador del botón. */
+  private readonly pending = signal<Record<number, number>>({});
+  /** Viaje cuyas solicitudes se están viendo (null = panel cerrado). */
+  protected readonly requestsTrip = signal<TripItem | null>(null);
+  protected readonly requests = signal<SolicitudesViaje | null>(null);
+  protected readonly requestsState = signal<LoadState>('loading');
+
   // Aviso (toast)
   protected readonly toastOpen = signal(false);
   protected readonly toastTitle = signal('');
@@ -97,12 +108,29 @@ export class Perfil {
   private toastTimer: ReturnType<typeof setTimeout> | undefined;
   private confirmTimer: ReturnType<typeof setTimeout> | undefined;
 
+  /** `?solicitudes=7`: abrir las solicitudes del viaje 7 (llega desde una notificación). */
+  private readonly wantedRequests = toSignal(
+    this.route.queryParamMap.pipe(map((p) => Number(p.get('solicitudes')) || null)),
+    { initialValue: null },
+  );
+
   constructor() {
     this.destroyRef.onDestroy(() => {
       clearTimeout(this.toastTimer);
       clearTimeout(this.confirmTimer);
     });
     this.load();
+
+    effect(() => {
+      const id = this.wantedRequests();
+      if (id === null || this.state() !== 'ready') return;
+      const trip = this.trips().find((t) => t.role === 'driver' && t.id === id);
+      untracked(() => {
+        if (trip) this.openRequests(trip);
+        // Se quita el parámetro para que cerrar el panel no lo vuelva a abrir.
+        void this.router.navigate([], { queryParams: { solicitudes: null }, queryParamsHandling: 'merge', replaceUrl: true });
+      });
+    });
   }
 
   protected load(silent = false): void {
@@ -117,6 +145,7 @@ export class Perfil {
         next: ({ yo, viajes, eventos }) => {
           this.user.set(yo);
           this.trips.set([...viajes.comoConductor.map(driverTrip), ...viajes.comoPasajero.map(passengerTrip)]);
+          this.loadPending(viajes.comoConductor);
           this.created.set(eventos.creados.map(toEventItem));
           this.attended.set(eventos.asisto.map(toEventItem));
           this.state.set('ready');
@@ -125,6 +154,29 @@ export class Perfil {
           if (!silent) this.state.set('error');
         },
       });
+  }
+
+  /** Cuenta las solicitudes pendientes de mis viajes próximos. Un fallo solo oculta el contador. */
+  private loadPending(drivers: Viaje[]): void {
+    const upcoming = drivers.filter((v) => v.estadoReal === 'PROGRAMADO');
+    if (!upcoming.length) {
+      this.pending.set({});
+      return;
+    }
+    forkJoin(
+      upcoming.map((v) =>
+        this.solicitudesApi.getDeViaje(v.idViaje).pipe(
+          map((r) => [v.idViaje, r.pendientes.length] as const),
+          catchError(() => of([v.idViaje, 0] as const)),
+        ),
+      ),
+    )
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((entries) => this.pending.set(Object.fromEntries(entries)));
+  }
+
+  protected pendingFor(t: TripItem): number {
+    return this.pending()[t.id] ?? 0;
   }
 
   protected selectTab(tab: PerfilTab): void {
@@ -195,6 +247,72 @@ export class Perfil {
           error: (err: unknown) => this.fail(err, 'No se pudo cancelar el evento.'),
         });
     });
+  }
+
+  // ---- Solicitudes de plaza (soy el conductor) ----
+  protected openRequests(t: TripItem): void {
+    this.requestsTrip.set(t);
+    this.requests.set(null);
+    this.fetchRequests(t);
+  }
+
+  protected closeRequests(): void {
+    this.requestsTrip.set(null);
+  }
+
+  protected retryRequests(): void {
+    const t = this.requestsTrip();
+    if (t) this.fetchRequests(t);
+  }
+
+  private fetchRequests(t: TripItem): void {
+    this.requestsState.set('loading');
+    this.solicitudesApi
+      .getDeViaje(t.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (r) => {
+          if (this.requestsTrip()?.id !== t.id) return;
+          this.requests.set(r);
+          this.requestsState.set('ready');
+        },
+        error: () => this.requestsTrip()?.id === t.id && this.requestsState.set('error'),
+      });
+  }
+
+  /** El conductor acepta o rechaza a quien espera plaza. */
+  protected answerRequest(s: Solicitud, accept: boolean): void {
+    const t = this.requestsTrip();
+    if (!t || this.busy()) return;
+    this.busy.set(`sol-${s.idSolicitud}`);
+    const call = accept ? this.solicitudesApi.aceptar(s.idSolicitud) : this.solicitudesApi.rechazar(s.idSolicitud);
+    call.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: () => {
+        this.busy.set(null);
+        const name = s.nombrePasajero.split(/\s+/)[0];
+        this.showToast(
+          accept ? 'Pasajero aceptado' : 'Solicitud rechazada',
+          accept ? `${name} viaja contigo. Le hemos avisado.` : `Le hemos avisado a ${name}.`,
+        );
+        this.fetchRequests(t);
+        this.load(true); // plazas ocupadas y contadores
+      },
+      error: (err: unknown) => {
+        this.busy.set(null);
+        this.showToast('No se pudo completar', apiErrorMessage(err, 'No se pudo responder a la solicitud.'), true);
+        this.fetchRequests(t); // por si otra acción ya la había cambiado
+      },
+    });
+  }
+
+  protected initialsOf(name: string): string {
+    return initialsOf(name);
+  }
+
+  /** «Hoy · 10:15» o «Vie 12 dic · 10:15». */
+  protected requestedAt(s: Solicitud): string {
+    const d = new Date(s.fechaSolicitud); // el servidor la guarda en UTC («…Z»): se pasa a la hora local
+    return `${relativeDay(d)} · ${timeOf(d)}`;
   }
 
   protected editProfile(): void {
