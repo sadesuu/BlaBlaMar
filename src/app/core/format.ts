@@ -41,3 +41,30 @@ export function priceLabel(price: number | null): string {
   if (!price) return 'Gratis';
   return `${price.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 }
+
+/** Icono de Material Symbols para una característica de viaje del catálogo de la API. */
+export function featureIcon(c: { icono: string | null; nombre: string }): string {
+  const icons: Record<string, string> = {
+    'ac.svg': 'ac_unit',
+    'usb.svg': 'usb',
+    'pet.svg': 'pets',
+    'luggage.svg': 'luggage',
+  };
+  return icons[(c.icono ?? '').toLowerCase()] ?? 'check_circle';
+}
+
+/** Para comparar textos sin importar mayúsculas ni tildes («Pádel» = «padel»). */
+export function plain(text: string): string {
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+}
+
+/** Días naturales de `d` respecto a hoy (0 = hoy, 1 = mañana, negativo = pasado). */
+export function daysFromToday(d: Date, now = new Date()): number {
+  const startOf = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  return Math.round((startOf(d) - startOf(now)) / 86_400_000);
+}
+
+/** «Hoy, 12 dic». */
+export function dayLabel(d: Date): string {
+  return `Hoy, ${d.getDate()} ${monthOf(d).toLowerCase()}`;
+}

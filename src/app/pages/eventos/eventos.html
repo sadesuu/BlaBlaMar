@@ -90,7 +90,7 @@
             <span class="material-symbols-outlined">{{ isAttending(f) ? 'check_circle' : 'add_circle' }}</span>
             <span>{{ isAttending(f) ? 'Apuntado' : f.full ? 'Completo' : 'Asistir' }}</span>
           </button>
-          <a class="label-lg m-btn m-btn--soft" routerLink="/viajes">
+          <a class="label-lg m-btn m-btn--soft" routerLink="/viajes" [queryParams]="{ evento: f.id }">
             <span class="material-symbols-outlined">directions_car</span>
             <span>Buscar viaje</span>
           </a>
@@ -153,7 +153,7 @@
                 <span class="material-symbols-outlined">{{ isAttending(e) ? 'check_circle' : 'add' }}</span>
                 <span>{{ isAttending(e) ? 'Apuntado' : e.full ? 'Completo' : 'Asistir' }}</span>
               </button>
-              <a class="label-lg m-btn m-btn--primary" routerLink="/viajes">
+              <a class="label-lg m-btn m-btn--primary" routerLink="/viajes" [queryParams]="{ evento: e.id }">
                 <span class="material-symbols-outlined">directions_car</span>
                 <span>Buscar viaje</span>
               </a>
@@ -272,7 +272,7 @@
               <span class="body-sm hero__count">{{ f.attendees }} {{ f.attendees === 1 ? 'asistente' : 'asistentes' }}</span>
             </div>
             <div class="hero__actions">
-              <a class="label-lg btn-soft" routerLink="/viajes" (click)="$event.stopPropagation()">
+              <a class="label-lg btn-soft" routerLink="/viajes" [queryParams]="{ evento: f.id }" (click)="$event.stopPropagation()">
                 <span class="material-symbols-outlined">directions_car</span>
                 <span>Buscar viaje</span>
               </a>
@@ -364,7 +364,7 @@
               </div>
 
               <div class="ev__foot">
-                <a class="label-md ev__link" routerLink="/viajes" (click)="$event.stopPropagation()">
+                <a class="label-md ev__link" routerLink="/viajes" [queryParams]="{ evento: e.id }" (click)="$event.stopPropagation()">
                   <span class="material-symbols-outlined">directions_car</span>
                   <span>Buscar viaje a este evento</span>
                 </a>
@@ -465,7 +465,7 @@
           </div>
 
           <div class="modal__actions">
-            <a class="label-lg btn-soft" routerLink="/viajes">
+            <a class="label-lg btn-soft" routerLink="/viajes" [queryParams]="{ evento: m.id }">
               <span class="material-symbols-outlined">directions_car</span>
               <span>Buscar viaje</span>
             </a>

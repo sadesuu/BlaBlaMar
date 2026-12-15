@@ -1254,3 +1254,154 @@ button {
   box-shadow: none;
   cursor: not-allowed;
 }
+
+/* ==================================================================
+   DATOS REALES: carga, error, aviso, avatares sin foto y filtro de evento
+   ================================================================== */
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+button:disabled {
+  cursor: not-allowed;
+}
+.retry {
+  margin-top: var(--space-sm);
+  text-decoration: none;
+}
+a.reserve.retry,
+a.m-reserve.retry {
+  width: auto;
+  padding: 0 var(--space-lg);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  border-radius: var(--radius-md);
+  background: var(--surface-container-lowest);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  text-align: center;
+  animation: rise 400ms var(--ease-out) both;
+}
+.empty .material-symbols-outlined {
+  font-size: 40px;
+  color: var(--on-surface-variant);
+}
+.empty .title-md {
+  color: var(--on-surface);
+}
+.empty .body-sm {
+  color: var(--on-surface-variant);
+}
+
+/* Avatar con iniciales cuando no hay foto */
+.trip__avatar--initials,
+.modal__avatar--initials,
+.m-card__avatar--initials {
+  display: grid;
+  place-items: center;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+}
+.m-card__avatar--initials span {
+  line-height: 1;
+}
+
+/* Aviso de error */
+.toast--error {
+  background: var(--error);
+  color: var(--on-error);
+}
+.toast--error .material-symbols-outlined {
+  color: var(--on-error);
+}
+
+/* Filtro por evento (desde «Buscar viaje») */
+.d-eventchip,
+.m-eventchip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: 0 0.5rem 0 var(--space-md);
+  border-radius: 9999px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  animation: scale-in 260ms var(--ease-out) both;
+}
+.d-eventchip .material-symbols-outlined,
+.m-eventchip .material-symbols-outlined {
+  font-size: 20px;
+}
+.d-eventchip__name,
+.m-eventchip__name {
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.d-eventchip__x,
+.m-eventchip__x {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.d-eventchip__x:hover,
+.m-eventchip__x:hover {
+  background: rgb(255 255 255 / 0.35);
+}
+.m-eventchip {
+  align-self: flex-start;
+}
+
+/* Mis viajes y detalle */
+.mine__empty {
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  text-align: center;
+}
+.modal__note {
+  color: var(--on-surface-variant);
+  white-space: pre-line;
+}
+.modal__none {
+  color: var(--on-surface-variant);
+}
+.modal__reserve--cancel,
+.modal__reserve--cancel:hover {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+.m-reserve--mine {
+  background: var(--tertiary-container, var(--secondary-container));
+  color: var(--on-tertiary-container, var(--on-secondary-container));
+}
+.m-next__btn {
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

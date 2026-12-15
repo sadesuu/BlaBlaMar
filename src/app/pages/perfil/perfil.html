@@ -119,6 +119,13 @@
                 </div>
                 <span class="label-sm m-seats__left">{{ t.seatsFree === 0 ? 'Completo' : 'Quedan ' + t.seatsFree }}</span>
               </div>
+              <button class="label-md m-btn m-btn--solid m-requests" type="button" (click)="openRequests(t)">
+                <span class="material-symbols-outlined">group_add</span>
+                <span>Solicitudes de plaza</span>
+                @if (pendingFor(t); as n) {
+                  <span class="req-badge">{{ n }}</span>
+                }
+              </button>
               <div class="m-trip__actions">
                 <button
                   class="label-md m-btn m-btn--danger"
@@ -394,6 +401,13 @@
                             <span></span>
                           }
                           <div class="d-trip__btns">
+                            <button class="label-md d-btn d-btn--dark" type="button" (click)="openRequests(t)">
+                              <span class="material-symbols-outlined">group_add</span>
+                              <span>Solicitudes</span>
+                              @if (pendingFor(t); as n) {
+                                <span class="req-badge">{{ n }}</span>
+                              }
+                            </button>
                             <a class="label-md d-btn d-btn--soft" routerLink="/viajes">Ver detalles</a>
                             <button class="label-md d-btn d-btn--danger" type="button" [disabled]="isBusy('trip-' + t.id)" (click)="cancelTrip(t)">
                               {{ confirming() === 'trip-' + t.id ? '¿Seguro? Confirmar' : 'Cancelar viaje' }}
@@ -431,7 +445,16 @@
                               <div class="body-sm d-muted">{{ t.day }} · {{ t.time }}h · {{ t.seatsTaken }}/{{ t.seatsTotal }} plazas ocupadas</div>
                             </div>
                           </div>
-                          <span class="label-lg d-row__price">{{ t.free ? t.price : t.price + ' / plaza' }}</span>
+                          <div class="d-row__r">
+                            <span class="label-lg d-row__price">{{ t.free ? t.price : t.price + ' / plaza' }}</span>
+                            <button class="label-md d-btn d-btn--dark d-btn--xs" type="button" (click)="openRequests(t)">
+                              <span class="material-symbols-outlined">group_add</span>
+                              <span>Solicitudes</span>
+                              @if (pendingFor(t); as n) {
+                                <span class="req-badge">{{ n }}</span>
+                              }
+                            </button>
+                          </div>
                         </div>
                       }
                     </div>
@@ -665,6 +688,107 @@
 }
 
 <!-- Aviso -->
+<!-- Solicitudes de plaza de uno de mis viajes -->
+@if (requestsTrip(); as rt) {
+  <div class="req" (click)="closeRequests()">
+    <section class="req__panel" role="dialog" aria-modal="true" aria-labelledby="req-title" (click)="$event.stopPropagation()">
+      <header class="req__head">
+        <div class="req__titles">
+          <h3 class="headline-sm" id="req-title">Solicitudes de plaza</h3>
+          <p class="body-sm req__sub">{{ rt.from }} → {{ rt.to }} · {{ rt.day }}, {{ rt.time }}</p>
+        </div>
+        <button class="req__close" type="button" aria-label="Cerrar" (click)="closeRequests()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+
+      @switch (requestsState()) {
+        @case ('loading') {
+          <div class="req__state">
+            <span class="material-symbols-outlined req__spin">progress_activity</span>
+            <span class="title-md">Cargando solicitudes…</span>
+          </div>
+        }
+        @case ('error') {
+          <div class="req__state">
+            <span class="material-symbols-outlined">cloud_off</span>
+            <span class="title-md">No se pudieron cargar</span>
+            <button class="label-md req__btn req__btn--accept" type="button" (click)="retryRequests()">Reintentar</button>
+          </div>
+        }
+        @default {
+          @if (requests(); as r) {
+            <p class="label-md req__seats">
+              <span class="material-symbols-outlined">airline_seat_recline_normal</span>
+              {{ r.plazasDisponibles }} {{ r.plazasDisponibles === 1 ? 'plaza libre' : 'plazas libres' }} de {{ rt.seatsTotal }}
+            </p>
+
+            <h4 class="label-lg req__h">Pendientes ({{ r.pendientes.length }})</h4>
+            @for (s of r.pendientes; track s.idSolicitud) {
+              <article class="req__item">
+                <div class="req__who">
+                  @if (s.imagenPasajero) {
+                    <img class="req__avatar" alt="" [src]="s.imagenPasajero" />
+                  } @else {
+                    <span class="req__avatar req__avatar--initials label-md" aria-hidden="true">{{ initialsOf(s.nombrePasajero) }}</span>
+                  }
+                  <div class="req__id">
+                    <span class="label-lg req__name">{{ s.nombrePasajero }}</span>
+                    <span class="label-sm req__when">Pidió plaza {{ requestedAt(s) }}</span>
+                  </div>
+                </div>
+                @if (s.ubicacion) {
+                  <p class="body-sm req__line"><span class="material-symbols-outlined">place</span>{{ s.ubicacion }}</p>
+                }
+                @if (s.mensaje) {
+                  <p class="body-sm req__line"><span class="material-symbols-outlined">chat</span>{{ s.mensaje }}</p>
+                }
+                <div class="req__actions">
+                  <button
+                    class="label-md req__btn req__btn--reject"
+                    type="button"
+                    [disabled]="busy() !== null"
+                    (click)="answerRequest(s, false)"
+                  >
+                    Rechazar
+                  </button>
+                  <button
+                    class="label-md req__btn req__btn--accept"
+                    type="button"
+                    [disabled]="busy() !== null || r.plazasDisponibles === 0"
+                    [title]="r.plazasDisponibles === 0 ? 'No quedan plazas libres' : ''"
+                    (click)="answerRequest(s, true)"
+                  >
+                    <span class="material-symbols-outlined">check</span>
+                    {{ isBusy('sol-' + s.idSolicitud) ? 'Un momento…' : 'Aceptar' }}
+                  </button>
+                </div>
+              </article>
+            } @empty {
+              <p class="body-sm req__none">No hay solicitudes pendientes.</p>
+            }
+
+            <h4 class="label-lg req__h">Confirmados ({{ r.aceptadas.length }})</h4>
+            @for (s of r.aceptadas; track s.idSolicitud) {
+              <div class="req__done">
+                @if (s.imagenPasajero) {
+                  <img class="req__avatar req__avatar--sm" alt="" [src]="s.imagenPasajero" />
+                } @else {
+                  <span class="req__avatar req__avatar--sm req__avatar--initials label-sm" aria-hidden="true">{{ initialsOf(s.nombrePasajero) }}</span>
+                }
+                <span class="label-md">{{ s.nombrePasajero }}</span>
+                <span class="material-symbols-outlined req__ok">check_circle</span>
+              </div>
+            } @empty {
+              <p class="body-sm req__none">Todavía no has aceptado a nadie.</p>
+            }
+          }
+        }
+      }
+    </section>
+  </div>
+}
+
 <div class="toast" [class.toast--on]="toastOpen()" [class.toast--error]="toastError()" role="status" aria-live="polite">
   <span class="toast__icon"><span class="material-symbols-outlined">{{ toastError() ? 'error' : 'check_circle' }}</span></span>
   <span class="toast__text">

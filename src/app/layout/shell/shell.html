@@ -10,10 +10,13 @@
           </a>
           <span class="label-sm m-header__chip">Tajamar Máster</span>
         </div>
-        <a class="label-md f-profile" routerLink="/perfil" aria-current="page">
-          <span class="material-symbols-outlined">account_circle</span>
-          <span>Perfil</span>
-        </a>
+        <div class="hdr-actions">
+          <app-notification-bell />
+          <a class="label-md f-profile" routerLink="/perfil" aria-current="page">
+            <span class="material-symbols-outlined">account_circle</span>
+            <span>Perfil</span>
+          </a>
+        </div>
       </div>
 
       <nav class="f-nav" aria-label="Navegación principal">
@@ -43,9 +46,12 @@
             <span class="label-sm p-header__sub">Tajamar Máster</span>
           </span>
         </a>
-        <a class="label-md p-header__profile p-header__profile--compact" routerLink="/perfil" aria-label="Perfil">
-          <span class="p-header__profile-icon"><span class="material-symbols-outlined">person</span></span>
-        </a>
+        <div class="hdr-actions">
+          <app-notification-bell />
+          <a class="label-md p-header__profile p-header__profile--compact" routerLink="/perfil" aria-label="Perfil">
+            <span class="p-header__profile-icon"><span class="material-symbols-outlined">person</span></span>
+          </a>
+        </div>
       </div>
 
       <nav class="e-nav" aria-label="Principal">
@@ -73,10 +79,13 @@
             <span class="label-sm p-header__sub">Tajamar Máster</span>
           </span>
         </a>
-        <a class="label-md p-header__profile" routerLink="/perfil" aria-label="Perfil">
-          <span class="p-header__profile-icon"><span class="material-symbols-outlined">person</span></span>
-          <span>Perfil</span>
-        </a>
+        <div class="hdr-actions">
+          <app-notification-bell />
+          <a class="label-md p-header__profile" routerLink="/perfil" aria-label="Perfil">
+            <span class="p-header__profile-icon"><span class="material-symbols-outlined">person</span></span>
+            <span>Perfil</span>
+          </a>
+        </div>
       </div>
 
       <nav class="p-nav" aria-label="Principal">
@@ -106,10 +115,13 @@
           </a>
           <span class="label-sm m-header__chip">Tajamar Máster</span>
         </div>
-        <a class="label-md t-header__profile" routerLink="/perfil" aria-label="Perfil">
-          <span class="t-header__profile-icon"><span class="material-symbols-outlined">person</span></span>
-          <span>Perfil</span>
-        </a>
+        <div class="hdr-actions">
+          <app-notification-bell />
+          <a class="label-md t-header__profile" routerLink="/perfil" aria-label="Perfil">
+            <span class="t-header__profile-icon"><span class="material-symbols-outlined">person</span></span>
+            <span>Perfil</span>
+          </a>
+        </div>
       </div>
 
       <nav class="t-nav" aria-label="Navegación principal">
@@ -139,9 +151,12 @@
           </a>
           <span class="label-sm m-header__chip">Tajamar Máster</span>
         </div>
-        <a class="m-header__avatar" routerLink="/perfil" aria-label="Mi perfil">
-          <span class="material-symbols-outlined">person</span>
-        </a>
+        <div class="hdr-actions">
+          <app-notification-bell />
+          <a class="m-header__avatar" routerLink="/perfil" aria-label="Mi perfil">
+            <span class="material-symbols-outlined">person</span>
+          </a>
+        </div>
       </div>
 
       <nav class="m-nav" aria-label="Principal">
@@ -202,6 +217,8 @@
           </div>
         </div>
 
+        <app-notification-bell />
+
         <div class="menu">
           <button class="d-profile" type="button" aria-haspopup="menu" aria-label="Menú de perfil">
             @if (profileImg(); as src) {
@@ -251,3 +268,6 @@
     </div>
   </footer>
 }
+
+<!-- Panel de notificaciones (lo abre la campana de la cabecera) -->
+<app-notification-panel />

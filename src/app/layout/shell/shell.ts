@@ -1,16 +1,19 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { CurrentUser } from '../../core/auth/current-user';
+import { NotificationsStore } from '../../core/notifications/notifications.store';
 import { Viewport } from '../../core/viewport';
+import { NotificationBell } from '../notifications/notification-bell';
+import { NotificationPanel } from '../notifications/notification-panel';
 
 /** Estructura común de la app autenticada: cabecera, navegación y pie. */
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, NotificationBell, NotificationPanel],
   templateUrl: './shell.html',
   styleUrl: './shell.css',
 })
@@ -41,6 +44,8 @@ export class Shell {
 
   constructor() {
     this.currentUser.load();
+    // Mientras la persona esté dentro, se consulta el contador de notificaciones sin leer.
+    inject(NotificationsStore).start(inject(DestroyRef));
   }
 
   protected logout(event: Event): void {
