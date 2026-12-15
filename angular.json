@@ -59,7 +59,8 @@
               "buildTarget": "blablacar:build:production"
             },
             "development": {
-              "buildTarget": "blablacar:build:development"
+              "buildTarget": "blablacar:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

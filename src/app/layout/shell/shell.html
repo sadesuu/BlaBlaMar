@@ -204,7 +204,13 @@
 
         <div class="menu">
           <button class="d-profile" type="button" aria-haspopup="menu" aria-label="Menú de perfil">
-            <img alt="" [src]="profileImg" />
+            @if (profileImg(); as src) {
+              <img alt="" [src]="src" />
+            } @else if (profileInitials()) {
+              <span class="label-md d-profile__initials">{{ profileInitials() }}</span>
+            } @else {
+              <span class="material-symbols-outlined">person</span>
+            }
           </button>
           <div class="menu__panel menu__panel--w48">
             <div class="menu__list" role="menu">
@@ -220,7 +226,7 @@
                 <span class="material-symbols-outlined">calendar_month</span>
                 <span>Mis eventos</span>
               </a>
-              <a class="body-sm menu__item menu__item--danger" role="menuitem" routerLink="/login">
+              <a class="body-sm menu__item menu__item--danger" role="menuitem" href="/login" (click)="logout($event)">
                 <span class="material-symbols-outlined">logout</span>
                 <span>Cerrar sesión</span>
               </a>

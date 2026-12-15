@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { AuthService } from '../../core/auth/auth.service';
+import { CurrentUser } from '../../core/auth/current-user';
 import { Viewport } from '../../core/viewport';
-import { IMG } from '../../pages/viajes/viajes.images';
 
 /** Estructura común de la app autenticada: cabecera, navegación y pie. */
 @Component({
@@ -32,6 +33,18 @@ export class Shell {
   protected readonly eventHeader = computed(() => this.url().startsWith('/publicar-evento'));
   /** El diseño móvil de Publicar viaje tiene su propia cabecera (logo cuadrado, «Perfil» y pestañas). */
   protected readonly publishHeader = computed(() => this.url().startsWith('/publicar-viaje'));
-  protected readonly profileImg = IMG.profile;
+  private readonly auth = inject(AuthService);
+  private readonly currentUser = inject(CurrentUser);
+  protected readonly profileImg = this.currentUser.image;
+  protected readonly profileInitials = this.currentUser.initials;
   protected readonly year = 2025;
+
+  constructor() {
+    this.currentUser.load();
+  }
+
+  protected logout(event: Event): void {
+    event.preventDefault();
+    this.auth.logout();
+  }
 }

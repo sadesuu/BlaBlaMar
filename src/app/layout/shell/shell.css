@@ -778,3 +778,15 @@ a {
     animation: none;
   }
 }
+
+/* Avatar sin foto: iniciales */
+.d-profile__initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: var(--primary-fixed);
+  color: var(--on-primary-fixed);
+}

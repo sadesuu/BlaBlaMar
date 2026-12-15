@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard, guestGuard } from './core/auth/auth.guard';
 
 /** El perfil se abre en una pestaña distinta según la ruta (`/mis-viajes`, `/mis-eventos`). */
 const perfil = (path: string, title: string, tab: 'viajes' | 'eventos') => ({
@@ -13,10 +14,12 @@ export const routes: Routes = [
   {
     path: 'login',
     title: 'Iniciar sesión · BlaBlaMar',
+    canActivate: [guestGuard],
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),
   },
   {
     path: '',
+    canActivate: [authGuard],
     loadComponent: () => import('./layout/shell/shell').then((m) => m.Shell),
     children: [
       {
