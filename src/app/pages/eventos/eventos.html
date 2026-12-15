@@ -28,10 +28,33 @@
       </div>
     </div>
 
+    @switch (state()) {
+      @case ('loading') {
+        <div class="m-empty">
+          <span class="material-symbols-outlined spin">progress_activity</span>
+          <h3 class="title-md">Cargando eventos…</h3>
+        </div>
+      }
+      @case ('error') {
+        <div class="m-empty">
+          <span class="material-symbols-outlined">cloud_off</span>
+          <h3 class="title-md">No se pudieron cargar los eventos</h3>
+          <p class="body-sm">Comprueba tu conexión e inténtalo de nuevo.</p>
+          <button class="label-lg m-btn m-btn--primary retry" type="button" (click)="load()">Reintentar</button>
+        </div>
+      }
+      @default {
     <!-- Evento destacado -->
+    @if (featured(); as f) {
     <article class="m-hero anim" style="--d: 80ms">
       <div class="m-hero__media">
-        <img alt="" [src]="img.mobile.featured" />
+        @if (f.cover) {
+          <img alt="" [src]="f.cover" (error)="coverFailed(f)" />
+        } @else {
+          <div class="m-hero__blank" [style.background]="f.banner">
+            <span class="material-symbols-outlined">{{ f.icon }}</span>
+          </div>
+        }
         <div class="m-hero__shade"></div>
         <span class="label-sm m-hero__badge">
           <span class="material-symbols-outlined">hotel_class</span>
@@ -39,38 +62,33 @@
         </span>
         <div class="label-md m-hero__date">
           <span class="material-symbols-outlined">calendar_today</span>
-          <span>{{ featured.day }} {{ featured.month }} · 16:00 - 21:30</span>
+          <span>{{ f.day }} {{ f.month }} · {{ f.time }}</span>
         </div>
       </div>
       <div class="m-hero__body">
         <div>
-          <h2 class="headline-sm m-hero__title">{{ featured.title }}</h2>
+          <h2 class="headline-sm m-hero__title">{{ f.title }}</h2>
           <div class="body-sm m-hero__place">
             <span class="material-symbols-outlined">pin_drop</span>
-            <span>{{ featured.location }}</span>
+            <span>{{ f.location }}</span>
           </div>
         </div>
 
         <div class="m-going">
-          <div class="m-going__avatars">
-            @for (a of img.mobile.featuredAttendees; track a) {
-              <img alt="" [src]="a" />
-            }
-            <span class="label-sm m-going__more">+{{ count(featured) }}</span>
-          </div>
-          <span class="label-sm m-going__text">{{ count(featured) + 3 }} compañeros van</span>
+          <span class="label-sm m-going__text">{{ f.info }}</span>
         </div>
 
         <div class="m-actions m-actions--hero">
           <button
             class="label-lg m-btn m-btn--accent"
-            [class.m-btn--on]="isAttending(featured)"
-            [attr.aria-pressed]="isAttending(featured)"
+            [class.m-btn--on]="isAttending(f)"
+            [attr.aria-pressed]="isAttending(f)"
+            [disabled]="isBusy(f) || (f.full && !isAttending(f))"
             type="button"
-            (click)="toggleAttend(featured)"
+            (click)="toggleAttend(f)"
           >
-            <span class="material-symbols-outlined">{{ isAttending(featured) ? 'check_circle' : 'add_circle' }}</span>
-            <span>{{ isAttending(featured) ? 'Apuntado' : 'Asistir' }}</span>
+            <span class="material-symbols-outlined">{{ isAttending(f) ? 'check_circle' : 'add_circle' }}</span>
+            <span>{{ isAttending(f) ? 'Apuntado' : f.full ? 'Completo' : 'Asistir' }}</span>
           </button>
           <a class="label-lg m-btn m-btn--soft" routerLink="/viajes">
             <span class="material-symbols-outlined">directions_car</span>
@@ -79,20 +97,20 @@
         </div>
       </div>
     </article>
+    }
 
     <!-- Próximos eventos -->
     <section class="m-section anim" style="--d: 160ms">
       <div class="m-section__head">
         <h3 class="title-md m-section__title">Próximos eventos</h3>
-        <span class="label-sm m-section__count">{{ mobileEvents().length }} {{ mobileEvents().length === 1 ? 'disponible' : 'disponibles' }}</span>
+        <span class="label-sm m-section__count">{{ events().length }} {{ events().length === 1 ? 'disponible' : 'disponibles' }}</span>
       </div>
 
       <div class="m-list">
-        @for (e of mobileEvents(); track e.id; let i = $index) {
-          @let m = e.mobile!;
+        @for (e of events(); track e.id; let i = $index) {
           <article class="m-card" [style.--d]="i * 70 + 'ms'">
             <div class="m-card__top">
-              <div class="m-date" [attr.data-tone]="m.dateTone">
+              <div class="m-date" [attr.data-tone]="e.soon ? 'amber' : 'base'">
                 <span class="label-sm m-date__month">{{ e.month }}</span>
                 <span class="headline-sm m-date__day">{{ e.day }}</span>
               </div>
@@ -103,17 +121,14 @@
             </div>
 
             <div class="m-info">
-              @if (m.organizerShort) {
-                <div class="m-info__who">
-                  <img alt="" [src]="img.mobile.organizers[e.id]" />
-                  <span class="label-sm m-info__org">Organiza <strong>{{ m.organizerShort }}</strong></span>
-                </div>
-              } @else {
-                <div class="label-sm m-info__game">
-                  <span class="material-symbols-outlined">{{ m.leftIcon }}</span>
-                  <span>{{ m.leftText }}</span>
-                </div>
-              }
+              <div class="m-info__who">
+                @if (e.organizerImage) {
+                  <img alt="" [src]="e.organizerImage" />
+                } @else {
+                  <span class="label-sm m-info__initials">{{ e.organizerInitials }}</span>
+                }
+                <span class="label-sm m-info__org">Organiza <strong>{{ e.organizerShort }}</strong></span>
+              </div>
 
               @if (isAttending(e)) {
                 <span class="label-sm m-info__done">
@@ -121,7 +136,7 @@
                   <span>Apuntado</span>
                 </span>
               } @else {
-                <span class="label-sm m-info__value" [attr.data-tone]="m.infoTone">{{ m.info }}</span>
+                <span class="label-sm m-info__value" [attr.data-tone]="e.full ? 'primary' : 'muted'">{{ e.info }}</span>
               }
             </div>
 
@@ -131,14 +146,15 @@
                 [class.m-btn--soft]="!isAttending(e)"
                 [class.m-btn--on]="isAttending(e)"
                 [attr.aria-pressed]="isAttending(e)"
+                [disabled]="isBusy(e) || (e.full && !isAttending(e))"
                 type="button"
                 (click)="toggleAttend(e)"
               >
                 <span class="material-symbols-outlined">{{ isAttending(e) ? 'check_circle' : 'add' }}</span>
-                <span>{{ isAttending(e) ? 'Apuntado' : 'Asistir' }}</span>
+                <span>{{ isAttending(e) ? 'Apuntado' : e.full ? 'Completo' : 'Asistir' }}</span>
               </button>
               <a class="label-lg m-btn m-btn--primary" routerLink="/viajes">
-                <span class="material-symbols-outlined">{{ m.searchIcon }}</span>
+                <span class="material-symbols-outlined">directions_car</span>
                 <span>Buscar viaje</span>
               </a>
             </div>
@@ -146,12 +162,19 @@
         } @empty {
           <div class="m-empty">
             <span class="material-symbols-outlined">event_busy</span>
-            <h3 class="title-md">No hay eventos que coincidan</h3>
-            <p class="body-sm">Prueba con otra categoría o término de búsqueda.</p>
+            @if (featured()) {
+              <h3 class="title-md">No hay eventos que coincidan</h3>
+              <p class="body-sm">Prueba con otro término de búsqueda.</p>
+            } @else {
+              <h3 class="title-md">Todavía no hay eventos publicados</h3>
+              <p class="body-sm">Sé el primero en organizar uno.</p>
+            }
           </div>
         }
       </div>
     </section>
+      }
+    }
 
     <!-- Proponer un evento -->
     <aside class="m-cta anim" style="--d: 240ms">
@@ -192,11 +215,34 @@
       </div>
     </section>
 
+    @switch (state()) {
+      @case ('loading') {
+        <div class="empty">
+          <span class="material-symbols-outlined spin">progress_activity</span>
+          <h3 class="title-md">Cargando eventos…</h3>
+        </div>
+      }
+      @case ('error') {
+        <div class="empty">
+          <span class="material-symbols-outlined">cloud_off</span>
+          <h3 class="title-md">No se pudieron cargar los eventos</h3>
+          <p class="body-sm">Comprueba tu conexión e inténtalo de nuevo.</p>
+          <button class="label-lg attend retry" type="button" (click)="load()">Reintentar</button>
+        </div>
+      }
+      @default {
     <!-- Evento destacado -->
+    @if (featured(); as f) {
     <section class="anim" style="--d: 80ms">
-      <article class="card hero" tabindex="0" (click)="openModal(featured)" (keydown.enter)="openModal(featured)">
+      <article class="card hero" tabindex="0" (click)="openModal(f)" (keydown.enter)="openModal(f)">
         <div class="hero__media">
-          <img alt="" [src]="img.featured" />
+          @if (f.cover) {
+            <img alt="" [src]="f.cover" (error)="coverFailed(f)" />
+          } @else {
+            <div class="hero__blank" [style.background]="f.banner">
+              <div class="ev__tile ev__tile--lg"><span class="material-symbols-outlined">{{ f.icon }}</span></div>
+            </div>
+          }
           <span class="label-md hero__badge">
             <span class="material-symbols-outlined fill">star</span>
             Destacado
@@ -206,29 +252,24 @@
           <div class="hero__top">
             <div class="hero__when">
               <div class="hero__date">
-                <span class="headline-md hero__day">{{ featured.day }}</span>
-                <span class="label-sm hero__month">{{ featured.month }}</span>
+                <span class="headline-md hero__day">{{ f.day }}</span>
+                <span class="label-sm hero__month">{{ f.month }}</span>
               </div>
               <div class="hero__meta">
-                <span class="label-md hero__time">Viernes · 16:00 - 21:30</span>
+                <span class="label-md hero__time">{{ f.when }}</span>
                 <span class="body-sm hero__place">
                   <span class="material-symbols-outlined">location_on</span>
-                  {{ featured.location }}
+                  {{ f.location }}
                 </span>
               </div>
             </div>
-            <h2 class="headline-md hero__title">{{ featured.title }}</h2>
-            <p class="body-md hero__text">{{ featured.description }}</p>
+            <h2 class="headline-md hero__title">{{ f.title }}</h2>
+            <p class="body-md hero__text">{{ f.description }}</p>
           </div>
 
           <div class="hero__foot">
             <div class="hero__going">
-              <div class="hero__avatars">
-                @for (a of img.featuredAttendees; track a) {
-                  <img alt="" [src]="a" />
-                }
-              </div>
-              <span class="body-sm hero__count">+{{ count(featured) }} asistentes</span>
+              <span class="body-sm hero__count">{{ f.attendees }} {{ f.attendees === 1 ? 'asistente' : 'asistentes' }}</span>
             </div>
             <div class="hero__actions">
               <a class="label-lg btn-soft" routerLink="/viajes" (click)="$event.stopPropagation()">
@@ -237,14 +278,17 @@
               </a>
               <button
                 class="label-lg attend hero__attend"
-                [class.attend--on]="isAttending(featured)"
-                [attr.aria-pressed]="isAttending(featured)"
+                [class.attend--on]="isAttending(f)"
+                [attr.aria-pressed]="isAttending(f)"
+                [disabled]="isBusy(f) || (f.full && !isAttending(f))"
                 type="button"
-                (click)="toggleAttend(featured, $event)"
+                (click)="toggleAttend(f, $event)"
               >
-                @if (isAttending(featured)) {
+                @if (isAttending(f)) {
                   <span class="material-symbols-outlined">check</span>
                   <span>Apuntado</span>
+                } @else if (f.full) {
+                  <span>Completo</span>
                 } @else {
                   <span>Asistiré</span>
                 }
@@ -254,6 +298,7 @@
         </div>
       </article>
     </section>
+    }
 
     <!-- Rejilla -->
     <section class="grid-section">
@@ -273,10 +318,14 @@
               (keydown.enter)="openModal(e)"
             >
               <div>
-                <div class="ev__banner" [style.background]="e.banner">
-                  <div class="ev__tile">
-                    <span class="material-symbols-outlined">{{ e.icon }}</span>
-                  </div>
+                <div class="ev__banner" [style.background]="e.cover ? '' : e.banner">
+                  @if (e.cover) {
+                    <img class="ev__cover" alt="" [src]="e.cover" (error)="coverFailed(e)" />
+                  } @else {
+                    <div class="ev__tile">
+                      <span class="material-symbols-outlined">{{ e.icon }}</span>
+                    </div>
+                  }
                   <div class="ev__date">
                     <span class="headline-sm ev__day">{{ e.day }}</span>
                     <span class="label-sm ev__month">{{ e.month }}</span>
@@ -308,7 +357,7 @@
                           ><span class="material-symbols-outlined">person</span></span
                         >
                       </div>
-                      <span class="label-sm">+{{ count(e) }}</span>
+                      <span class="label-sm">+{{ e.attendees }}</span>
                     </div>
                   </div>
                 </div>
@@ -323,12 +372,15 @@
                   class="label-lg attend"
                   [class.attend--on]="isAttending(e)"
                   [attr.aria-pressed]="isAttending(e)"
+                  [disabled]="isBusy(e) || (e.full && !isAttending(e))"
                   type="button"
                   (click)="toggleAttend(e, $event)"
                 >
                   @if (isAttending(e)) {
                     <span class="material-symbols-outlined">check</span>
                     <span>Apuntado</span>
+                  } @else if (e.full) {
+                    <span>Completo</span>
                   } @else {
                     <span>Asistiré</span>
                   }
@@ -340,11 +392,18 @@
       } @else {
         <div class="empty">
           <span class="material-symbols-outlined">event_busy</span>
-          <h3 class="title-md">No hay eventos que coincidan</h3>
-          <p class="body-sm">Prueba con otra categoría o término de búsqueda.</p>
+          @if (featured()) {
+            <h3 class="title-md">No hay eventos que coincidan</h3>
+            <p class="body-sm">Prueba con otro término de búsqueda.</p>
+          } @else {
+            <h3 class="title-md">Todavía no hay eventos publicados</h3>
+            <p class="body-sm">Sé el primero en organizar uno.</p>
+          }
         </div>
       }
     </section>
+      }
+    }
   </div>
 
   <!-- Detalle del evento -->
@@ -357,9 +416,9 @@
         aria-labelledby="modal-title"
         (click)="$event.stopPropagation()"
       >
-        <div class="modal__cover" [style.background]="modalCover(m) ? '' : m.banner">
-          @if (modalCover(m)) {
-            <img alt="" [src]="img.featured" />
+        <div class="modal__cover" [style.background]="m.cover ? '' : m.banner">
+          @if (m.cover) {
+            <img alt="" [src]="m.cover" (error)="coverFailed(m)" />
           } @else {
             <div class="ev__tile ev__tile--lg"><span class="material-symbols-outlined">{{ m.icon }}</span></div>
           }
@@ -380,33 +439,29 @@
                 <span class="material-symbols-outlined">location_on</span>
                 {{ m.location }}
               </span>
+              @if (m.address && m.address !== m.location) {
+                <span class="modal__meta-row">
+                  <span class="material-symbols-outlined">pin_drop</span>
+                  {{ m.address }}
+                </span>
+              }
             </div>
           </div>
 
           <p class="body-md modal__text">{{ m.description }}</p>
 
           <div class="modal__block">
-            <span class="label-lg">Ubicación en el mapa</span>
-            <div
-              class="modal__map"
-              [style.background-image]="'url(' + img.map + '), linear-gradient(135deg, #f2f3ff, #e2e7ff)'"
-            ></div>
-          </div>
-
-          <div class="modal__block">
             <div class="modal__block-head">
               <span class="label-lg">Asistentes confirmados</span>
-              <span class="body-sm modal__count">{{ count(m) }} personas</span>
+              <span class="body-sm modal__count">{{ m.attendees }} {{ m.attendees === 1 ? 'persona' : 'personas' }}</span>
             </div>
-            <div class="modal__people">
-              @for (p of sampleAttendees; track p.name) {
-                <div class="modal__person">
-                  <div class="modal__person-initials">{{ p.initials }}</div>
-                  <span class="label-sm">{{ p.name }}</span>
-                </div>
-              }
-              <span class="label-sm modal__more">+{{ count(m) > 5 ? count(m) - 5 : 1 }} más</span>
-            </div>
+            <p class="body-sm modal__cap">
+              <span class="material-symbols-outlined">groups</span>
+              <span>
+                Organiza {{ m.organizer }} ·
+                {{ m.capacity !== null ? 'Aforo de ' + m.capacity + ' personas' : 'Sin límite de aforo' }}
+              </span>
+            </p>
           </div>
 
           <div class="modal__actions">
@@ -418,12 +473,15 @@
               class="label-lg attend hero__attend"
               [class.attend--on]="isAttending(m)"
               [attr.aria-pressed]="isAttending(m)"
+              [disabled]="isBusy(m) || (m.full && !isAttending(m))"
               type="button"
               (click)="toggleAttend(m)"
             >
               @if (isAttending(m)) {
                 <span class="material-symbols-outlined">check</span>
                 <span>Apuntado</span>
+              } @else if (m.full) {
+                <span>Completo</span>
               } @else {
                 <span>Asistiré</span>
               }
@@ -433,4 +491,12 @@
       </div>
     </div>
   }
+}
+
+<!-- Aviso -->
+@if (toast(); as t) {
+  <div class="toast" [class.toast--error]="t.error" role="status">
+    <span class="material-symbols-outlined">{{ t.icon }}</span>
+    <span class="label-lg">{{ t.text }}</span>
+  </div>
 }

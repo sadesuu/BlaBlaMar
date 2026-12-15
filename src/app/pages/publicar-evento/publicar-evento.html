@@ -32,23 +32,33 @@
 
       <!-- Portada -->
       <div class="m-group">
-        <span class="label-lg">Foto de portada</span>
-        <button class="m-upload" type="button" (click)="fileInput.click()">
-          @if (coverSrc(); as src) {
-            <img class="m-upload__img" [src]="src" alt="Vista previa de la portada" />
-            <span class="m-upload__overlay label-md">
-              <span class="material-symbols-outlined">change_circle</span>
-              <span>Cambiar foto</span>
-            </span>
+        <div class="m-row">
+          <label class="label-lg" for="event-cover">Foto de portada</label>
+          <span class="label-sm m-muted">Opcional</span>
+        </div>
+        <div class="m-input">
+          <span class="material-symbols-outlined m-input__icon">add_photo_alternate</span>
+          <input
+            class="body-md m-input__field"
+            [class.m-input__field--error]="!coverValid()"
+            id="event-cover"
+            type="url"
+            inputmode="url"
+            [attr.maxlength]="maxImageUrl"
+            placeholder="https://… (enlace a la imagen)"
+            [value]="coverUrl()"
+            (input)="onCoverUrl($event)"
+          />
+        </div>
+        @if (coverPreview(); as src) {
+          @if (coverBroken()) {
+            <span class="label-sm m-help m-help--error">No se pudo cargar la imagen de ese enlace.</span>
           } @else {
-            <span class="m-upload__empty">
-              <span class="m-upload__icon"><span class="material-symbols-outlined">add_photo_alternate</span></span>
-              <span class="label-md m-upload__title">Toca para subir foto de portada</span>
-              <span class="label-sm m-upload__hint">Formato PNG o JPG (máx. 5MB)</span>
-            </span>
+            <img class="cover-preview" [src]="src" alt="Vista previa de la portada" (error)="coverBroken.set(true)" />
           }
-        </button>
-        <input #fileInput class="m-hidden" type="file" accept="image/png, image/jpeg" (change)="onFile($event)" />
+        } @else {
+          <span class="label-sm m-help">Pega el enlace de una imagen (PNG o JPG).</span>
+        }
       </div>
 
       <!-- Fecha y hora -->
@@ -139,6 +149,13 @@
       </div>
     </form>
 
+    @if (error(); as msg) {
+      <p class="label-md m-error" role="alert">
+        <span class="material-symbols-outlined">error</span>
+        <span>{{ msg }}</span>
+      </p>
+    }
+
     <div class="m-actions anim" style="--d: 140ms">
       <button
         class="label-lg m-submit"
@@ -222,37 +239,31 @@
           </div>
 
           <div class="d-group">
-            <span class="label-lg">Imagen de portada</span>
-            <div
-              class="d-drop"
-              [class.d-drop--over]="dragging()"
-              (dragover)="onDragOver($event)"
-              (dragleave)="onDragLeave()"
-              (drop)="onDrop($event)"
-            >
+            <label class="label-lg" for="event-cover">
+              Imagen de portada <span class="body-sm d-muted d-normal">(opcional)</span>
+            </label>
+            <div class="d-icon-wrap">
               <input
-                class="d-drop__input"
-                type="file"
+                class="body-md d-field d-field--icon"
+                id="event-cover"
                 name="cover"
-                accept="image/*"
-                aria-label="Imagen de portada"
-                (change)="onFile($event)"
+                type="url"
+                [attr.maxlength]="maxImageUrl"
+                placeholder="https://… (enlace a la imagen, recomendado 16:9)"
+                [value]="coverUrl()"
+                (input)="onCoverUrl($event)"
               />
-              @if (coverSrc(); as src) {
-                <div class="d-drop__preview">
-                  <img [src]="src" alt="Vista previa de portada" />
-                  <span class="label-md d-drop__name">{{ coverName() }}</span>
-                </div>
-              } @else {
-                <div class="d-drop__empty">
-                  <span class="d-drop__icon"><span class="material-symbols-outlined">add_photo_alternate</span></span>
-                  <p class="label-lg d-drop__title">
-                    Arrastra una imagen aquí o <span class="d-drop__link">explora tu equipo</span>
-                  </p>
-                  <p class="body-sm d-muted">PNG, JPG o WEBP hasta 5 MB (recomendado 16:9)</p>
-                </div>
-              }
+              <span class="material-symbols-outlined d-icon">add_photo_alternate</span>
             </div>
+            @if (coverPreview(); as src) {
+              @if (coverBroken()) {
+                <span class="body-sm d-error">No se pudo cargar la imagen de ese enlace.</span>
+              } @else {
+                <img class="cover-preview" [src]="src" alt="Vista previa de portada" (error)="coverBroken.set(true)" />
+              }
+            } @else {
+              <span class="body-sm d-muted">Pega el enlace de una imagen (PNG, JPG o WEBP). Se verá en la tarjeta del evento.</span>
+            }
           </div>
 
           <div class="d-two">
@@ -303,6 +314,13 @@
               (input)="description.set(value($event))"
             ></textarea>
           </div>
+
+          @if (error(); as msg) {
+            <div class="body-sm d-feedback d-feedback--error" role="alert">
+              <span class="material-symbols-outlined fill">error</span>
+              <span>{{ msg }}</span>
+            </div>
+          }
 
           @if (submitState() === 'done') {
             <div class="body-sm d-feedback" role="status">

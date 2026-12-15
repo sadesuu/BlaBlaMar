@@ -1740,3 +1740,105 @@ h4 {
 .m-event__meta .material-symbols-outlined:not(:first-child) {
   margin-left: var(--space-sm);
 }
+
+/* ==================================================================
+   DATOS REALES: carga, error, vacíos, iniciales y avisos de error
+   ================================================================== */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 50vh;
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--on-surface-variant);
+}
+.state .material-symbols-outlined {
+  font-size: 40px;
+}
+.state .title-md {
+  color: var(--on-surface);
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.d-empty,
+.m-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  border-radius: var(--radius-md);
+  background: var(--surface-container-lowest);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  text-align: center;
+  color: var(--on-surface-variant);
+}
+.d-empty .material-symbols-outlined,
+.m-empty .material-symbols-outlined {
+  font-size: 40px;
+}
+.d-empty .title-md,
+.m-empty .title-md {
+  color: var(--on-surface);
+}
+
+.m-avatar__initials,
+.d-avatar__initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-fixed);
+  color: var(--on-primary-fixed);
+}
+.d-driver__initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-fixed);
+  color: var(--on-primary-fixed);
+}
+.m-initials {
+  object-fit: cover;
+}
+.d-occupancy__avatars {
+  flex-wrap: wrap;
+}
+.d-seat .material-symbols-outlined {
+  font-size: 18px;
+}
+.d-event__img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.d-event__icon {
+  font-size: 40px;
+  color: var(--primary);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.toast--error .toast__icon {
+  background: var(--error-container);
+  color: var(--error);
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

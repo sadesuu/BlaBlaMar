@@ -210,95 +210,6 @@ textarea {
 }
 
 /* Zona de subida */
-.d-drop {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  min-height: 160px;
-  padding: var(--space-lg);
-  border-radius: var(--radius-md);
-  background: var(--surface-container-low);
-  text-align: center;
-  transition:
-    background-color 200ms ease,
-    transform 200ms ease;
-}
-.d-drop:hover {
-  background: var(--surface-container);
-}
-.d-drop--over,
-.d-drop--over:hover {
-  background: var(--surface-container-high);
-  transform: scale(1.01);
-}
-.d-drop__input {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-.d-drop__empty,
-.d-drop__preview {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-xs);
-  pointer-events: none;
-}
-.d-drop__empty p {
-  margin: 0;
-}
-.d-drop__preview {
-  width: 100%;
-  gap: var(--space-sm);
-  animation: img-in 360ms var(--ease-out) both;
-}
-.d-drop__preview img {
-  width: 100%;
-  height: 10rem;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  object-fit: cover;
-}
-.d-drop__name {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--primary);
-}
-.d-drop__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  margin-bottom: var(--space-xs);
-  border-radius: var(--radius-full);
-  background: var(--primary-fixed);
-  color: var(--on-primary-fixed);
-  transition: transform 250ms var(--ease-out);
-}
-.d-drop:hover .d-drop__icon {
-  transform: scale(1.1);
-}
-.d-drop__icon .material-symbols-outlined {
-  font-size: 24px;
-}
-.d-drop__title {
-  color: var(--on-surface);
-}
-.d-drop__link {
-  color: var(--primary);
-  text-decoration: underline;
-}
-
 .d-feedback {
   display: flex;
   align-items: center;
@@ -528,90 +439,6 @@ textarea {
 }
 
 /* Subida de portada */
-.m-hidden {
-  display: none;
-}
-.m-upload {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 9rem;
-  padding: var(--space-sm);
-  overflow: hidden;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--surface-container-low);
-  text-align: center;
-  transition:
-    background-color 200ms ease,
-    transform 150ms ease;
-}
-.m-upload:hover {
-  background: var(--surface-container);
-}
-.m-upload:active {
-  transform: scale(0.99);
-}
-.m-upload__empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.375rem;
-  color: var(--on-surface-variant);
-}
-.m-upload__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius-full);
-  background: var(--surface-container);
-  color: var(--primary);
-  transition: transform 250ms var(--ease-out);
-}
-.m-upload:hover .m-upload__icon {
-  transform: scale(1.1);
-}
-.m-upload__icon .material-symbols-outlined {
-  font-size: 26px;
-}
-.m-upload__title {
-  color: var(--on-surface);
-  font-weight: 500;
-}
-.m-upload__hint {
-  color: var(--outline);
-}
-.m-upload__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: var(--radius-md);
-  object-fit: cover;
-  animation: img-in 360ms var(--ease-out) both;
-}
-.m-upload__overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  background: color-mix(in srgb, var(--inverse-surface) 40%, transparent);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-  color: var(--surface);
-  font-weight: 600;
-}
-.m-upload__overlay .material-symbols-outlined {
-  font-size: 20px;
-}
-
 /* Acciones */
 .m-actions {
   display: flex;
@@ -671,4 +498,36 @@ textarea {
 }
 .m-cancel:active {
   background: var(--surface-container-high);
+}
+
+/* ---------- Portada por URL ---------- */
+.cover-preview {
+  display: block;
+  width: 100%;
+  max-height: 12rem;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  background: var(--surface-container);
+  animation: pop-in 320ms var(--ease-out) both;
+}
+.d-error,
+.m-help--error {
+  color: var(--error);
+}
+.d-feedback--error {
+  background: var(--error-container);
+  color: var(--error);
+}
+.m-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--error-container);
+  color: var(--error);
+}
+.m-error .material-symbols-outlined {
+  font-size: 20px;
 }

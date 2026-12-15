@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { AuthService } from '../../core/auth/auth.service';
 
 type SubmitState = 'idle' | 'loading' | 'success';
 
 const DOMAIN = '@tajamar365.com';
 
-/** Pantalla de inicio de sesión. Solo diseño: aún no hay autenticación real. */
+/** Pantalla de inicio de sesión: valida el dominio y entra con la API de Tajamar. */
 @Component({
   selector: 'app-login',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,6 +17,7 @@ const DOMAIN = '@tajamar365.com';
 export class Login {
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
   private timer?: ReturnType<typeof setTimeout>;
 
   protected readonly domain = DOMAIN;
@@ -24,6 +27,8 @@ export class Login {
   protected readonly showPassword = signal(false);
   protected readonly submitted = signal(false);
   protected readonly state = signal<SubmitState>('idle');
+  /** Error devuelto por el servidor (credenciales incorrectas, sin conexión…). */
+  protected readonly serverError = signal<string | null>(null);
 
   protected readonly emailValid = computed(() => {
     const value = this.email().trim().toLowerCase();
@@ -60,6 +65,7 @@ export class Login {
   /** Igual que en el diseño: el error desaparece al volver a escribir. */
   private touched(): void {
     this.submitted.set(false);
+    this.serverError.set(null);
     if (this.state() === 'success') this.state.set('idle');
   }
 
@@ -70,11 +76,22 @@ export class Login {
     this.submitted.set(true);
     if (!this.emailValid() || !this.passwordValid()) return;
 
-    // Simulación visual del estado de carga (sin backend todavía): carga → éxito → viajes.
+    this.serverError.set(null);
     this.state.set('loading');
-    this.timer = setTimeout(() => {
-      this.state.set('success');
-      this.timer = setTimeout(() => this.router.navigate(['/viajes']), 800);
-    }, 1200);
+    this.auth.login(this.email(), this.password(), this.remember()).subscribe({
+      next: () => {
+        this.state.set('success');
+        this.timer = setTimeout(() => this.router.navigate(['/viajes']), 800);
+      },
+      error: (err: unknown) => {
+        this.state.set('idle');
+        const badCredentials = err instanceof HttpErrorResponse && (err.status === 401 || err.status === 400);
+        this.serverError.set(
+          badCredentials
+            ? 'Correo o contraseña incorrectos'
+            : 'No se pudo conectar con el servidor. Inténtalo de nuevo.',
+        );
+      },
+    });
   }
 }
