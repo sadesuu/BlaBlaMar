@@ -20,6 +20,7 @@ export class Login {
   private readonly auth = inject(AuthService);
   private timer?: ReturnType<typeof setTimeout>;
 
+
   protected readonly domain = DOMAIN;
   protected readonly email = signal('');
   protected readonly password = signal('');
@@ -29,6 +30,7 @@ export class Login {
   protected readonly state = signal<SubmitState>('idle');
   /** Error devuelto por el servidor (credenciales incorrectas, sin conexión…). */
   protected readonly serverError = signal<string | null>(null);
+
 
   protected readonly emailValid = computed(() => {
     const value = this.email().trim().toLowerCase();
