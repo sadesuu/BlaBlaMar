@@ -40,7 +40,7 @@ export class Shell {
   private readonly currentUser = inject(CurrentUser);
   protected readonly profileImg = this.currentUser.image;
   protected readonly profileInitials = this.currentUser.initials;
-  protected readonly year = 2026;
+  protected readonly year = 2027;
 
   constructor() {
     this.currentUser.load();
