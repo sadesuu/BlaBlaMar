@@ -132,7 +132,7 @@ export interface EventoCreate {
   fechaHora: string;
   lugar: string;
   direccion: string;
-  /** URL de la imagen (máx. 600 caracteres). */
+  /** Data URL de la foto (JPEG reducido, unas decenas de KB). El backend debe admitir este tamaño. */
   imagen?: string | null;
   /** Omitir o null = sin límite. */
   aforo?: number | null;

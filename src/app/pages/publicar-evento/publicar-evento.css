@@ -500,7 +500,92 @@ textarea {
   background: var(--surface-container-high);
 }
 
-/* ---------- Portada por URL ---------- */
+/* ---------- Portada: subida de foto ---------- */
+.cover-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cover-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-lg) var(--space-md);
+  border: 2px dashed var(--outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 150ms ease;
+}
+.cover-drop:hover {
+  background: var(--surface-container);
+  border-color: var(--primary);
+}
+.cover-drop:active {
+  transform: scale(0.99);
+}
+.cover-input:focus-visible + .cover-drop,
+.cover-input:focus-visible ~ .cover-actions .cover-btn:first-child {
+  outline: 2px solid var(--primary-container);
+  outline-offset: 2px;
+}
+.cover-drop__icon {
+  font-size: 36px;
+  color: var(--primary);
+}
+.cover-drop__title {
+  color: var(--on-surface);
+}
+.cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.cover-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 40px;
+  padding: var(--space-xs) var(--space-md);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--secondary-container);
+  color: var(--on-secondary-fixed);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    transform 150ms ease;
+}
+.cover-btn:hover {
+  background: var(--secondary-fixed-dim);
+}
+.cover-btn:active {
+  transform: scale(0.97);
+}
+.cover-btn--ghost {
+  background: var(--surface-container-lowest);
+  color: var(--primary);
+}
+.cover-btn--ghost:hover {
+  background: var(--surface-container-low);
+}
+.cover-btn .material-symbols-outlined {
+  font-size: 20px;
+}
+
+/* ---------- Portada: vista previa ---------- */
 .cover-preview {
   display: block;
   width: 100%;

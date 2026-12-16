@@ -9,10 +9,14 @@ import { Viewport } from '../../core/viewport';
 const MAX_DESCRIPTION = 500;
 /** A partir de aquí el contador del móvil se pone en rojo. */
 const WARN_DESCRIPTION = 480;
-/** Límite de la API para la URL de la imagen. */
-const MAX_IMAGE_URL = 600;
+/** Tamaño máximo del archivo elegido. */
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+/** La foto se reduce a este lado máximo y se guarda como data URL (JPEG). */
+const MAX_IMAGE_SIDE = 1280;
+const JPEG_QUALITY = 0.8;
+const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
-/** Formulario para publicar un evento: se guarda en la API, con la imagen como URL. */
+/** Formulario para publicar un evento: se guarda en la API; la foto se guarda como data URL. */
 @Component({
   selector: 'app-publicar-evento',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,7 +30,6 @@ export class PublicarEvento {
   private readonly destroyRef = inject(DestroyRef);
   protected readonly isMobile = inject(Viewport).isMobile;
   protected readonly maxDescription = MAX_DESCRIPTION;
-  protected readonly maxImageUrl = MAX_IMAGE_URL;
 
   protected readonly title = signal('');
   protected readonly capacity = signal('');
@@ -37,24 +40,11 @@ export class PublicarEvento {
   protected readonly date = signal('');
   protected readonly time = signal('');
 
-  /** URL de la imagen de portada (la API guarda un texto, no el archivo). */
-  protected readonly coverUrl = signal('');
-  /** La imagen de la URL no se pudo cargar. */
-  protected readonly coverBroken = signal(false);
+  /** Foto de portada reducida, como data URL: es lo que se guarda en `imagen`. */
+  protected readonly coverPreview = signal<string | null>(null);
 
   protected readonly descriptionLength = computed(() => this.description().length);
   protected readonly descriptionWarn = computed(() => this.descriptionLength() >= WARN_DESCRIPTION);
-
-  /** URL válida (http/https) o vacía. */
-  protected readonly coverValid = computed(() => {
-    const url = this.coverUrl().trim();
-    return !url || (/^https?:\/\/\S+$/i.test(url) && url.length <= MAX_IMAGE_URL);
-  });
-  /** Vista previa: solo con una URL válida. */
-  protected readonly coverPreview = computed(() => {
-    const url = this.coverUrl().trim();
-    return url && this.coverValid() ? url : null;
-  });
 
   /** Escritorio: «Cargando…» → mensaje de éxito. Móvil: «Publicando…» → «¡Evento publicado!». */
   protected readonly submitState = signal<'idle' | 'loading' | 'done'>('idle');
@@ -67,10 +57,48 @@ export class PublicarEvento {
     return (event.target as HTMLInputElement | HTMLTextAreaElement).value;
   }
 
-  protected onCoverUrl(event: Event): void {
-    this.coverUrl.set(this.value(event));
-    this.coverBroken.set(false);
+  protected onCoverFile(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    if (!IMAGE_TYPES.includes(file.type)) {
+      this.error.set('La foto debe ser PNG, JPG o WEBP.');
+      input.value = '';
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      this.error.set('La foto no puede superar los 10 MB.');
+      input.value = '';
+      return;
+    }
     this.error.set(null);
+    this.shrink(file).then(
+      (dataUrl) => this.coverPreview.set(dataUrl),
+      () => {
+        input.value = '';
+        this.error.set('No se pudo leer la foto. Prueba con otra.');
+      },
+    );
+  }
+
+  protected removeCover(input: HTMLInputElement): void {
+    input.value = '';
+    this.coverPreview.set(null);
+  }
+
+  /** Reduce la foto y la devuelve como data URL JPEG. */
+  private async shrink(file: File): Promise<string> {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    return canvas.toDataURL('image/jpeg', JPEG_QUALITY);
   }
 
   // ---- Envío ----
@@ -100,10 +128,6 @@ export class PublicarEvento {
   }
 
   private send(dateTime: string, redirectMs: number): void {
-    if (!this.coverValid()) {
-      this.error.set('La imagen debe ser una URL que empiece por http:// o https://');
-      return;
-    }
     const capacity = Number(this.capacity());
     const place = this.location().trim();
     const dto: EventoCreate = {
@@ -113,7 +137,7 @@ export class PublicarEvento {
       lugar: place,
       // El diseño solo pide «Lugar»; la API exige también una dirección.
       direccion: place,
-      imagen: this.coverUrl().trim() || null,
+      imagen: this.coverPreview(),
       aforo: this.capacity().trim() && capacity > 0 ? capacity : null,
     };
 
