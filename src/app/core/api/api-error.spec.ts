@@ -9,6 +9,21 @@ describe('apiErrorMessage', () => {
     expect(apiErrorMessage(httpError({ detail: 'Detalle', title: 'Título' }), fallback)).toBe('Detalle');
   });
 
+  it('recorta los espacios de detail y mantiene su prioridad', () => {
+    const err = httpError({ detail: '  Viaje completo  ', title: 'Conflicto' });
+    expect(apiErrorMessage(err, fallback)).toBe('Viaje completo');
+  });
+
+  it('usa title recortado cuando detail solo contiene espacios', () => {
+    const err = httpError({ detail: '   ', title: '  Sin plazas  ' });
+    expect(apiErrorMessage(err, fallback)).toBe('Sin plazas');
+  });
+
+  it('usa el fallback cuando detail y title solo contienen espacios', () => {
+    const err = httpError({ detail: '   ', title: '   ' });
+    expect(apiErrorMessage(err, fallback)).toBe(fallback);
+  });
+
   it('usa title cuando detail no existe o no es válido', () => {
     for (const detail of [undefined, '', null, 123]) {
       expect(apiErrorMessage(httpError({ detail, title: 'Título' }), fallback)).toBe('Título');
