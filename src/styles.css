@@ -232,3 +232,11 @@ input {
     scroll-behavior: auto !important;
   }
 }
+
+/* Logo de la web (PNG negro con fondo transparente) */
+.logo-img {
+  display: block;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}

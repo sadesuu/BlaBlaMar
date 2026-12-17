@@ -935,3 +935,18 @@
 .m-footer__legal {
   color: var(--outline);
 }
+
+/* Logo en imagen: sin caja de color */
+.m-logo,
+.brand__logo-icon {
+  width: auto;
+  background: transparent;
+  box-shadow: none;
+}
+.m-logo .logo-img {
+  height: 2.5rem;
+}
+.brand__logo-icon .logo-img {
+  height: 3rem;
+  filter: invert(1);
+}

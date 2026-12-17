@@ -797,3 +797,21 @@ a {
   align-items: center;
   gap: var(--space-sm);
 }
+
+/* Logo en imagen: sin caja de color */
+.d-header__logo,
+.p-header__logo {
+  width: auto;
+  background: transparent;
+  box-shadow: none;
+}
+.d-header__logo .logo-img,
+.p-header__logo .logo-img {
+  height: 2.25rem;
+}
+.m-header__logo .logo-img {
+  height: 1.75rem;
+}
+.t-header__logo .logo-img {
+  height: 1.625rem;
+}
