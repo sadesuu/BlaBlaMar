@@ -12,6 +12,7 @@ export function apiErrorMessage(err: unknown, fallback: string): string {
   if (body && typeof body === 'object') {
     const b = body as { detail?: unknown; title?: unknown };
     if (typeof b.detail === 'string' && b.detail) return b.detail;
+    if (typeof b.title === 'string' && b.title) return b.title;
   }
   return fallback;
 }
